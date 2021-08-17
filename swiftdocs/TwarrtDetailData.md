@@ -1,0 +1,105 @@
+# TwarrtDetailData
+
+Used to return a `Twarrt`'s data with full user `LikeType` info.
+
+``` swift
+struct TwarrtDetailData: Content 
+```
+
+Returned by: `GET /api/v3/twitarr/ID`
+
+See `TwitarrController.twarrtHandler(_:)`.
+
+## Inheritance
+
+`Content`
+
+## Properties
+
+### `postID`
+
+The ID of the post/twarrt.
+
+``` swift
+var postID: Int
+```
+
+### `createdAt`
+
+The timestamp of the post/twarrt.
+
+``` swift
+var createdAt: Date
+```
+
+### `author`
+
+The twarrt's author.
+
+``` swift
+var author: UserHeader
+```
+
+### `text`
+
+The text of the forum post or twarrt.
+
+``` swift
+var text: String
+```
+
+### `images`
+
+The filenames of the post/twarrt's optional images.
+
+``` swift
+var images: [String]?
+```
+
+### `replyToID`
+
+The ID of the twarrt to which this twarrt is a reply.
+
+``` swift
+var replyToID: Int?
+```
+
+### `isBookmarked`
+
+Whether the current user has bookmarked the post.
+
+``` swift
+var isBookmarked: Bool
+```
+
+### `userLike`
+
+The current user's `LikeType` reaction on the twarrt.
+
+``` swift
+var userLike: LikeType?
+```
+
+### `laughs`
+
+The seamonkeys with "laugh" reactions on the post/twarrt.
+
+``` swift
+var laughs: [SeaMonkey]
+```
+
+### `likes`
+
+The seamonkeys with "like" reactions on the post/twarrt.
+
+``` swift
+var likes: [SeaMonkey]
+```
+
+### `loves`
+
+The seamonkeys with "love" reactions on the post/twarrt.
+
+``` swift
+var loves: [SeaMonkey]
+```

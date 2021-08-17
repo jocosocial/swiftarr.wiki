@@ -1,0 +1,61 @@
+# ReportType
+
+The type of entity being reported in a `Report`.
+
+``` swift
+enum ReportType: String, Codable 
+```
+
+## Inheritance
+
+`Codable`, `String`
+
+## Enumeration Cases
+
+### `forum`
+
+An entire `Forum`.
+
+``` swift
+case forum
+```
+
+### `forumPost`
+
+An individual `ForumPost`.
+
+``` swift
+case forumPost
+```
+
+### `twarrt`
+
+An individual `Twarrt`.
+
+``` swift
+case twarrt
+```
+
+### `user`
+
+A `User`, although it specifically refers to the user's profile fields.
+
+``` swift
+case user
+```
+
+### `fez`
+
+a `FriendlyFez`
+
+``` swift
+case fez
+```
+
+### `fezPost`
+
+a `FezPost`
+
+``` swift
+case fezPost
+```

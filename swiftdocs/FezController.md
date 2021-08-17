@@ -1,0 +1,483 @@
+# FezController
+
+The collection of /api/v3/fez/\* route endpoints and handler functions related
+to FriendlyFez/LFG barrels.
+
+``` swift
+struct FezController: APIRouteCollection 
+```
+
+## Inheritance
+
+[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+
+## Methods
+
+### `registerRoutes(_:)`
+
+Required. Registers routes to the incoming router.
+
+``` swift
+func registerRoutes(_ app: Application) throws 
+```
+
+### `typesHandler(_:)`
+
+`/GET /api/v3/fez/types`
+
+``` swift
+func typesHandler(_ req: Request) throws -> EventLoopFuture<[String]> 
+```
+
+Retrieve a list of all values for `FezType` as strings.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Returns
+
+`[String]` containing the `.label` value for each type.
+
+### `openHandler(_:)`
+
+`GET /api/v3/fez/open`
+
+``` swift
+func openHandler(_ req: Request) throws -> EventLoopFuture<[FezData]> 
+```
+
+Retrieve FriendlyFezzes with open slots and a startTime of no earlier than one hour ago. Results are returned sorted by start time, then by title.
+
+URL Query Parameters:
+
+  - `?cruiseday=INT` - Only return fezzes occuring on this day of the cruise. Embarkation Day is day 0.
+
+  - `?type=STRING` - Only return fezzes of this type, there STRING is a `FezType.fromAPIString()` string.
+
+  - `?start=INT` - The offset to the first result to return in the filtered + sorted array of results.
+
+  - `?limit=INT` - The maximum number of fezzes to return; defaults to 50.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`[FezData]` containing all current fezzes with open slots.
+
+### `joinedHandler(_:)`
+
+`GET /api/v3/fez/joined`
+
+``` swift
+func joinedHandler(_ req: Request) throws -> EventLoopFuture<[FezData]> 
+```
+
+Retrieve all the FriendlyFez chats that the user has joined.
+
+Query Parameters:
+`?type=STRING` -&#9;Only return fezzes of the given fezType. See `FezType` for a list.
+`?excludetype=STRING` - Don't return fezzes of the given type. See `FezType` for a list.
+
+`/GET /api/v3/fez/types` is  the canonical way to get the list of acceptable values. Type and excludetype are exclusive options, obv.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`[FezData]` containing all the fezzes joined by the user.
+
+### `ownerHandler(_:)`
+
+`GET /api/v3/fez/owner`
+
+``` swift
+func ownerHandler(_ req: Request) throws -> EventLoopFuture<[FezData]> 
+```
+
+Retrieve the FriendlyFez barrels created by the user.
+
+> 
+
+Query Parameters:
+`?type=STRING` -&#9;Only return fezzes of the given fezType. See `FezType` for a list.
+`?excludetype=STRING` - Don't return fezzes of the given type. See `FezType` for a list.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`[FezData]` containing all the fezzes created by the user.
+
+### `fezHandler(_:)`
+
+`GET /api/v3/fez/ID`
+
+``` swift
+func fezHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
+```
+
+Retrieve information about the specified FriendlyFez. For users that aren't members of the fez, this info will be the same as
+the info returned for `openHandler`. For users that have joined the fez the `FezData.MembersOnlyData` will be populated, as will
+the `FezPost`s.
+
+When a member calls this method, it updates the member's `readCount`, marking all current posts as read.
+However, the returned readCount is the value before updating. If there's 5 posts in the chat, and the member has read 3 of them, the returned
+`FezData` has 5 posts, we return 3 in `FezData.readCount`field, and update the pivot's readCount to 5.
+
+> 
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+404 error if a block between the user and fez owner applies. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezDetailData` with fez info and all discussion posts.
+
+### `joinHandler(_:)`
+
+`POST /api/v3/fez/ID/join`
+
+``` swift
+func joinHandler(_ req: Request) throws -> EventLoopFuture<Response> 
+```
+
+Add the current user to the FriendlyFez. If the `.maxCapacity` of the fez has been
+reached, the user is added to the waiting list.
+
+> 
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+400 error if the supplied ID is not a fez barrel or user is already in fez. 404 error if a block between the user and fez owner applies. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezData` containing the updated fez data.
+
+### `unjoinHandler(_:)`
+
+`POST /api/v3/fez/ID/unjoin`
+
+``` swift
+func unjoinHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
+```
+
+Remove the current user from the FriendlyFez. If the `.maxCapacity` of the fez had
+previously been reached, the first user from the waiting list, if any, is moved to the
+participant list.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+400 error if the supplied ID is not a fez barrel. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezData` containing the updated fez data.
+
+### `postAddHandler(_:)`
+
+`POST /api/v3/fez/ID/post`
+
+``` swift
+func postAddHandler(_ req: Request) throws -> EventLoopFuture<Response> 
+```
+
+Add a `FezPost` to the specified `FriendlyFez`.
+
+> 
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically
+
+#### Throws
+
+404 error if the fez is not available. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezData` containing the updated fez discussion.
+
+### `postDeleteHandler(_:)`
+
+`POST /api/v3/fez/post/ID/delete`
+
+``` swift
+func postDeleteHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
+```
+
+Delete a `FezPost`.
+
+#### Parameters
+
+  - Throws: 403 error if user is not the post author. 404 error if the fez is not available. A 5xx response should be reported as a likely bug, please and thank you.
+  - Returns: `FezData` containing the updated fez discussion.
+
+### `reportFezPostHandler(_:)`
+
+`POST /api/v3/fez/post/ID/report`
+
+``` swift
+func reportFezPostHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Creates a `Report` regarding the specified `FezPost`.
+
+> 
+
+> 
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+  - data: `ReportData` containing an optional accompanying message.
+
+#### Returns
+
+201 Created on success.
+
+### `createHandler(_:)`
+
+`POST /api/v3/fez/create`
+
+``` swift
+func createHandler(_ req: Request) throws -> EventLoopFuture<Response> 
+```
+
+Create a `FriendlyFez`. The creating user is automatically added to the participant list.
+
+The list of recognized values for use in the `.fezType` field is obtained from
+`GET /api/v3/fez/types`.
+
+The `startTime`, `endTime`, and `location` fields are optional. Pass nil for these fields if the
+values are unknown/not applicable. Clients should convert nils in these fields to "TBD" for display.
+
+> 
+
+A value of 0 in either the `.minCapacity` or `.maxCapacity` fields indicates an undefined
+limit: "there is no minimum", "there is no maximum".
+
+> 
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+400 error if the supplied data does not validate.
+
+#### Returns
+
+`FezData` containing the newly created fez.
+
+### `cancelHandler(_:)`
+
+`POST /api/v3/fez/ID/cancel`
+
+``` swift
+func cancelHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
+```
+
+Cancel a FriendlyFez.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+403 error if user is not the fez owner. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezData` with the updated fez info.
+
+### `fezDeleteHandler(_:)`
+
+`POST /api/v3/fez/ID/delete`
+`DELETE /api/v3/fez/ID`
+
+``` swift
+func fezDeleteHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Delete the specified `FriendlyFez`. This soft-deletes the fez. Posts are left as-is.
+
+To delete, the user must have an access level allowing them to delete the fez. Currently this means moderators and above.
+The owner of a fez may Cancel the fez, which tells the members the fez was cancelled, but does not delete it.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+403 error if the user is not permitted to delete.
+
+#### Returns
+
+204 No Content on success.
+
+### `updateHandler(_:)`
+
+`POST /api/v3/fez/ID/update`
+
+``` swift
+func updateHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
+```
+
+Update the specified FriendlyFez with the supplied data.
+
+> 
+
+> 
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+  - data: `FezContentData` containing the new fez parameters.
+
+#### Throws
+
+400 error if the data is not valid. 403 error if user is not fez owner. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezData` containing the updated fez info.
+
+### `userAddHandler(_:)`
+
+`POST /api/v3/fez/ID/user/ID/add`
+
+``` swift
+func userAddHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
+```
+
+Add the specified `User` to the specified FriendlyFez barrel. This lets a fez owner invite others.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+400 error if user is already in barrel. 403 error if requester is not fez owner. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezData` containing the updated fez info.
+
+### `userRemoveHandler(_:)`
+
+`POST /api/v3/fez/ID/user/ID/remove`
+
+``` swift
+func userRemoveHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
+```
+
+Remove the specified `User` from the specified FriendlyFez barrel. This lets a fez owner remove others.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+400 error if user is not in the barrel. 403 error if requester is not fez owner. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezData` containing the updated fez info.
+
+### `reportFezHandler(_:)`
+
+`POST /api/v3/fez/ID/report`
+
+``` swift
+func reportFezHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Creates a `Report` regarding the specified `Fez`. This reports on the Fez itself, not any of its posts in particular. This could mean a
+Fez with reportable content in its Title, Info, or Location fields, or a bunch of reportable posts in the fez.
+
+> 
+
+> 
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+  - data: `ReportData` containing an optional accompanying message.
+
+#### Returns
+
+201 Created on success.
+
+### `buildFezData(from:with:posts:for:on:)`
+
+``` swift
+func buildFezData(from fez: FriendlyFez, with pivot: FezParticipant? = nil, posts: [FezPostData]? = nil, for user: User, on req: Request) throws -> FezData 
+```
+
+### `buildPostsForFez(_:on:userBlocks:userMutes:)`
+
+``` swift
+func buildPostsForFez(_ fezID: UUID, on req: Request, userBlocks: Set<UUID> = [], userMutes: Set<UUID> = []) 
+			-> EventLoopFuture<[FezPostData]> 
+```
+
+### `getUserPivot(fez:userID:on:)`
+
+``` swift
+func getUserPivot(fez: FriendlyFez, userID: UUID, on db: Database) -> EventLoopFuture<FezParticipant?> 
+```
+
+### `fezTimeString(from:)`
+
+Returns a display string representation of a date stored as a string in either ISO8601
+format or as a literal Double.
+
+``` swift
+func fezTimeString(from string: String) -> String 
+```
+
+#### Parameters
+
+  - string: The string representation of the date.
+
+#### Returns
+
+String in date format "E, H:​mm a", or "TBD" if the string value is "0" or the date string is invalid.
