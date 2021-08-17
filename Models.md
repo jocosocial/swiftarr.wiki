@@ -37,3 +37,15 @@
 [[User]]
 
 [[UserNote]]
+
+## Pivots
+
+Pivots are Models that exist to support Sibling (many-to-many) relations.
+
+[[FezParticipant]]
+
+[[ForumReaders]]
+
+[[PostLikes]]
+
+[[TwarrtLikes]]
