@@ -19,13 +19,13 @@ Here’s a short list of differentiating features:
 * Event Forums - All events get an associated Forum created for them.
 * Moderator Features - Report views, edit histories, auto-quarantined content, timed user bans, moderator action log, mod-only discussion forum
 * User Account Features - Sub-accounts, symmetric user blocks as well as user mutes
+* Context-aware search for the web UI. 
 
 There’s a bunch of minor features, from twarrts allowing 4 images to a unified notifications endpoint.
 
 Plus, there’s a bunch of stuff that I still want to do for 2022:
 
 * Board Games and Karaoke song indexes would tie into Friendly Fez, with a “find people to play this” button of some sort.
-* Context-aware search for the web UI. 
 * Canonical links for most content, including twarrts and forum posts. This means, with some work, a native client could scan a forum post’s text, find a link to a Fez, and make that link open in-app.
 * Come up with a plan for DB migration, allowing us to deploy the server via Heroku or similar before boat, and migrate the DB to the boat server on embarkation day.
 
@@ -36,14 +36,12 @@ It’s not done. I had been hoping to get a stable API layer and a mostly-comple
 Currently missing from the API:
 
 * A hashtag endpoint, like V2 has. We currently scan user content for @mentions as it is POSTed, which increments mention counts delivered to mentioned users the next time they hit the notification endpoint. We should also scan for #hashtags, store into a tag-frequency table, and add an endpoint that provides hashtag completions.
-* Admin endpoints. Feature disables aren’t there, .ics upload needs work, nothing for games and karaoke upload, want to add server settings API.
+* Admin endpoints. Nothing for games and karaoke upload.
 * User Moderation may be missing stuff.
 
 Missing from the web UI:
 
-* Context-aware search. There’s APIs for searching twarrts, forums, forum posts, events, fezzes, and users, but the web front end doesn’t use them yet.
-* User profiles need work. No profile editing UI yet.
-* User moderation UI isn’t in yet.
+* User profiles need work.
 
 Generally missing stuff:
 
