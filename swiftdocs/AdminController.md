@@ -34,9 +34,7 @@ func addDailyThemeHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus>
 Creates a new daily theme for a day of the cruise (or some other day). The 'day' field is unique, so attempts to create a new record
 with the same day as an existing record will fail--instead, you probably want to edit the existing DailyTheme for that day.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
+  - Parameter `DailyThemeUploadData`
 
 #### Throws
 
@@ -138,7 +136,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 ### `scheduleUploadPostHandler(_:)`
 
-`POST /api/v3/admin/schedule/upload`
+`POST /api/v3/admin/schedule/update`
 
 ``` swift
 func scheduleUploadPostHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
