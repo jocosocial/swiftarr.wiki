@@ -3,7 +3,7 @@
 For admins to upload new daily themes, or edit existing ones.
 
 ``` swift
-struct DailyThemeUploadData: Content 
+public struct DailyThemeUploadData: Content 
 ```
 
 ## Inheritance

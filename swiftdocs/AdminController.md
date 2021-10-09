@@ -34,7 +34,9 @@ func addDailyThemeHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus>
 Creates a new daily theme for a day of the cruise (or some other day). The 'day' field is unique, so attempts to create a new record
 with the same day as an existing record will fail--instead, you probably want to edit the existing DailyTheme for that day.
 
-  - Parameter `DailyThemeUploadData`
+#### Parameters
+
+  - requestBody: `DailyThemeUploadData`
 
 #### Throws
 
@@ -57,7 +59,7 @@ you can't set the day to equal a day that already has a theme record. This means
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - requestBody: <doc:DailyThemeUploadData>
 
 #### Throws
 
