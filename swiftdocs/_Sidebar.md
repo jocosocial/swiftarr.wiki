@@ -19,7 +19,7 @@
   - [CreatedUserData](/CreatedUserData)
   - [CurrentUserData](/CurrentUserData)
   - [DailyThemeData](/DailyThemeData)
-  - [DailyThemeUploadData](DailyThemeUploadData)
+  - [DailyThemeUploadData](/DailyThemeUploadData)
   - [DisabledFeature](/DisabledFeature)
   - [EventController](/EventController)
   - [EventData](/EventData)

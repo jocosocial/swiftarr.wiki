@@ -126,7 +126,7 @@ Updates a bunch of settings in the Settings.shared object.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - requestBody: <doc:SettingsUpdateData>
 
 #### Throws
 
