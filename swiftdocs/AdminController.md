@@ -126,7 +126,7 @@ Updates a bunch of settings in the Settings.shared object.
 
 #### Parameters
 
-  - requestBody: <doc:SettingsUpdateData>
+  - requestBody: [[SettingsUpdateData]]
 
 #### Throws
 
