@@ -11,7 +11,7 @@ struct TestController: APIRouteCollection
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 

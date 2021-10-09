@@ -9,7 +9,7 @@ struct ForumController: APIRouteCollection
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 
@@ -137,10 +137,16 @@ comes back to the forum, they should come back to the same place they were in pr
 `GET /api/v3/forum/match/STRING`
 
 ``` swift
-func forumMatchHandler(_ req: Request) throws -> EventLoopFuture<[ForumListData]> 
+func forumMatchHandler(_ req: Request) throws -> EventLoopFuture<ForumSearchData> 
 ```
 
 Retrieve all `Forum`s in all categories whose title contains the specified string.
+
+Query parameters:
+
+  - `?start=INT` - The index into the array of forums to start returning results. 0 for first forum.
+
+  - `?limit=INT` - The max \# of entries to return. Defaults to 50. Clamped to a max value set in Settings.
 
 #### Parameters
 
@@ -262,6 +268,8 @@ Search all `ForumPost`s that match the filters given in the URL query parameters
 
   - `?byuser=ID` - Matches posts the given user authored.
 
+  - `?bookmarked=true` - Matches posts the user has bookmarked.
+
 Additionally, you can constrain results to either posts in a specific category, or a specific forum. If both are specified, forum is ignored.
 
   - `?forum=UUID` - Confines the search to posts in the given forum thread.
@@ -315,24 +323,6 @@ Remove a bookmark of the specified `ForumPost`.
 
 400 error if the user has not bookmarked any posts.
 
-### `bookmarksHandler(_:)`
-
-`GET /api/v3/forum/bookmarks`
-
-``` swift
-func bookmarksHandler(_ req: Request) throws -> EventLoopFuture<[PostData]> 
-```
-
-Retrieve all `ForumPost`s the user has bookmarked, sorted by creation timestamp.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
-#### Returns
-
-`[PostData]` containing all bookmarked posts.
-
 ### `favoriteAddHandler(_:)`
 
 `POST /api/v3/forum/ID/favorite`
@@ -378,10 +368,18 @@ Remove the specified `Forum` from the user's tagged forums list.
 `GET /api/v3/forum/favorites`
 
 ``` swift
-func favoritesHandler(_ req: Request) throws -> EventLoopFuture<[ForumListData]> 
+func favoritesHandler(_ req: Request) throws -> EventLoopFuture<ForumSearchData> 
 ```
 
 Retrieve the `Forum`s in the user's taggedForum barrel, sorted by title.
+
+URL Parameters:
+
+  - `?sort=STRING` - Sort forums by `create`, `update`, or `title`. Create and update return newest forums first.
+
+  - `?start=INT` - The index into the sorted list of forums to start returning results. 0 for first item, which is the default.
+
+  - `?limit=INT` - The max \# of entries to return. Defaults to 50
 
 #### Parameters
 
@@ -494,10 +492,16 @@ To delete, the user must have an access level allowing them to delete the forum.
 `GET /api/v3/user/forums`
 
 ``` swift
-func ownerHandler(_ req: Request) throws-> EventLoopFuture<[ForumListData]> 
+func ownerHandler(_ req: Request) throws-> EventLoopFuture<ForumSearchData> 
 ```
 
 Retrieve a list of all `Forum`s created by the user, sorted by title.
+
+Query parameters:
+
+  - `?start=INT` - The index into the array of forums to start returning results. 0 for first forum.
+
+  - `?limit=INT` - The max \# of entries to return. Defaults to 50. Clamped to a max value set in Settings.
 
 #### Parameters
 

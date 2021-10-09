@@ -13,7 +13,7 @@ entirely.
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 
@@ -91,11 +91,6 @@ func profileHandler(_ req: Request) throws -> EventLoopFuture<ProfilePublicData>
 
 Retrieves the specified user's profile, as a `ProfilePublicData` object.
 
-This endpoint can be reached with either Basic or Bearer authenticaton. If using Basic
-(requesting user is *not* logged in), the data returned may be a limited subset if the
-profile user's `.limitAccess` setting is `true`, and the `.message` field will contain
-text to inform the viewing user of that fact.
-
 #### Parameters
 
   - req: The incoming `Request`, provided automatically.
@@ -125,11 +120,12 @@ Only the specified user is added to the block list, so as not to explicitly expo
 ownership of any other accounts the blocked user may be using. The blocking of any
 associated user accounts is handled under the hood.
 
-Users with an `.accessLevel` of `.moderator` or higher may not be blocked. A block
-applied to such accounts will be accepted, but is effectively a uni-directional block.
-That is, the blocking user will not see the blocked user, but the blocked privileged
-user will still see the blocking user throughout the public areas of the system, and
-their role accounts will still be visible to the blocking user.
+Users with an `.accessLevel` of `.moderator` or higher may not be blocked.
+Attempting to block a moderator account directly will produce an error.  A block
+applied to an alt account of a moderator will be accepted, but will not include the moderator
+in the set of blocked accounts. Similarly, moderators can block accounts, which has no
+effect on their moderator account but applies bidirectional blocks between their (non-moderator)
+alt accounts and the blocked accounts.
 
 #### Parameters
 
@@ -141,7 +137,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-201 Created on success.
+201 Created on success, 200 OK if user already in block list.
 
 ### `matchAllNamesHandler(_:)`
 
@@ -151,7 +147,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func matchAllNamesHandler(_ req: Request) throws -> EventLoopFuture<[UserHeader]> 
 ```
 
-Retrieves all `User.userSearch` values containing the specified substring,
+Retrieves the first 10 `User.userSearch` values containing the specified substring,
 returning an array of `UserHeader` structs..
 The intended use for this endpoint is to help isolate a particular user in an
 auto-complete type scenario, by searching **all** of the `.displayName`, `.username`
@@ -312,7 +308,7 @@ the current user.
 func reportHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Creates a `Report` regarding the specified `User`.
+Creates a `Report` regarding the specified user's profile, either the text fields or the avatar image.
 
 > 
 
@@ -379,14 +375,8 @@ blocked user and any associated accounts are removed from all blocking user's as
 accounts' blocks caches, and vice versa.
 
 ``` swift
-func removeBlockFromCache(by requester: User, of user: User, on req: Request) throws -> EventLoopFuture<Void> 
+func removeBlockFromCache(by requester: User, of user: User, on req: Request) -> EventLoopFuture<Void> 
 ```
-
-To avoid the potential race condition of multiple blocks being modified simultaneously,
-a simple locking scheme is used for the removal processing. A lock expires after 1
-second if not explicitly deleted. To avoid resulting potential request fulfillment
-blocking, `swiftarr` uses an intermediary to perform the block removals, then updates the
-atomic keyedCache used for filtering.
 
 #### Parameters
 
@@ -411,12 +401,6 @@ and vice versa.
 ``` swift
 func setBlocksCache(by requester: User, of user: User, on req: Request) throws -> EventLoopFuture<Void> 
 ```
-
-To avoid the potential race condition of multiple blocks being modified simultaneously,
-a simple locking scheme is used for the block generation. A lock expires after 1 second
-if not explicitly deleted. To avoid resulting potential request fulfillment blocking,
-`swiftarr` uses an intermediary to perform the block additions, then updates the atomic
-keyedCache used for filtering.
 
 #### Parameters
 

@@ -56,7 +56,7 @@ explicitly logs out on *any* client on *any* device, the token is deleted and th
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 

@@ -56,12 +56,12 @@ The filenames of the post/twarrt's optional images.
 var images: [String]?
 ```
 
-### `replyToID`
+### `replyGroupID`
 
 The ID of the twarrt to which this twarrt is a reply.
 
 ``` swift
-var replyToID: Int?
+var replyGroupID: Int?
 ```
 
 ### `isBookmarked`

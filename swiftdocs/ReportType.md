@@ -36,12 +36,12 @@ An individual `Twarrt`.
 case twarrt
 ```
 
-### `user`
+### `userProfile`
 
 A `User`, although it specifically refers to the user's profile fields.
 
 ``` swift
-case user
+case userProfile
 ```
 
 ### `fez`

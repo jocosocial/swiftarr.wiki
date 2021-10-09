@@ -12,7 +12,7 @@ struct AlertController: APIRouteCollection
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 
@@ -26,22 +26,11 @@ func registerRoutes(_ app: Application) throws
 
 ### `globalNotificationHandler(_:)`
 
-``` swift
-func globalNotificationHandler(_ req: Request) throws -> EventLoopFuture<GlobalNotificationData> 
-```
-
-### `userNotificationHandler(_:)`
+`GET /api/v3/notification/global`
+`GET /api/v3/notification/user`
 
 ``` swift
-func userNotificationHandler(_ req: Request) throws -> EventLoopFuture<UserNotificationData> 
-```
-
-### `userCountNotificationHandler(_:)`
-
-`GET /api/v3/notification/usercounts`
-
-``` swift
-func userCountNotificationHandler(_ req: Request) throws -> EventLoopFuture<UserNotificationCountData> 
+func globalNotificationHandler(_ req: Request) throws -> EventLoopFuture<UserNotificationData> 
 ```
 
 Retrieve info on the number of each type of notification supported by Swiftarr.

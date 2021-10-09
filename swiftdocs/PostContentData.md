@@ -26,7 +26,7 @@ See `ForumController.postUpdateHandler(_:data:)`.
 
 ## Inheritance
 
-`Content`, [`RCFValidatable`](/swiftdocs/RCFValidatable)
+`Content`, `RCFValidatable`
 
 ## Properties
 

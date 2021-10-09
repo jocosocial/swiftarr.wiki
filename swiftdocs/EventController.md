@@ -9,7 +9,7 @@ struct EventController: APIRouteCollection
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 
@@ -44,7 +44,7 @@ Query Parameters:
 
   - ?type=\[official, shadow\]&#9;Only returns events matching the selected type.
 
-  - ?match=STRING&#9;&#9;Returns events whose title or description contain the given string.
+  - ?search=STRING&#9;&#9;Returns events whose title or description contain the given string.
 
 The `?day=STRING` query parameter is intended to make it easy to get schedule events returned even when the cruise is not occurring, for ease of testing..
 The day and date parameters actually return events from 3AM on the given day until 3AM the next day--some events start after midnight and tend to get lost by those

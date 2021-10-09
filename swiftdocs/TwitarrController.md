@@ -9,7 +9,7 @@ struct TwitarrController: APIRouteCollection
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 
@@ -58,13 +58,16 @@ the result set will match all provided filters.
 
   - `?search=STRING` - Only return twarrts whose text contains the search string.
 
-  - `?hashtag=STRING` - Only return twarrts whose text contains the given \#hashtag. The \# is not required in the  value.
+  - `?hashtag=STRING` - Only return twarrts whose text contains the given \#hashtag. The \# is not required in the value.
 
   - `?mentions=STRING` - Only return twarrts that @mention the given username. The @ is not required in the value.
 
   - `?byuser=ID` - Only return twarrts authored by the given user.
 
   - `?inbarrel=ID` - Only return twarrts authored by any user in the given `.seamonkey` type `Barrel`.
+
+  - `?replyGroup=ID` - Only return twarrts in the given replyGroup. The twarrt whose twarrtID == ID is always considered to be in the reply group,
+    even if there are no replies to it.
 
 Parameters that set the anchor. The anchor can be a specific `Twarrt`, a `Date`, or the first or last twarrt in the stream.
 These parameters are mutually exclusive. The default anchor if none is specified is `?from=last`.
@@ -90,8 +93,7 @@ even if there have been more twarrts posted with the hashtag in the interim.
 
   - `?limit=INT` - the maximum number of twarrts to retrieve: 1-200, default is 50
 
-A query without additional parameters defaults to `?limit=50&from=last`, the 50 most
-recent twarrts.
+A query without additional parameters defaults to `?limit=50&from=last`, the 50 most recent twarrts.
 
 `DATE` values can be either `TimeInterval` values (Doubles) since epoch, or ISO8601
 string representations including milliseconds ("yyyy-MM-dd'T'HH:mm:ss.SSSXXXXX"). The
@@ -195,8 +197,7 @@ Retrieve all `Twarrt`s the user has liked.
 func replyHandler(_ req: Request) throws -> EventLoopFuture<Response> 
 ```
 
-Create a `Twarrt` as a reply to an existing twarrt. If the replyTo twarrt is in
-quarantine, the post is rejected.
+Create a `Twarrt` as a reply to an existing twarrt. If the replyTo twarrt is in quarantine, the post is rejected.
 
 > 
 
@@ -418,24 +419,6 @@ Update the specified `Twarrt`.
 #### Returns
 
 `TwarrtData` containing the twarrt's contents and metadata.
-
-### `userHandler(_:)`
-
-`GET /api/v3/twitarr/user`
-
-``` swift
-func userHandler(_ req: Request) throws -> EventLoopFuture<[TwarrtData]> 
-```
-
-Retrieve all `Twarrt`s authored by the user.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
-#### Returns
-
-`[TwarrtData]` containing all twarrts containing mentions.
 
 ### `buildTwarrtData(from:user:on:)`
 

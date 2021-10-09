@@ -13,7 +13,7 @@ entirely.
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Properties
 
@@ -179,10 +179,16 @@ HTTP status 200 on success.
 `POST /api/v3/user/image`
 
 ``` swift
-func imageHandler(_ req: Request) throws -> EventLoopFuture<UploadedImageData> 
+func imageHandler(_ req: Request) throws -> EventLoopFuture<UserHeader> 
 ```
 
-Sets the user's profile image to the file uploaded in the HTTP body.
+Sets the user's profile image to the `ImageUploadData` uploaded in the HTTP body.
+
+  - If the `ImageUploadData` contains image data in the `image` member, that data is processed, saved, and set to user's new image
+
+  - If the `ImageUploadData` contains a filename in the `filename` member, the user's avatar is set to that image file on the server. We don't check whether the file exists.
+
+  - If both members are nil, the user's avatar image is set to nil, which will cause the default image be returned.
 
 > 
 
@@ -197,7 +203,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`UploadedImageData` containing the generated image identifier string.
+`UserHeader` containing the generated image identifier string.
 
 ### `imageRemoveHandler(_:)`
 
@@ -228,13 +234,10 @@ A 5xx response should be reported as a likely bug, please and thank you.
 `GET /api/v3/user/profile`
 
 ``` swift
-func profileHandler(_ req: Request) throws -> UserProfileData 
+func profileHandler(_ req: Request) throws -> ProfilePublicData 
 ```
 
-Retrieves the user's own profile data for editing, as a `UserProfileData` object.
-
-This endpoint can be reached with either Basic or Bearer authenticaton, so that a user
-can customize their profile even if they do not yet have their registration code.
+Retrieves the user's own profile data for editing, as a `ProfilePublicData` object.
 
 > 
 
@@ -256,13 +259,10 @@ can customize their profile even if they do not yet have their registration code
 `POST /api/v3/user/ID/profile` &#9;&#9;&#9;&#9;- for moderator use
 
 ``` swift
-func profileUpdateHandler(_ req: Request) throws -> EventLoopFuture<UserProfileData> 
+func profileUpdateHandler(_ req: Request) throws -> EventLoopFuture<ProfilePublicData> 
 ```
 
 Updates the user's profile.
-
-This endpoint can be reached with either Basic or Bearer authenticaton, so that a user
-can customize their profile even if they do not yet have their registration code.
 
 > 
 
@@ -271,7 +271,6 @@ can customize their profile even if they do not yet have their registration code
 #### Parameters
 
   - req: The incoming `Request`, provided automatically.
-  - data: `UserProfileData` struct containing the editable properties of the profile.
 
 #### Throws
 
@@ -279,7 +278,7 @@ can customize their profile even if they do not yet have their registration code
 
 #### Returns
 
-`UserProfileData` containing the updated editable properties of the profile.
+`ProfilePublicData` containing the updated editable properties of the profile.
 
 ### `whoamiHandler(_:)`
 

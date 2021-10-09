@@ -1,6 +1,5 @@
 # DailyThemeUploadData
 
-Structs in this file should only be used by Admin APIs, that is:​ API calls that require administrator access.
 For admins to upload new daily themes, or edit existing ones.
 
 ``` swift

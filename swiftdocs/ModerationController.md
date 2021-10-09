@@ -1,6 +1,6 @@
 # ModerationController
 
-The collection of `/api/v3/mod/*` route endpoints and handler functions related to moderation tasks..
+The collection of `/api/v3/mod/` route endpoints and handler functions related to moderation tasks.
 
 ``` swift
 struct ModerationController: APIRouteCollection 
@@ -9,9 +9,18 @@ struct ModerationController: APIRouteCollection
 All routes in this group should be restricted to users with moderation priviliges. This controller returns data of
 a privledged nature, including contents of user reports, edit histories of user content, and log data about moderation actions.
 
+Note that some moderation actions aren't in this file. Most such endpoints have a handler method allowing a user
+to operate on their own content, but also allowing a mod to operate on other users' content. For example, `twarrtUpdateHandler` lets
+a user edit a twarrt they wrote, but also lets mods edit any user's twarrt.
+
+The routes in this controller that return data on various Reportable content types are designed to return everything a Mod might need
+to make moderation decisions, all in one call. In many cases that means calls return multiple array types with no paging or array limits.
+In non-degenerate cases the arrays should less than ~20 elements. Additionally, there are few moderators and they won't be calling these
+methods multiple times per second.
+
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 
@@ -28,7 +37,7 @@ func registerRoutes(_ app: Application) throws
 `GET /api/v3/mod/reports`
 
 ``` swift
-func reportsHandler(_ req: Request) throws -> EventLoopFuture<[ReportAdminData]> 
+func reportsHandler(_ req: Request) throws -> EventLoopFuture<[ReportModerationData]> 
 ```
 
 Retrieves the full `Report` model of all reports.
@@ -323,3 +332,144 @@ A 5xx response should be reported as a likely bug, please and thank you.
 #### Returns
 
 `HTTPStatus` .ok if the requested moderation status was set.
+
+### `profileModerationHandler(_:)`
+
+` GET /api/v3/mod/profile/ID`
+
+``` swift
+func profileModerationHandler(_ req: Request) throws -> EventLoopFuture<ProfileModerationData> 
+```
+
+Moderator only. Returns info admins and moderators need to review a User Profile. The returned info pertains to the user's profile and avatar image --
+for example, the web site puts the button allowing mods to edit a user's profile fields on this page.
+
+The `ProfileModerationData` contains:
+
+  - The user's profile info and avatar
+
+  - Previous edits of the profile and avatar
+
+  - Reports against the user's profile
+
+  - The user's current  moderation status.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezModerationData` containing a bunch of data pertinient to moderating the forum.
+
+### `profileSetModerationStateHandler(_:)`
+
+` POST /api/v3/mod/profile/ID/setstate/STRING`
+
+``` swift
+func profileSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Moderator only. Sets the moderation state enum on the profile idententified by userID to the `ModerationState` in STRING.
+Logs the action to the moderator log unless the moderator is changing state on their own profile..
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`HTTPStatus` .ok if the requested moderation status was set.
+
+### `userModerationHandler(_:)`
+
+` GET /api/v3/mod/user/ID`
+
+``` swift
+func userModerationHandler(_ req: Request) throws -> EventLoopFuture<UserModerationData> 
+```
+
+Moderator only. Returns info admins and moderators need to review a User.
+
+The `UserModerationData` contains:
+
+  - UserHeaders for the User's primary account and any sub-accounts.
+
+  - Reports against content authored by any of the above accounts, for all content types (twarrt, forum posts, profile, user image)
+
+  - The user's current access level.
+
+  - Any temp ban the user has.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`FezModerationData` containing a bunch of data pertinient to moderating the forum.
+
+### `userSetAccessLevelHandler(_:)`
+
+` POST /api/v3/mod/user/ID/setaccesslevel/STRING`
+
+``` swift
+func userSetAccessLevelHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Moderator only. Sets the accessLevel enum on the user idententified by userID to the `UserAccessLevel` in STRING.
+Moderators (and above) cannot use this method to change the access level of other mods (and above). Nor can they use this to
+reduce their own access level to non-moderator status.
+
+The primary account and all sub-accounts linked to the given User account are affected by the temporary ban. The passed-in UserID may
+be either a primary or sub-account.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`HTTPStatus` .ok if the requested access level was set.
+
+### `applyUserTempQuarantine(_:)`
+
+` POST /api/v3/mod/user/ID/tempquarantine/INT`
+
+``` swift
+func applyUserTempQuarantine(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Moderator only. Applies a tempory quarantine on a user for INT hours, starting immediately. While quarantined, the user may not
+create or edit content, but can still read others' content. They can still talk in private Seamail chats.
+
+The primary account and all sub-accounts linked to the given User account are affected by the temporary ban. The passed-in UserID may
+be either a primary or sub-account.
+
+#### Parameters
+
+  - req: The incoming `Request`, provided automatically.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`HTTPStatus` .ok if the requested access level was set.

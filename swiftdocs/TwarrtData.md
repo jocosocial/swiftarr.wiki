@@ -108,12 +108,12 @@ The filenames of the twarrt's optional images.
 var images: [String]?
 ```
 
-### `replyToID`
+### `replyGroupID`
 
-The ID of the twarrt to which this twarrt is a reply.
+If this twarrt is part of a Reply Group, the ID of the group. If replyGroupID == twarrtID, this twarrt is the start of a Reply Group.
 
 ``` swift
-var replyToID: Int?
+var replyGroupID: Int?
 ```
 
 ### `isBookmarked`

@@ -9,7 +9,7 @@ struct FezController: APIRouteCollection
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 
@@ -359,7 +359,7 @@ The owner of a fez may Cancel the fez, which tells the members the fez was cance
 func updateHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
 ```
 
-Update the specified FriendlyFez with the supplied data.
+Update the specified FriendlyFez with the supplied data. Updating a cancelled fez will un-cancel it.
 
 > 
 

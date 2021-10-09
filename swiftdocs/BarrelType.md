@@ -100,6 +100,16 @@ A generic barrel of strings.
 case userWords
 ```
 
+## Properties
+
+### `sortOrder`
+
+Provide case values for the sorting order.
+
+``` swift
+private var sortOrder: Int 
+```
+
 ## Operators
 
 ### `==`

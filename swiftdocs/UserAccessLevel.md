@@ -1,16 +1,17 @@
 # UserAccessLevel
 
 All API endpoints are protected by a minimum user access level.
-This `enum` structure is ordered and should *never* be modified when
-working with stored production `User` data – bad things will happen.
+This `enum` structure MUST match the values in `CreateCustomEnums` in SchemaCreation.swift
+as this enum is part of the database schema. This enum is also sent out in several Data Transfer Object types.
+Think very carefully about modifying these values.
 
 ``` swift
-enum UserAccessLevel: UInt8, Codable 
+enum UserAccessLevel: String, Codable 
 ```
 
 ## Inheritance
 
-`Codable`, `UInt8`
+`Codable`, `Comparable`, `String`
 
 ## Enumeration Cases
 
@@ -81,6 +82,18 @@ case admin
 
 ## Methods
 
+### `fromRawString(_:)`
+
+``` swift
+static func fromRawString(_ str: String) -> Self? 
+```
+
+### `visibleName()`
+
+``` swift
+func visibleName() -> String 
+```
+
 ### `hasAccess(_:)`
 
 Ensures that the access level of self grants at least the access level given in `level`.
@@ -117,4 +130,12 @@ change user levels FROM any of \[unverified, banned, quarantined, verified\] TO 
 
 ``` swift
 func canModerateUsers() -> Bool 
+```
+
+## Operators
+
+### `<`
+
+``` swift
+static func < (lhs: UserAccessLevel, rhs: UserAccessLevel) -> Bool 
 ```

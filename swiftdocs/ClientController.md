@@ -9,7 +9,7 @@ struct ClientController: APIRouteCollection
 
 ## Inheritance
 
-[`APIRouteCollection`](/swiftdocs/APIRouteCollection)
+`APIRouteCollection`
 
 ## Methods
 
@@ -80,3 +80,9 @@ the numeric form makes for a prettier URL.
 #### Returns
 
 `[UserHeader]` containing all updated users.
+
+### `prometheusMetricsSource(_:)`
+
+``` swift
+func prometheusMetricsSource(_ req: Request) -> EventLoopFuture<String> 
+```

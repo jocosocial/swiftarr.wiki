@@ -14,7 +14,7 @@ Included in:
 
 Returned by:
 
-  - `GET /api/v3/mod/twarrt/id`
+  - `GET /api/v3/mod/forum/id`
 
 ## Inheritance
 

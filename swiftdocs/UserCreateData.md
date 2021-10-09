@@ -16,7 +16,7 @@ See `UserController.createHandler(_:data:)`, `UserController.addHandler(_:data:)
 
 ## Inheritance
 
-`Content`, [`RCFValidatable`](/swiftdocs/RCFValidatable)
+`Content`, `RCFValidatable`
 
 ## Properties
 

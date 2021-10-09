@@ -12,7 +12,7 @@ See `ForumController.forumCreateHandler(_:data:)`.
 
 ## Inheritance
 
-`Content`, [`RCFValidatable`](/swiftdocs/RCFValidatable)
+`Content`, `RCFValidatable`
 
 ## Properties
 

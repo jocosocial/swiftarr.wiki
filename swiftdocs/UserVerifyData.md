@@ -12,7 +12,7 @@ See `UserController.verifyHandler(_:data:)`.
 
 ## Inheritance
 
-`Content`, [`RCFValidatable`](/swiftdocs/RCFValidatable)
+`Content`, `RCFValidatable`
 
 ## Properties
 

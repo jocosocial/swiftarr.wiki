@@ -16,7 +16,7 @@ See: `FezController.createHandler(_:data:)`, `FezController.updateHandler(_:data
 
 ## Inheritance
 
-`Content`, [`RCFValidatable`](/swiftdocs/RCFValidatable)
+`Content`, `RCFValidatable`
 
 ## Properties
 

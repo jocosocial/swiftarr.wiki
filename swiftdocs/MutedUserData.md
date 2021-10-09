@@ -24,10 +24,10 @@ The name of the barrel.
 let name: String
 ```
 
-### `seamonkeys`
+### `mutedUsers`
 
 The muted `User`s.
 
 ``` swift
-var seamonkeys: [SeaMonkey]
+var mutedUsers: [UserHeader]
 ```

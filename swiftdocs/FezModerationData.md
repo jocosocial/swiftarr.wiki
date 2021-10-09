@@ -45,5 +45,5 @@ var edits: [FezEditLogData]
 ### `reports`
 
 ``` swift
-var reports: [ReportAdminData]
+var reports: [ReportModerationData]
 ```

@@ -45,5 +45,5 @@ var edits: [PostEditLogData]
 ### `reports`
 
 ``` swift
-var reports: [ReportAdminData]
+var reports: [ReportModerationData]
 ```

@@ -141,6 +141,14 @@ The max number of people for the activity. Set by the host.
 var maxParticipants: Int
 ```
 
+### `cancelled`
+
+TRUE if the fez has been cancelled by the owner. Cancelled fezzes should display CANCELLED so users know not to show up, but cancelled fezzes are not deleted.
+
+``` swift
+var cancelled: Bool
+```
+
 ### `lastModificationTime`
 
 The most recent of:​ Creation time for the fez, time of the last post (may not exactly match post time), user add/remove, or update to fezzes' fields.
