@@ -1,6 +1,6 @@
 Each controller is a collection of route handlers, and each route handler is registered to a specific HTTP method and path.
 
-[[AdminController]] [AdminControllerSummary](/AdminControllerSummary)
+[[AdminController]] [[Method Summary|AdminControllerSummary]]
 
 [[ModerationController]]
 
