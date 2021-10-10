@@ -3,7 +3,7 @@
 Used to return the day's theme.
 
 ``` swift
-struct DailyThemeData: Content 
+public struct DailyThemeData: Content 
 ```
 
 Returned by: `GET /api/v3/notifications/dailythemes`

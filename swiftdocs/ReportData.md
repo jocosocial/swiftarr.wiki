@@ -3,7 +3,7 @@
 Used to submit a message with a `Report`.
 
 ``` swift
-struct ReportData: Content 
+public struct ReportData: Content 
 ```
 
 Required by:

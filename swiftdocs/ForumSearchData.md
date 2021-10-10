@@ -4,7 +4,7 @@ Used to return a (partial) list of forums along with the number of forums in the
 forums need not be from the same category. Instead, this returns forums that match a common attribute acoss all categores.
 
 ``` swift
-struct ForumSearchData: Content 
+public struct ForumSearchData: Content 
 ```
 
 Returned by:

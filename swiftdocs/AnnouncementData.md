@@ -3,7 +3,7 @@
 An announcement to display to all users.
 
 ``` swift
-struct AnnouncementData: Content 
+public struct AnnouncementData: Content 
 ```
 
 > 

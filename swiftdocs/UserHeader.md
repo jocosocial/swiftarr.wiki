@@ -3,7 +3,7 @@
 Used to obtain a user's current header information (name and image) for attributed content.
 
 ``` swift
-struct UserHeader: Content 
+public struct UserHeader: Content 
 ```
 
 Returned by:

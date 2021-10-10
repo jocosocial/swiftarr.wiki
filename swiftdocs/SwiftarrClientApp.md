@@ -4,7 +4,7 @@ Names of clients that consume the Swiftarr client API. Used in the `DisabledFeat
 Clients:​ Be sure to anticipate server values not listed here.
 
 ``` swift
-enum SwiftarrClientApp: String, Content, CaseIterable 
+public enum SwiftarrClientApp: String, Content, CaseIterable 
 ```
 
 ## Inheritance

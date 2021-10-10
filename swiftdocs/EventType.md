@@ -3,7 +3,7 @@
 The type of `Event`.
 
 ``` swift
-enum EventType: String, Codable 
+public enum EventType: String, Codable 
 ```
 
 ## Inheritance

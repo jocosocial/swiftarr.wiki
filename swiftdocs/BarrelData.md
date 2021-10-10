@@ -3,7 +3,7 @@
 Used to return the contents of a user-owned `.seamonkey` or `.userWords` `Barrel`.
 
 ``` swift
-struct BarrelData: Content 
+public struct BarrelData: Content 
 ```
 
 Returned by:

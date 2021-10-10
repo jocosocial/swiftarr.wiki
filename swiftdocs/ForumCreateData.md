@@ -3,7 +3,7 @@
 Used to create a new `Forum`.
 
 ``` swift
-struct ForumCreateData: Content 
+public struct ForumCreateData: Content 
 ```
 
 Required by: `POST /api/v3/forum/categories/ID/create`

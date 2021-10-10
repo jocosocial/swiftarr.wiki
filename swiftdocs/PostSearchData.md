@@ -4,7 +4,7 @@ Used to return info about a search for `ForumPost`s. Like forums, this returns a
 However, this gives the results of a search for posts across all the forums.
 
 ``` swift
-struct PostSearchData: Content 
+public struct PostSearchData: Content 
 ```
 
 Returned by: `GET /api/v3/forum/post/search`

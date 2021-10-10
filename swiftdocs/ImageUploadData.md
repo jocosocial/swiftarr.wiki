@@ -6,7 +6,7 @@ would be an Enum with associated values, except Codable support becomes a pain a
 what the equivalent JSON struct will look like.
 
 ``` swift
-struct ImageUploadData: Content 
+public struct ImageUploadData: Content 
 ```
 
 Required by: `POST /api/v3/user/image`

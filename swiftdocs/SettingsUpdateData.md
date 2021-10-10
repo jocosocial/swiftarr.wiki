@@ -4,7 +4,7 @@ Used to update the `Settings` values. Doesn't update everything--some values are
 that they'll persist through app launches. Any optional values set to nil are not used to update Settings values.
 
 ``` swift
-struct SettingsUpdateData: Content 
+public struct SettingsUpdateData: Content 
 ```
 
 Required by: `POST /api/v3/events/update`

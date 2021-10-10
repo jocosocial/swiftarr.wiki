@@ -31,13 +31,9 @@ func typesHandler(_ req: Request) throws -> EventLoopFuture<[String]>
 
 Retrieve a list of all values for `FezType` as strings.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`[String]` containing the `.label` value for each type.
+An array of `String` containing the `.label` value for each type.
 
 ### `openHandler(_:)`
 
@@ -49,7 +45,7 @@ func openHandler(_ req: Request) throws -> EventLoopFuture<[FezData]>
 
 Retrieve FriendlyFezzes with open slots and a startTime of no earlier than one hour ago. Results are returned sorted by start time, then by title.
 
-URL Query Parameters:
+**URL Query Parameters:**
 
   - `?cruiseday=INT` - Only return fezzes occuring on this day of the cruise. Embarkation Day is day 0.
 
@@ -59,17 +55,13 @@ URL Query Parameters:
 
   - `?limit=INT` - The maximum number of fezzes to return; defaults to 50.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Throws
 
 A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`[FezData]` containing all current fezzes with open slots.
+An array of [[​FezData]] containing current fezzes with open slots.
 
 ### `joinedHandler(_:)`
 
@@ -81,15 +73,13 @@ func joinedHandler(_ req: Request) throws -> EventLoopFuture<[FezData]>
 
 Retrieve all the FriendlyFez chats that the user has joined.
 
-Query Parameters:
-`?type=STRING` -&#9;Only return fezzes of the given fezType. See `FezType` for a list.
-`?excludetype=STRING` - Don't return fezzes of the given type. See `FezType` for a list.
+**Query Parameters:**
+
+  - `?type=STRING` -&#9;Only return fezzes of the given fezType. See `FezType` for a list.
+
+  - `?excludetype=STRING` - Don't return fezzes of the given type. See `FezType` for a list.
 
 `/GET /api/v3/fez/types` is  the canonical way to get the list of acceptable values. Type and excludetype are exclusive options, obv.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
 
 #### Throws
 
@@ -97,7 +87,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`[FezData]` containing all the fezzes joined by the user.
+An array of [[​FezData]] containing all the fezzes joined by the user.
 
 ### `ownerHandler(_:)`
 
@@ -111,13 +101,11 @@ Retrieve the FriendlyFez barrels created by the user.
 
 > 
 
-Query Parameters:
-`?type=STRING` -&#9;Only return fezzes of the given fezType. See `FezType` for a list.
-`?excludetype=STRING` - Don't return fezzes of the given type. See `FezType` for a list.
+**Query Parameters:**
 
-#### Parameters
+  - `?type=STRING` -&#9;Only return fezzes of the given fezType. See `FezType` for a list.
 
-  - req: The incoming `Request`, provided automatically.
+  - `?excludetype=STRING` - Don't return fezzes of the given type. See `FezType` for a list.
 
 #### Throws
 
@@ -125,7 +113,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`[FezData]` containing all the fezzes created by the user.
+An array of [[​FezData]] containing all the fezzes created by the user.
 
 ### `fezHandler(_:)`
 
@@ -147,7 +135,7 @@ However, the returned readCount is the value before updating. If there's 5 posts
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in the URL path.
 
 #### Throws
 
@@ -155,7 +143,7 @@ However, the returned readCount is the value before updating. If there's 5 posts
 
 #### Returns
 
-`FezDetailData` with fez info and all discussion posts.
+[[​FezDetailData]] with fez info and all discussion posts.
 
 ### `joinHandler(_:)`
 
@@ -172,7 +160,7 @@ reached, the user is added to the waiting list.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in the URL path.
 
 #### Throws
 
@@ -180,7 +168,7 @@ reached, the user is added to the waiting list.
 
 #### Returns
 
-`FezData` containing the updated fez data.
+[[​FezData]] containing the updated fez data.
 
 ### `unjoinHandler(_:)`
 
@@ -196,7 +184,7 @@ participant list.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in the URL path.
 
 #### Throws
 
@@ -204,7 +192,7 @@ participant list.
 
 #### Returns
 
-`FezData` containing the updated fez data.
+[[​FezData]] containing the updated fez data.
 
 ### `postAddHandler(_:)`
 
@@ -216,11 +204,12 @@ func postAddHandler(_ req: Request) throws -> EventLoopFuture<Response>
 
 Add a `FezPost` to the specified `FriendlyFez`.
 
-> 
+Open fez types are only permitted to have 1 image per post. Private fezzes (aka Seamail) cannot have any images.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically
+  - fezID: in URL path
+  - requestBody: [[PostContentData]]
 
 #### Throws
 
@@ -228,7 +217,7 @@ Add a `FezPost` to the specified `FriendlyFez`.
 
 #### Returns
 
-`FezData` containing the updated fez discussion.
+[[​FezData]] containing the updated fez discussion.
 
 ### `postDeleteHandler(_:)`
 
@@ -242,8 +231,15 @@ Delete a `FezPost`.
 
 #### Parameters
 
-  - Throws: 403 error if user is not the post author. 404 error if the fez is not available. A 5xx response should be reported as a likely bug, please and thank you.
-  - Returns: `FezData` containing the updated fez discussion.
+  - fezID: in URL path
+
+#### Throws
+
+403 error if user is not the post author. 404 error if the fez is not available. A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+[[​FezData]] containing the updated fez discussion.
 
 ### `reportFezPostHandler(_:)`
 
@@ -257,12 +253,10 @@ Creates a `Report` regarding the specified `FezPost`.
 
 > 
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `ReportData` containing an optional accompanying message.
+  - postID: in URL path, the ID of the post being reported.
+  - requestBody: [[ReportData]] payload in the HTTP body.
 
 #### Returns
 
@@ -289,11 +283,9 @@ values are unknown/not applicable. Clients should convert nils in these fields t
 A value of 0 in either the `.minCapacity` or `.maxCapacity` fields indicates an undefined
 limit: "there is no minimum", "there is no maximum".
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - requestBody: [[FezContentData]] payload in the HTTP body.
 
 #### Throws
 
@@ -301,7 +293,7 @@ limit: "there is no minimum", "there is no maximum".
 
 #### Returns
 
-`FezData` containing the newly created fez.
+[[​FezData]] containing the newly created fez.
 
 ### `cancelHandler(_:)`
 
@@ -311,11 +303,14 @@ limit: "there is no minimum", "there is no maximum".
 func cancelHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
 ```
 
-Cancel a FriendlyFez.
+Cancel a FriendlyFez. Owner only. Cancelling a Fez is different from deleting it. A canceled fez is still visible; members may still post to it.
+But, a cenceled fez does not show up in searches for open fezzes, and should be clearly marked in UI to indicate that it's been canceled.
+
+> 
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in URL path.
 
 #### Throws
 
@@ -323,7 +318,7 @@ Cancel a FriendlyFez.
 
 #### Returns
 
-`FezData` with the updated fez info.
+[[​FezData]] with the updated fez info.
 
 ### `fezDeleteHandler(_:)`
 
@@ -341,7 +336,7 @@ The owner of a fez may Cancel the fez, which tells the members the fez was cance
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in URL path.
 
 #### Throws
 
@@ -363,12 +358,10 @@ Update the specified FriendlyFez with the supplied data. Updating a cancelled fe
 
 > 
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `FezContentData` containing the new fez parameters.
+  - fezID: in URL path.
+  - requestBody: [[FezContentData]] payload in the HTTP body.
 
 #### Throws
 
@@ -376,7 +369,7 @@ Update the specified FriendlyFez with the supplied data. Updating a cancelled fe
 
 #### Returns
 
-`FezData` containing the updated fez info.
+[[​FezData]] containing the updated fez info.
 
 ### `userAddHandler(_:)`
 
@@ -390,7 +383,8 @@ Add the specified `User` to the specified FriendlyFez barrel. This lets a fez ow
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in URL path.
+  - userID: in URL path.
 
 #### Throws
 
@@ -398,7 +392,7 @@ Add the specified `User` to the specified FriendlyFez barrel. This lets a fez ow
 
 #### Returns
 
-`FezData` containing the updated fez info.
+[[​FezData]] containing the updated fez info.
 
 ### `userRemoveHandler(_:)`
 
@@ -412,7 +406,8 @@ Remove the specified `User` from the specified FriendlyFez barrel. This lets a f
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in URL path.
+  - userID: in URL path.
 
 #### Throws
 
@@ -420,7 +415,7 @@ Remove the specified `User` from the specified FriendlyFez barrel. This lets a f
 
 #### Returns
 
-`FezData` containing the updated fez info.
+[[​FezData]] containing the updated fez info.
 
 ### `reportFezHandler(_:)`
 
@@ -435,12 +430,10 @@ Fez with reportable content in its Title, Info, or Location fields, or a bunch o
 
 > 
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `ReportData` containing an optional accompanying message.
+  - fezID: in URL path, the Fez ID to report.
+  - requestBody: [[ReportData]]
 
 #### Returns
 

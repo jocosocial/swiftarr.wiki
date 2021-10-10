@@ -3,7 +3,7 @@
 Used to return a `Twarrt`'s data.
 
 ``` swift
-struct TwarrtData: Content 
+public struct TwarrtData: Content 
 ```
 
 Returned by:
@@ -110,7 +110,7 @@ var images: [String]?
 
 ### `replyGroupID`
 
-If this twarrt is part of a Reply Group, the ID of the group. If replyGroupID == twarrtID, this twarrt is the start of a Reply Group.
+If this twarrt is part of a Reply Group, the ID of the group. If replyGroupID == twarrtID, this twarrt is the start of a Reply Group. If nil, there are no replies to this twarrt.
 
 ``` swift
 var replyGroupID: Int?

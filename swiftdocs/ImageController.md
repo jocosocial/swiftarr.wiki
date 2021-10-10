@@ -54,7 +54,7 @@ call the `/api/v3/image/user/` endpoints instead--these endpoints return identic
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - STRING: A reference to the image, returned from another API call.
 
 #### Throws
 
@@ -84,7 +84,7 @@ call the `/api/v3/image/user/` endpoints instead--these endpoints return identic
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - STRING: A reference to the image, returned from another API call.
 
 #### Throws
 
@@ -111,7 +111,7 @@ versions of this call return differently-sized versions of the same image when c
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - STRING: A reference to the image, returned from another API call.
 
 #### Throws
 
@@ -145,7 +145,7 @@ user-created avatars, as the user's userImage will be nil if they have no custom
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - ID: A userID value, in the URL path.
 
 #### Throws
 
@@ -170,7 +170,7 @@ Please don't use this method to show identicons for all users everywhere. Users 
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - ID: A userID value, in the URL path.
 
 #### Throws
 

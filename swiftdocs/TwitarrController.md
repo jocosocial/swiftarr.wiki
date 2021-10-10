@@ -29,11 +29,11 @@ func registerRoutes(_ app: Application) throws
 func twarrtHandler(_ req: Request) throws -> EventLoopFuture<TwarrtDetailData> 
 ```
 
-Retrieve the specfied `Twarrt` with full user `LikeType` data.
+Retrieve the specfied `Twarrt` with full user [[LikeType]] data.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path
 
 #### Throws
 
@@ -41,7 +41,7 @@ Retrieve the specfied `Twarrt` with full user `LikeType` data.
 
 #### Returns
 
-`TwarrtDetaildata` containing the specified twarrt.
+[[​TwarrtDetailData]] containing the specified twarrt.
 
 ### `twarrtsHandler(_:)`
 
@@ -52,6 +52,8 @@ func twarrtsHandler(_ req: Request) throws -> EventLoopFuture<[TwarrtData]>
 ```
 
 Retrieve an array of `Twarrt`s. This query supports several optional query parameters.
+
+**URL Query Parameters**
 
 Parameters that filter the set of returned `Twarrt`s. These may be combined (but only one instance of each);
 the result set will match all provided filters.
@@ -101,17 +103,13 @@ numeric value method is recommended.
 
 > 
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Throws
 
 400 error if a date parameter was supplied and is in an unknown format.
 
 #### Returns
 
-`[TwarrtData]` containing the requested twarrts.
+An array of [[​TwarrtData]] containing the requested twarrts.
 
 ### `bookmarkAddHandler(_:)`
 
@@ -125,7 +123,7 @@ Add a bookmark of the specified `Twarrt`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path
 
 #### Throws
 
@@ -147,11 +145,15 @@ Remove a bookmark of the specified `Twarrt`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path
 
 #### Throws
 
 400 error if the user has not bookmarked any twarrts.
+
+#### Returns
+
+204 NoContent on success.
 
 ### `bookmarksHandler(_:)`
 
@@ -163,13 +165,9 @@ func bookmarksHandler(_ req: Request) throws -> EventLoopFuture<[TwarrtData]>
 
 Retrieve all `Twarrt`s the user has bookmarked.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`[TwarrtData]` containing all bookmarked posts.
+An array of [[​TwarrtData]] containing all bookmarked posts.
 
 ### `likesHandler(_:)`
 
@@ -187,7 +185,7 @@ Retrieve all `Twarrt`s the user has liked.
 
 #### Returns
 
-`[TwarrtData]` containing all liked posts.
+An array of [[​TwarrtData]] containing all liked posts.
 
 ### `replyHandler(_:)`
 
@@ -201,9 +199,12 @@ Create a `Twarrt` as a reply to an existing twarrt. If the replyTo twarrt is in 
 
 > 
 
+One feature of this system for replies is that `TwarrtData.replyGroupID` can be used to discern whether a twarrt is part of a reply-group or not.
+
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path. The twarrt to reply to.
+  - requestBody: [[PostContentData]]
 
 #### Throws
 
@@ -211,7 +212,7 @@ Create a `Twarrt` as a reply to an existing twarrt. If the replyTo twarrt is in 
 
 #### Returns
 
-`TwarrtData` containing the twarrt's contents and metadata. HTTP 201 status if successful.
+A [[​TwarrtData]] containing the twarrt's contents and metadata. HTTP 201 status if successful.
 
 ### `twarrtCreateHandler(_:)`
 
@@ -223,15 +224,13 @@ func twarrtCreateHandler(_ req: Request) throws -> EventLoopFuture<Response>
 
 Create a new `Twarrt` in the twitarr stream.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - requestBody: [[PostContentData]]
 
 #### Returns
 
-`TwarrtData` containing the twarrt's contents and metadata. HTTP 201 status if successful.
+[[​TwarrtData]] containing the twarrt's contents and metadata. HTTP 201 status if successful.
 
 ### `twarrtDeleteHandler(_:)`
 
@@ -246,7 +245,7 @@ Delete the specified `Twarrt`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path. The twarrt to delete.
 
 #### Throws
 
@@ -269,12 +268,10 @@ threshold for auto-quarantining, it is quarantined.
 
 > 
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `ReportData` containing an optional accompanying message.
+  - twarrtID: in URL path. The twarrt to report.
+  - requestBody: [[ReportData]]
 
 #### Throws
 
@@ -296,7 +293,7 @@ Add a "laugh" reaction to the specified `Twarrt`. If there is an existing `LikeT
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path.
 
 #### Throws
 
@@ -304,7 +301,7 @@ Add a "laugh" reaction to the specified `Twarrt`. If there is an existing `LikeT
 
 #### Returns
 
-`TwarrtData` containing the updated like info.
+[[​TwarrtData]] containing the updated like info.
 
 ### `twarrtLikeHandler(_:)`
 
@@ -318,7 +315,7 @@ Add a "like" reaction to the specified `Twarrt`. If there is an existing `LikeTy
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path.
 
 #### Throws
 
@@ -326,7 +323,7 @@ Add a "like" reaction to the specified `Twarrt`. If there is an existing `LikeTy
 
 #### Returns
 
-`TwarrtData` containing the updated like info.
+[[​TwarrtData]] containing the updated like info.
 
 ### `twarrtLoveHandler(_:)`
 
@@ -340,7 +337,7 @@ Add a "love" reaction to the specified `Twarrt`. If there is an existing `LikeTy
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path.
 
 #### Throws
 
@@ -348,7 +345,7 @@ Add a "love" reaction to the specified `Twarrt`. If there is an existing `LikeTy
 
 #### Returns
 
-`TwarrtData` containing the updated like info.
+[[​TwarrtData]] containing the updated like info.
 
 ### `twarrtReactHandler(_:likeType:)`
 
@@ -370,7 +367,7 @@ func twarrtReactHandler(_ req: Request, likeType: LikeType) throws -> EventLoopF
 
 #### Returns
 
-`TwarrtData` containing the updated like info.
+[[​TwarrtData]] containing the updated like info.
 
 ### `twarrtUnreactHandler(_:)`
 
@@ -385,7 +382,7 @@ Remove a `LikeType` reaction from the specified `Twarrt`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path.
 
 #### Throws
 
@@ -393,7 +390,7 @@ Remove a `LikeType` reaction from the specified `Twarrt`.
 
 #### Returns
 
-`TwarrtData` containing the updated like info.
+[[​TwarrtData]] containing the updated like info.
 
 ### `twarrtUpdateHandler(_:)`
 
@@ -405,12 +402,10 @@ func twarrtUpdateHandler(_ req: Request) throws -> EventLoopFuture<Response>
 
 Update the specified `Twarrt`.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `PostContentData` containing the twarrt's text and image filename.
+  - twarrtID: in URL path.
+  - requestBody: [[PostContentData]]
 
 #### Throws
 
@@ -418,7 +413,7 @@ Update the specified `Twarrt`.
 
 #### Returns
 
-`TwarrtData` containing the twarrt's contents and metadata.
+[[​TwarrtData]] containing the twarrt's contents and metadata.
 
 ### `buildTwarrtData(from:user:on:)`
 

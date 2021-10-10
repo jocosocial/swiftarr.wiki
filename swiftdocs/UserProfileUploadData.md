@@ -3,7 +3,7 @@
 Used to edit the current user's profile contents. For profile data on users, see `ProfilePublicData`.
 
 ``` swift
-struct UserProfileUploadData: Content 
+public struct UserProfileUploadData: Content 
 ```
 
 Required by:

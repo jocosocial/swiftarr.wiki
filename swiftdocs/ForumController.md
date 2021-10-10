@@ -33,17 +33,13 @@ Retrieve a list of  forum `Category`s, sorted by type (admin, user) and title. A
 access level, which implies those categories won't be shown if you don't provide a login token. Without a token, the 'accessible to anyone' categories
 are returned. You'll still need to be logged in to see the contents of the categories, or post, or do much anything else.
 
-Requiest parameters:
+**URL Query Parameters:**
 
   - `?cat=UUID` Only return information about the given category. Will still return an array of `CategoryData`.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`[CategoryData]` containing all category IDs and titles.
+An array of [[​CategoryData]] containing all category IDs and titles. Or just the one, if you use the ?cat parameter.
 
 ### `categoryForumsHandler(_:)`
 
@@ -55,13 +51,15 @@ func categoryForumsHandler(_ req: Request) throws -> EventLoopFuture<CategoryDat
 
 Retrieve a list of forums in the specifiec `Category`. Will not return forums created by blocked users.
 
-  - `?sort=STRING` - Sort forums by `create`, `update`, or `title`. Create and update return newest forums first.
+**URL Query Parameters:**
+
+  - `?sort=[create, update, title]` - Sort forums by `create`, `update`, or `title`. Create and update return newest forums first.
 
   - `?start=INT` - The index into the sorted list of forums to start returning results. 0 for first item, which is the default.
 
   - `?limit=INT` - The max \# of entries to return. Defaults to 50
 
-These options set the anchor point for returning threads. By default the anchor is 'newest create date'. When sorting on
+beforedate and afterdate set the anchor point for returning threads. By default the anchor is 'newest create date'. When sorting on
 update time, these params may be used to ensure a series of calls see (mostly) contiguous resullts. As users keep posting
 to threads, the sorting for most recently updated threads is constantly changing. A paged UI, for example, may show N threads
 per page and use beforedate/afterdate as the user moves between pages to ensure continuity.
@@ -78,17 +76,13 @@ If you want to ensure you have all the threads in a category, you can sort by cr
 the last time you asked. If you want to update last post times and post counts, you can sort by update time and get the
 latest updates.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Throws
 
 404 error if the category ID is not valid.
 
 #### Returns
 
-`CategoryData` containing category forums.
+[[​CategoryData]] containing category forums.
 
 ### `forumHandler(_:)`
 
@@ -101,7 +95,7 @@ func forumHandler(_ req: Request) throws -> EventLoopFuture<ForumData>
 Retrieve a `Forum` with all its `ForumPost`s. Content from blocked or muted users,
 or containing user's muteWords, is not returned. Posts are always sorted by creation time.
 
-Query parameters:
+**URL Query Parameters:**
 
   - `?start=INT` - The index into the array of posts to start returning results. 0 for first post. Not compatible with `startPost`.
 
@@ -110,10 +104,11 @@ Query parameters:
   - `?limit=INT` - The max \# of entries to return. Defaults to 50. Clamped to a max value set in Settings.
 
 The first post in the result `posts` array (assuming it isn't blocked/muted) will be, in priority order:
-\- The `start`-th post in the thread (first post has index 0).
-\- The post with id of `startPost`
-\- The page of thread posts (with `limit` as pagesize) that contains the last post read by the user.
-\- The first post in the thread.
+
+1.  The `start`-th post in the thread (first post has index 0).
+2.  The post with id of `startPost`
+3.  The page of thread posts (with `limit` as pagesize) that contains the last post read by the user.
+4.  The first post in the thread.
 
 Start and Limit do not take blocks and mutes into account, matching the behavior of the totalPosts values. Instead, when asking for e.g. the first 50 posts in a thread,
 you may only receive 46 posts, as 4 posts in that batch were blocked/muted. To continue reading the thread, ask to start with post 50 (not post 47)--you'll receive however
@@ -122,7 +117,7 @@ comes back to the forum, they should come back to the same place they were in pr
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - forumID: in URL path
 
 #### Throws
 
@@ -130,7 +125,7 @@ comes back to the forum, they should come back to the same place they were in pr
 
 #### Returns
 
-`ForumData` containing the forum's metadata and posts.
+[[​ForumData]] containing the forum's metadata and posts.
 
 ### `forumMatchHandler(_:)`
 
@@ -140,9 +135,10 @@ comes back to the forum, they should come back to the same place they were in pr
 func forumMatchHandler(_ req: Request) throws -> EventLoopFuture<ForumSearchData> 
 ```
 
-Retrieve all `Forum`s in all categories whose title contains the specified string.
+Retrieve all `Forum`s in all categories whose title contains the specified string. Results will be sorted in decending order of creation time.
+Does not return results from categories for which the user does not have access.
 
-Query parameters:
+**URL Query Parameters**:
 
   - `?start=INT` - The index into the array of forums to start returning results. 0 for first forum.
 
@@ -150,11 +146,11 @@ Query parameters:
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - searchString: In the URL path.
 
 #### Returns
 
-`[ForumListData]` containing all matching forums.
+An array of [[​ForumListData]] containing all matching forums.
 
 ### `postForumHandler(_:)`
 
@@ -166,7 +162,7 @@ func postForumHandler(_ req: Request) throws -> EventLoopFuture<ForumData>
 
 Retrieve the `ForumData` of the specified `ForumPost`'s parent `Forum`.
 
-Query parameters:
+**URL Query Parameters**:
 
   - `?start=INT` - The index into the array of posts to start returning results. 0 for first post.
 
@@ -183,7 +179,7 @@ comes back to the forum, they should come back to the same place they were in pr
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: In the URL path.
 
 #### Throws
 
@@ -191,7 +187,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`ForumData` containing the post's parent forum.
+[[​ForumData]] containing the post's parent forum.
 
 ### `eventForumHandler(_:)`
 
@@ -204,7 +200,7 @@ func eventForumHandler(_ req: Request) throws -> EventLoopFuture<ForumData>
 Retrieve the `Forum` associated with an `Event`, with its `ForumPost`s. Content from
 blocked or muted users, or containing user's muteWords, is not returned.
 
-Query parameters:
+**URL Query Parameters**:
 
   - `?start=INT` - The index into the array of posts to start returning results. 0 for first post. Default is the last post the user read, rounded down to a multiple of `limit`.
 
@@ -212,7 +208,7 @@ Query parameters:
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - eventID: In the URL path.
 
 #### Throws
 
@@ -220,7 +216,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`ForumData` containing the forum's metadata and all posts.
+[[​ForumData]] containing the forum's metadata and all posts.
 
 ### `postHandler(_:)`
 
@@ -234,7 +230,7 @@ Retrieve the specified `ForumPost` with full user `LikeType` data.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: In the URL path.
 
 #### Throws
 
@@ -242,7 +238,7 @@ Retrieve the specified `ForumPost` with full user `LikeType` data.
 
 #### Returns
 
-`PostDetailData` containing the specified post.
+[[​PostDetailData]] containing the specified post.
 
 ### `postSearchHandler(_:)`
 
@@ -253,6 +249,8 @@ func postSearchHandler(_ req: Request) throws -> EventLoopFuture<PostSearchData>
 ```
 
 Search all `ForumPost`s that match the filters given in the URL query parameters:
+
+**URL Query Parameters**:
 
   - `?search=STRING` - Matches posts whose text contains the given search string.
 
@@ -283,6 +281,10 @@ and `mentionself` are mutually exclusive parameters.
 
   - `?limit=INT` - The max \# of entries to return. Defaults to 50
 
+#### Returns
+
+[[​PostSearchData]] containing the search results..
+
 ### `bookmarkAddHandler(_:)`
 
 `POST /api/v3/forum/post/ID/bookmark`
@@ -295,7 +297,7 @@ Add a bookmark of the specified `ForumPost`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: In the URL path.
 
 #### Throws
 
@@ -317,11 +319,15 @@ Remove a bookmark of the specified `ForumPost`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: In the URL path.
 
 #### Throws
 
 400 error if the user has not bookmarked any posts.
+
+#### Returns
+
+204 NoContent on success.
 
 ### `favoriteAddHandler(_:)`
 
@@ -335,7 +341,7 @@ Add the specified `Forum` to the user's tagged forums list.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - forumID: In the URL path.
 
 #### Returns
 
@@ -353,7 +359,7 @@ Remove the specified `Forum` from the user's tagged forums list.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - forumID: In the URL path.
 
 #### Throws
 
@@ -373,7 +379,7 @@ func favoritesHandler(_ req: Request) throws -> EventLoopFuture<ForumSearchData>
 
 Retrieve the `Forum`s in the user's taggedForum barrel, sorted by title.
 
-URL Parameters:
+**URL Query Parameters**:
 
   - `?sort=STRING` - Sort forums by `create`, `update`, or `title`. Create and update return newest forums first.
 
@@ -381,13 +387,9 @@ URL Parameters:
 
   - `?limit=INT` - The max \# of entries to return. Defaults to 50
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`[ForumListData]` containing the user's favorited forums.
+An array of  [[​ForumListData]] containing the user's favorited forums.
 
 ### `forumCreateHandler(_:)`
 
@@ -398,15 +400,14 @@ func forumCreateHandler(_ req: Request) throws -> EventLoopFuture<ForumData>
 ```
 
 Creates a new `Forum` in the specified `Category`, and the first `ForumPost` within
-the newly created forum. Creating a forum in an `.isRestricted` category requires
-administrative access.
+the newly created forum. Creating a forum in a category requires a `userAccessLevel` \>= the category's `accessLevelToCreate`.
 
 > 
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `ForumCreateData` containing the forum's title and initial post contents.
+  - categoryID: in URL path
+  - requestBody: [[ForumCreateData]] payload in the HTTP body.
 
 #### Throws
 
@@ -414,7 +415,7 @@ administrative access.
 
 #### Returns
 
-`ForumData` containing the new forum's contents.
+[[​ForumData]] containing the new forum's contents.
 
 ### `forumRenameHandler(_:)`
 
@@ -426,9 +427,11 @@ func forumRenameHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus>
 
 Rename the specified `Forum` to the specified title string.
 
+  - Parameter new\_name: in URL path; URL-path encoded.
+
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - forumID: in URL path
 
 #### Throws
 
@@ -446,16 +449,16 @@ Rename the specified `Forum` to the specified title string.
 func forumReportHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Creates a `Report` regarding the specified `Forum`.
-
-> 
+Creates a `Report` regarding the specified `Forum`. The 'correct' use of this method is to report issues with the forum title. However,
+no amount of guidance is going to get users to not use this method to report on individual posts in the thread, even though there's a
+separate reporting API for reporting posts.
 
 > 
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `ReportData` containing an optional accompanying message.
+  - forumID: in URL path
+  - requestBody: [[ReportData]] payload in the HTTP body.
 
 #### Returns
 
@@ -470,13 +473,14 @@ Creates a `Report` regarding the specified `Forum`.
 func forumDeleteHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Delete the specified `Forum`. This soft-deletes the forum itself and all the forum's posts.
+Delete the specified `Forum`. This soft-deletes the forum itself and all the forum's posts. The posts have to be deleted so they
+won't be returned by search methods.
 
 To delete, the user must have an access level allowing them to delete the forum. Currently this means moderators and above.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - forumID: in URL path
 
 #### Throws
 
@@ -497,19 +501,15 @@ func ownerHandler(_ req: Request) throws-> EventLoopFuture<ForumSearchData>
 
 Retrieve a list of all `Forum`s created by the user, sorted by title.
 
-Query parameters:
+**URL Query Parameters**:
 
   - `?start=INT` - The index into the array of forums to start returning results. 0 for first forum.
 
   - `?limit=INT` - The max \# of entries to return. Defaults to 50. Clamped to a max value set in Settings.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`[ForumListData]` containing all forums created by the user.
+An array of [[​ForumListData]] containing all forums created by the user.
 
 ### `postCreateHandler(_:)`
 
@@ -521,11 +521,10 @@ func postCreateHandler(_ req: Request) throws -> EventLoopFuture<Response>
 
 Create a new `ForumPost` in the specified `Forum`.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - forumID: in URL path
+  - requestBody: [[PostContentData]]
 
 #### Throws
 
@@ -533,7 +532,7 @@ Create a new `ForumPost` in the specified `Forum`.
 
 #### Returns
 
-`PostData` containing the post's contents and metadata.
+[[​PostData]] containing the post's contents and metadata.
 
 ### `postDeleteHandler(_:)`
 
@@ -550,7 +549,7 @@ To delete, the user must have an access level allowing them to delete the post, 
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: in URL path
 
 #### Throws
 
@@ -572,12 +571,9 @@ Create a `Report` regarding the specified `ForumPost`.
 
 > 
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `ReportData` containing an optional accompanying message.
+  - requestBody: [[ReportData`]]
 
 #### Throws
 
@@ -600,7 +596,7 @@ reaction by the user, it is replaced.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: in URL path
 
 #### Throws
 
@@ -608,7 +604,7 @@ reaction by the user, it is replaced.
 
 #### Returns
 
-`PostData` containing the updated like info.
+[[​PostData]] containing the updated like info.
 
 ### `postLikeHandler(_:)`
 
@@ -623,7 +619,7 @@ reaction by the user, it is replaced.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: in URL path
 
 #### Throws
 
@@ -631,7 +627,7 @@ reaction by the user, it is replaced.
 
 #### Returns
 
-`PostData` containing the updated like info.
+[[​PostData]] containing the updated like info.
 
 ### `postLoveHandler(_:)`
 
@@ -646,7 +642,7 @@ reaction by the user, it is replaced.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: in URL path
 
 #### Throws
 
@@ -654,7 +650,7 @@ reaction by the user, it is replaced.
 
 #### Returns
 
-`PostData` containing the updated like info.
+[[​PostData]] containing the updated like info.
 
 ### `postReactHandler(_:likeType:)`
 
@@ -674,7 +670,7 @@ Remove a `LikeType` reaction from the specified `ForumPost`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: in URL path
 
 #### Throws
 
@@ -682,7 +678,7 @@ Remove a `LikeType` reaction from the specified `ForumPost`.
 
 #### Returns
 
-`PostData` containing the updated like info.
+[[​PostData]] containing the updated like info.
 
 ### `postUpateHandler(_:)`
 
@@ -694,11 +690,10 @@ func postUpateHandler(_ req: Request) throws -> EventLoopFuture<Response>
 
 Update the specified `ForumPost`.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: in URL path
+  - requestBody: [[PostContentData]]
 
 #### Throws
 
@@ -706,7 +701,7 @@ Update the specified `ForumPost`.
 
 #### Returns
 
-`PostData` containing the post's contents and metadata.
+[[​PostData]] containing the post's contents and metadata.
 
 ### `guardUserCanPostInForum(_:in:editingPost:)`
 

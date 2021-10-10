@@ -3,7 +3,7 @@
 Used to create a new account or sub-account.
 
 ``` swift
-struct UserCreateData: Content 
+public struct UserCreateData: Content 
 ```
 
 Required by:

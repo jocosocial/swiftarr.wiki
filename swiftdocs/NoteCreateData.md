@@ -3,7 +3,7 @@
 Used to create a `UserNote` when viewing a user's profile.
 
 ``` swift
-struct NoteCreateData: Content 
+public struct NoteCreateData: Content 
 ```
 
 Required by: `/api/v3/users/ID/note`

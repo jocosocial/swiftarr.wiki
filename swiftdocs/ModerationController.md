@@ -42,17 +42,13 @@ func reportsHandler(_ req: Request) throws -> EventLoopFuture<[ReportModerationD
 
 Retrieves the full `Report` model of all reports.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Throws
 
 403 error if the user is not an admin.
 
 #### Returns
 
-`[Report]`.
+An array of [[​Report]] objects
 
 ### `beginProcessingReportsHandler(_:)`
 
@@ -69,6 +65,18 @@ Moving reports through the 'handling' state is not necessary--you can go straigh
 so other mods can avoid duplicate or conflicting work. Also, any ModeratorActions taken while a mod has reports in the 'handling' state get tagged with an
 identifier that matches the actions to the reports. Reports should be closed once a mod is done with them.
 
+#### Parameters
+
+  - reportID: in URL path. Note that this method actually operates on all reports referring to the same content as the indicated report.
+
+#### Throws
+
+403 error if the user is not an admin.
+
+#### Returns
+
+200 OK on success
+
 ### `closeReportsHandler(_:)`
 
 `POST /api/v3/mod/reports/ID/closeall`
@@ -80,6 +88,18 @@ func closeReportsHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus>
 Closes all reports filed against the same piece of content as the given report. That is, if there are several user reports
 concerning the same post, this will close all of them.
 
+#### Parameters
+
+  - reportID: in URL path. Note that this method actually operates on all reports referring to the same content as the indicated report.
+
+#### Throws
+
+403 error if the user is not an admin.
+
+#### Returns
+
+200 OK on success
+
 ### `moderatorActionLogHandler(_:)`
 
 `GET /api/v3/mod/moderationlog`
@@ -88,17 +108,16 @@ concerning the same post, this will close all of them.
 func moderatorActionLogHandler(_ req: Request) throws -> EventLoopFuture<[ModeratorActionLogData]> 
 ```
 
-Retrieves ModeratorAction recoreds. These records are a log of Mods using their Mod powers.
+Retrieves ModeratorAction recoreds. These records are a log of Mods using their Mod powers. Generally, if an action 1) modifies the database and
+2\) requires that the acting user be a mod to perform the action, it will get logged.
 
-URL Query Parameters:
+> 
+
+**URL Query Parameters:**
 
   - `?start=INT` - the offset from the anchor to start. Offset only counts twarrts that pass the filters.
 
   - `?limit=INT` - the maximum number of twarrts to retrieve: 1-200, default is 50
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
 
 #### Throws
 
@@ -106,11 +125,11 @@ URL Query Parameters:
 
 #### Returns
 
-`[Report]`.
+An array of [[​ModeratorActionLogData]] records.
 
 ### `twarrtModerationHandler(_:)`
 
-` GET /api/v3/mod/twarrt/ID`
+`GET /api/v3/mod/twarrt/ID`
 
 ``` swift
 func twarrtModerationHandler(_ req: Request) throws -> EventLoopFuture<TwarrtModerationData> 
@@ -119,7 +138,7 @@ func twarrtModerationHandler(_ req: Request) throws -> EventLoopFuture<TwarrtMod
 Moderator only. Returns info admins and moderators need to review a twarrt. Works if twarrt has been deleted. Shows
 twarrt's quarantine and reviewed states.
 
-The `TwarrtModerationData` contains:
+The [[TwarrtModerationData]] contains:
 
   - The current twarrt contents, even if its deleted
 
@@ -131,7 +150,7 @@ The `TwarrtModerationData` contains:
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path.
 
 #### Throws
 
@@ -139,22 +158,23 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`TwarrtModerationData` containing a bunch of data pertinient to moderating the twarrt.
+[[​TwarrtModerationData]] containing a bunch of data pertinient to moderating the twarrt.
 
 ### `twarrtSetModerationStateHandler(_:)`
 
-` POST /api/v3/mod/twarrt/ID/setstate/STRING`
+`POST /api/v3/mod/twarrt/ID/setstate/STRING`
 
 ``` swift
 func twarrtSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the twarrt idententified by ID to the `ModerationState` in STRING.
+Moderator only. Sets the moderation state enum on the twarrt idententified by ID to the [[ModerationState]]  in STRING.
 Logs the action to the moderator log unless the user owns the twarrt.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - twarrtID: in URL path.
+  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
 
 #### Throws
 
@@ -166,7 +186,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 ### `forumPostModerationHandler(_:)`
 
-` GET /api/v3/mod/forumpost/ID`
+`GET /api/v3/mod/forumpost/ID`
 
 ``` swift
 func forumPostModerationHandler(_ req: Request) throws -> EventLoopFuture<ForumPostModerationData> 
@@ -175,7 +195,7 @@ func forumPostModerationHandler(_ req: Request) throws -> EventLoopFuture<ForumP
 Moderator only. Returns info admins and moderators need to review a forumPost. Works if forumPost has been deleted. Shows
 forumPost's quarantine and reviewed states.
 
-The `ForumPostModerationData` contains:
+The [[ForumPostModerationData]] contains:
 
   - The current post contents, even if its deleted
 
@@ -187,7 +207,7 @@ The `ForumPostModerationData` contains:
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: in URL path.
 
 #### Throws
 
@@ -195,11 +215,11 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`ForumPostModerationData` containing a bunch of data pertinient to moderating the post.
+[[​ForumPostModerationData]] containing a bunch of data pertinient to moderating the post.
 
 ### `forumPostSetModerationStateHandler(_:)`
 
-` POST /api/v3/mod/forumpost/ID/setstate/STRING`
+`POST /api/v3/mod/forumpost/ID/setstate/STRING`
 
 ``` swift
 func forumPostSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
@@ -210,7 +230,8 @@ Logs the action to the moderator log unless the user owns the post.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - postID: in URL path.
+  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
 
 #### Throws
 
@@ -222,7 +243,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 ### `forumModerationHandler(_:)`
 
-` GET /api/v3/mod/forum/ID`
+`GET /api/v3/mod/forum/ID`
 
 ``` swift
 func forumModerationHandler(_ req: Request) throws -> EventLoopFuture<ForumModerationData> 
@@ -232,7 +253,7 @@ Moderator only. Returns info admins and moderators need to review a forum. Works
 forum's quarantine and reviewed states. Reports against forums should be reserved for reporting problems with the forum's title.
 Likely, they'll also get used to report problems with individual posts.
 
-The `ForumModerationData` contains:
+The [[ForumModerationData]] contains:
 
   - The current forum contents, even if its deleted
 
@@ -244,7 +265,7 @@ The `ForumModerationData` contains:
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - forumID: in URL path.
 
 #### Throws
 
@@ -252,22 +273,23 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`ForumModerationData` containing a bunch of data pertinient to moderating the forum.
+[[​ForumModerationData]]  containing a bunch of data pertinient to moderating the forum.
 
 ### `forumSetModerationStateHandler(_:)`
 
-` POST /api/v3/mod/forum/ID/setstate/STRING`
+`POST /api/v3/mod/forum/ID/setstate/STRING`
 
 ``` swift
 func forumSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the forum idententified by ID to the `ModerationState` in STRING.
+Moderator only. Sets the moderation state enum on the forum idententified by ID to the [[ModerationState]] in STRING.
 Logs the action to the moderator log unless the current user owns the forum.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - forumID: in URL path.
+  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
 
 #### Throws
 
@@ -279,7 +301,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 ### `fezModerationHandler(_:)`
 
-` GET /api/v3/mod/fez/ID`
+`GET /api/v3/mod/fez/ID`
 
 ``` swift
 func fezModerationHandler(_ req: Request) throws -> EventLoopFuture<FezModerationData> 
@@ -288,7 +310,7 @@ func fezModerationHandler(_ req: Request) throws -> EventLoopFuture<FezModeratio
 Moderator only. Returns info admins and moderators need to review a Fez. Works if fez has been deleted. Shows
 fez's quarantine and reviewed states.
 
-The `FezModerationData` contains:
+The [[FezModerationData]] contains:
 
   - The current fez contents, even if its deleted
 
@@ -300,7 +322,7 @@ The `FezModerationData` contains:
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in URL path.
 
 #### Throws
 
@@ -308,7 +330,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`FezModerationData` containing a bunch of data pertinient to moderating the forum.
+[[​FezModerationData]] containing a bunch of data pertinient to moderating the forum.
 
 ### `fezSetModerationStateHandler(_:)`
 
@@ -318,12 +340,13 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func fezSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the fez idententified by ID to the `ModerationState` in STRING.
+Moderator only. Sets the moderation state enum on the fez idententified by ID to the [[ModerationState]] in STRING.
 Logs the action to the moderator log unless the current user owns the fez.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - fezID: in URL path.
+  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
 
 #### Throws
 
@@ -344,7 +367,7 @@ func profileModerationHandler(_ req: Request) throws -> EventLoopFuture<ProfileM
 Moderator only. Returns info admins and moderators need to review a User Profile. The returned info pertains to the user's profile and avatar image --
 for example, the web site puts the button allowing mods to edit a user's profile fields on this page.
 
-The `ProfileModerationData` contains:
+The [[ProfileModerationData]] contains:
 
   - The user's profile info and avatar
 
@@ -356,7 +379,7 @@ The `ProfileModerationData` contains:
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path.
 
 #### Throws
 
@@ -364,7 +387,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`FezModerationData` containing a bunch of data pertinient to moderating the forum.
+[[​ProfileModerationData]] containing a bunch of data pertinient to moderating the user's profile.
 
 ### `profileSetModerationStateHandler(_:)`
 
@@ -379,7 +402,8 @@ Logs the action to the moderator log unless the moderator is changing state on t
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path.
+  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
 
 #### Throws
 
@@ -397,9 +421,10 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func userModerationHandler(_ req: Request) throws -> EventLoopFuture<UserModerationData> 
 ```
 
-Moderator only. Returns info admins and moderators need to review a User.
+Moderator only. Returns info admins and moderators need to review a User. User moderation in this context means actions taken against the User account
+itself,  such as banning and temp-quarantining. These actions don't edit or remove content but prevent the user from creating any more content.
 
-The `UserModerationData` contains:
+The [[UserModerationData]] contains:
 
   - UserHeaders for the User's primary account and any sub-accounts.
 
@@ -411,7 +436,7 @@ The `UserModerationData` contains:
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path.
 
 #### Throws
 
@@ -419,7 +444,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`FezModerationData` containing a bunch of data pertinient to moderating the forum.
+[[​UserModerationData]] containing a bunch of data pertinient to moderating the forum.
 
 ### `userSetAccessLevelHandler(_:)`
 
@@ -429,7 +454,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func userSetAccessLevelHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the accessLevel enum on the user idententified by userID to the `UserAccessLevel` in STRING.
+Moderator only. Sets the accessLevel enum on the user idententified by userID to the [[UserAccessLevel]] in STRING.
 Moderators (and above) cannot use this method to change the access level of other mods (and above). Nor can they use this to
 reduce their own access level to non-moderator status.
 
@@ -438,7 +463,8 @@ be either a primary or sub-account.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path.
+  - accessLevel: in URL path. Value must match a [[UserAccessLevel]] rawValue.
 
 #### Throws
 
@@ -464,7 +490,8 @@ be either a primary or sub-account.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path.
+  - quarantineHours: in URL path. Must be a integer number.
 
 #### Throws
 
@@ -472,4 +499,4 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`HTTPStatus` .ok if the requested access level was set.
+`HTTPStatus` .ok if the requested quarantine was set.

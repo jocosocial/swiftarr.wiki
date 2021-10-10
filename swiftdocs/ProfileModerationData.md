@@ -4,7 +4,7 @@ Used to return data moderators need to evaluate a user's profile. Shows the user
 the profile, and the user's profile moderationStatus.
 
 ``` swift
-struct ProfileModerationData: Content 
+public struct ProfileModerationData: Content 
 ```
 
 ## Inheritance

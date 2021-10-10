@@ -3,7 +3,7 @@
 Used to return a `FezPost`'s data.
 
 ``` swift
-struct FezPostData: Content 
+public struct FezPostData: Content 
 ```
 
 Returned by:

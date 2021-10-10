@@ -3,7 +3,7 @@
 Used to attempt to recover an account in a forgotten-password type scenario.
 
 ``` swift
-struct UserRecoveryData: Content 
+public struct UserRecoveryData: Content 
 ```
 
 Required by: `POST /api/v3/auth/recovery`

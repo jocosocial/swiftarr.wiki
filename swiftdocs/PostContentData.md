@@ -3,7 +3,7 @@
 Used to create or update a `ForumPost` or `Twarrt`.
 
 ``` swift
-struct PostContentData: Content 
+public struct PostContentData: Content 
 ```
 
 Required by:

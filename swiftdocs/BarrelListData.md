@@ -3,7 +3,7 @@
 Used to obtain a list of user-owned `Barrel` names and IDs.
 
 ``` swift
-struct BarrelListData: Content 
+public struct BarrelListData: Content 
 ```
 
 Returned by:

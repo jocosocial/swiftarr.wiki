@@ -3,7 +3,7 @@
 Used to change a user's password. Even when already logged in, users need to provide their current password to set a new password.
 
 ``` swift
-struct UserPasswordData: Content 
+public struct UserPasswordData: Content 
 ```
 
 Required by: `POST /api/v3/user/password`

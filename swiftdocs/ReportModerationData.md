@@ -3,7 +3,7 @@
 Used to return data about `Report`s submitted by users. Only Moderators and above have access.
 
 ``` swift
-struct ReportModerationData: Content 
+public struct ReportModerationData: Content 
 ```
 
 Required by:

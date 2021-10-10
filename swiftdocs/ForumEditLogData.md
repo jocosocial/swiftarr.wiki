@@ -3,7 +3,7 @@
 Used to return `ForumEdit` data for moderators. The only primary data a ForumEdit stores is the title the forum had before the edit.
 
 ``` swift
-struct ForumEditLogData: Content 
+public struct ForumEditLogData: Content 
 ```
 
 Included in:

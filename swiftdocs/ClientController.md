@@ -36,17 +36,13 @@ is to efficiently isolate a particular user in an auto-complete type scenario, u
 
 > 
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Throws
 
 400 error if no valid date string provided. 401 error if the required header is missing or invalid. 403 error if user is not a registered client.
 
 #### Returns
 
-`[UserSearch]` containing the ID and `.userSearch` string values of all users, sorted by username.
+An array of  [[​UserSearch]] containing the ID and `.userSearch` string values of all users, sorted by username.
 
 ### `userUpdatesHandler(_:)`
 
@@ -71,7 +67,7 @@ the numeric form makes for a prettier URL.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - Date: in URL path. See above for formats.
 
 #### Throws
 
@@ -79,10 +75,26 @@ the numeric form makes for a prettier URL.
 
 #### Returns
 
-`[UserHeader]` containing all updated users.
+An array of [[​UserHeader]] containing all updated users.
 
 ### `prometheusMetricsSource(_:)`
+
+`GET /api/v3/client/metrics`
 
 ``` swift
 func prometheusMetricsSource(_ req: Request) -> EventLoopFuture<String> 
 ```
+
+For use with [Prometheus](https://prometheus.io), a server metrics package. When a Prometheus server process
+is connected, it will poll this endpoint for metrics updates. You can then view Swiftarr metrics data with charts and graphs in a web page served
+by Prometheus.
+
+> 
+
+#### Throws
+
+400 error if no valid date string provided. 401 error if the required header is missing or invalid. 403 error if user is not a registered client.
+
+#### Returns
+
+Data about what requests are being called, how long they take to complete, how the databases are doing, what the server's CPU utilization is, plus a bunch of other metrics data. All the data is in some opaquish Prometheus format.

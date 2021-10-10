@@ -3,7 +3,7 @@
 Used to obtain the contents of a `UserNote` for display in a non-profile-viewing context.
 
 ``` swift
-struct NoteData: Content 
+public struct NoteData: Content 
 ```
 
 Returned by:

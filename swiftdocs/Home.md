@@ -59,14 +59,14 @@
   - [ModerationController](/ModerationController):
     The collection of `/api/v3/mod/` route endpoints and handler functions related to moderation tasks.
   - [AnnouncementCreateData](/AnnouncementCreateData):
-    Structs in this file should only be used by Admin APIs, that is: API calls that require administrator access.
+    structs in this file should only be used by Admin APIs, that is: API calls that require administrator access.
     For admins to create and edit Annoucements.
   - [DailyThemeUploadData](/DailyThemeUploadData):
     For admins to upload new daily themes, or edit existing ones.
   - [EventsUpdateData](/EventsUpdateData):
     Used to update the `Event` database.
   - [EventUpdateDifferenceData](/EventUpdateDifferenceData):
-    Used to validate changes to the `Event` database. This struct shows the differrences between the current schedule and the
+    Used to validate changes to the `Event` database. This public struct shows the differrences between the current schedule and the
     (already uploaded but not processed) updated schedule. Event identity is based on the `uid` field--two events with the same
     `uid` are the same event, and if they show different times, we conclude the event's time changed. Two events with different `uid`s
     are different events, even if all other fields are exactly the same.
@@ -203,7 +203,8 @@
     Used to return data about `Report`s submitted by users. Only Moderators and above have access.
   - [TwarrtModerationData](/TwarrtModerationData):
     Used to return data a moderator needs to moderate a twarrt.
-  - [UserModerationData](/UserModerationData)
+  - [UserModerationData](/UserModerationData):
+    Used to return data a moderator needs to moderate a user.
   - [TestController](/TestController):
     The collection of `/api/v3/test/*` route endpoints and handler functions for unit
     testing and benchmarking purposes.

@@ -3,7 +3,7 @@
 Used to obtain the user's list of blocked users.
 
 ``` swift
-struct BlockedUserData: Content 
+public struct BlockedUserData: Content 
 ```
 
 Returned by: `GET /api/v3/user/blocks`

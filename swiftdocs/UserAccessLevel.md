@@ -6,7 +6,7 @@ as this enum is part of the database schema. This enum is also sent out in sever
 Think very carefully about modifying these values.
 
 ``` swift
-enum UserAccessLevel: String, Codable 
+public enum UserAccessLevel: String, Codable 
 ```
 
 ## Inheritance
@@ -137,5 +137,5 @@ func canModerateUsers() -> Bool
 ### `<`
 
 ``` swift
-static func < (lhs: UserAccessLevel, rhs: UserAccessLevel) -> Bool 
+public static func < (lhs: UserAccessLevel, rhs: UserAccessLevel) -> Bool 
 ```

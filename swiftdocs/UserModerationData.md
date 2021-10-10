@@ -1,8 +1,16 @@
 # UserModerationData
 
+Used to return data a moderator needs to moderate a user.
+
 ``` swift
-struct UserModerationData: Content 
+public struct UserModerationData: Content 
 ```
+
+Returned by:
+
+  - `GET /api/v3/mod/user/id`
+
+See `ModerationController.userModerationHandler(_:)`
 
 ## Inheritance
 

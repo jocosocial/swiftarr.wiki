@@ -3,7 +3,7 @@
 Used to create a new user-owned `.seamonkey` or `.userWords` `Barrel`.
 
 ``` swift
-struct BarrelCreateData: Content 
+public struct BarrelCreateData: Content 
 ```
 
 Required by: `POST /api/v3/user/barrel`

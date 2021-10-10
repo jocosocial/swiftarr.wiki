@@ -3,7 +3,7 @@
 Used to verify (register) a created but `.unverified` primary account.
 
 ``` swift
-struct UserVerifyData: Content 
+public struct UserVerifyData: Content 
 ```
 
 Required by: `POST /api/v3/user/verify`

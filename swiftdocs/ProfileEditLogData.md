@@ -5,7 +5,7 @@ This structure will have either the `profileData` or `profileImage` field popula
 An array of these stucts is placed inside `ProfileModerationData`.
 
 ``` swift
-struct ProfileEditLogData: Content 
+public struct ProfileEditLogData: Content 
 ```
 
 ## Inheritance

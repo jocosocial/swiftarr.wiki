@@ -3,7 +3,7 @@
 Used to return the ID, title and status of a `Forum`.
 
 ``` swift
-struct ForumListData: Content 
+public struct ForumListData: Content 
 ```
 
 Returned by:

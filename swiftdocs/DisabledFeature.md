@@ -6,7 +6,7 @@ not allow the feature to be accessed. The goal is to be able to disable code tha
 the server entirely or disallowing specific clients entirely.
 
 ``` swift
-struct DisabledFeature: Content 
+public struct DisabledFeature: Content 
 ```
 
 Used in `UserNotificationData`.

@@ -93,11 +93,9 @@ Upon successful authentication, the user's password is set to the `newPassword` 
 
 > 
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically. pair to attempt.
+  - requestBody: [[UserRecoveryData]]
 
 #### Throws
 
@@ -105,7 +103,7 @@ Upon successful authentication, the user's password is set to the `newPassword` 
 
 #### Returns
 
-`TokenStringData` containing an authentication token (string) that should be used for all subsequent HTTP requests, until expiry or revocation.
+[[​TokenStringData]] containing an authentication token (string) that should be used for all subsequent HTTP requests, until expiry or revocation.
 
 ### `loginHandler(_:)`
 
@@ -158,9 +156,7 @@ be hit again to generate a new token.
 
 > 
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
+> 
 
 #### Throws
 
@@ -168,7 +164,7 @@ be hit again to generate a new token.
 
 #### Returns
 
-`TokenStringData` containing an authentication token (string) that should be used for all subsequent HTTP requests, until expiry or revocation.
+[[​TokenStringData]] containing an authentication token (string) that should be used for all subsequent HTTP requests, until expiry or revocation.
 
 ### `logoutHandler(_:)`
 
@@ -191,10 +187,6 @@ the responsibility of the client to respond appropriately to the returned
 A 409 response most likely indicates a theoretically possible race condition.
 There should be no side effect and it is likely harmless, but please do report
 a 409 error if you encounter one so that the specifics can be looked into.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
 
 #### Throws
 

@@ -3,7 +3,7 @@
 Used to return data a moderator needs to moderate a fez.
 
 ``` swift
-struct FezModerationData: Content 
+public struct FezModerationData: Content 
 ```
 
 Returned by:

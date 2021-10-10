@@ -3,7 +3,7 @@
 Used to return a newly created sub-account's ID and username.
 
 ``` swift
-struct AddedUserData: Content 
+public struct AddedUserData: Content 
 ```
 
 Returned by: `POST /api/v3/user/add`

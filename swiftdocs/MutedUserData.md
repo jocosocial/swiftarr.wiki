@@ -3,7 +3,7 @@
 Used to obtain the user's list of muted users.
 
 ``` swift
-struct MutedUserData: Content 
+public struct MutedUserData: Content 
 ```
 
 Returned by: `GET /api/v3/user/mutes`

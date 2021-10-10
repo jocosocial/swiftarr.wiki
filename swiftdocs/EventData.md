@@ -3,7 +3,7 @@
 Used to obtain an event's details.
 
 ``` swift
-struct EventData: Content 
+public struct EventData: Content 
 ```
 
 Returned by:

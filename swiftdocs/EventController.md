@@ -31,7 +31,7 @@ func eventsHandler(_ req: Request) throws -> EventLoopFuture<[EventData]>
 
 Retrieve a list of scheduled events. By default, this retrieves the entire event schedule.
 
-Query Parameters:
+**URL Query Parameters:**
 
   - cruiseday=INT&#9;&#9;Embarkation day is day 1, value should be  less than or equal to `Settings.shared.cruiseLengthInDays`, which will be 8 for the 2022 cruise.
 
@@ -46,19 +46,15 @@ Query Parameters:
 
   - ?search=STRING&#9;&#9;Returns events whose title or description contain the given string.
 
-The `?day=STRING` query parameter is intended to make it easy to get schedule events returned even when the cruise is not occurring, for ease of testing..
-The day and date parameters actually return events from 3AM on the given day until 3AM the next day--some events start after midnight and tend to get lost by those
+The `?day=STRING` query parameter is intended to make it easy to get schedule events returned even when the cruise is not occurring, for ease of testing.
+The day and date parameters actually return events from 3AM local time on the given day until 3AM the next day--some events start after midnight and tend to get lost by those
 looking at daily schedules.
 
-All the above parameters filter the set of `EventData` objects that get returned. Onlly one of \[day, date, time\] may be used.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
+All the above parameters filter the set of [[EventData]] objects that get returned. Onlly one of \[cruiseday, day, date, time\] may be used.
 
 #### Returns
 
-`[EventData]` containing all events.
+An array of  [[​EventData]] containing filtered events.
 
 ### `singleEventHandler(_:)`
 
@@ -72,36 +68,11 @@ Retrieve a single event from its ID.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - eventID: in URL path
 
 #### Returns
 
-`EventData` containing  event info.
-
-### `eventsUpdateHandler(_:)`
-
-`POST /api/v3/events/update`
-
-``` swift
-func eventsUpdateHandler(_ req: Request) throws -> EventLoopFuture<[EventData]> 
-```
-
-Updates the `Event` database from an `.ics` file.
-
-> 
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-  - data: `EventUpdateData` containing an updated event schedule.
-
-#### Throws
-
-403 Forbidden if the user is not an admin.
-
-#### Returns
-
-`[EventData]` containing the events that were updated or added.
+[[​EventData]] containing  event info.
 
 ### `favoriteAddHandler(_:)`
 
@@ -115,7 +86,7 @@ Add the specified `Event` to the user's tagged events list.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - eventID: in URL path
 
 #### Returns
 
@@ -134,7 +105,7 @@ Remove the specified `Event` from the user's tagged events list.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - eventID: in URL path
 
 #### Throws
 
@@ -154,10 +125,6 @@ func favoritesHandler(_ req: Request) throws -> EventLoopFuture<[EventData]>
 
 Retrieve the `Event`s in the user's taggedEvent barrel, sorted by `.startTime`.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`[EventData]` containing the user's favorited events.
+An array of  [[​EventData]] containing the user's favorite events.

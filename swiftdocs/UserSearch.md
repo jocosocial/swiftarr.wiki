@@ -3,7 +3,7 @@
 Used to broad search for a user based on any of their name fields.
 
 ``` swift
-struct UserSearch: Content 
+public struct UserSearch: Content 
 ```
 
 Returned by:

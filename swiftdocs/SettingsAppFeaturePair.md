@@ -5,7 +5,7 @@ When the server indicates this app:​feature pair is disabled, the client app s
 related to that feature. Either the app or feature field could be 'all'.
 
 ``` swift
-struct SettingsAppFeaturePair: Content 
+public struct SettingsAppFeaturePair: Content 
 ```
 
 Used in: `SettingsAdminData`, `SettingsUpdateData`

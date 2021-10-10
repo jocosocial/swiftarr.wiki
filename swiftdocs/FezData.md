@@ -3,7 +3,7 @@
 Used to return a `FriendlyFez`'s data.
 
 ``` swift
-struct FezData: Content, ResponseEncodable 
+public struct FezData: Content, ResponseEncodable 
 ```
 
 Returned by these methods, with `members` set to nil.

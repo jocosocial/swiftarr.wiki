@@ -3,7 +3,7 @@
 Used to return `FriendlyFezEdit` data for moderators. The only primary data an edit stores is the title, info, and location text fields.
 
 ``` swift
-struct FezEditLogData: Content 
+public struct FezEditLogData: Content 
 ```
 
 Included in:

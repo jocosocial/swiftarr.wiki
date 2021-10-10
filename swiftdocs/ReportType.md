@@ -3,7 +3,7 @@
 The type of entity being reported in a `Report`.
 
 ``` swift
-enum ReportType: String, Codable 
+public enum ReportType: String, Codable 
 ```
 
 ## Inheritance

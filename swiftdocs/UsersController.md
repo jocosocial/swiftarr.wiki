@@ -33,7 +33,7 @@ func registerRoutes(_ app: Application) throws
 func findHandler(_ req: Request) throws -> UserHeader 
 ```
 
-Retrieves a user's `UserHeader` using either an ID (UUID string) or a username.
+Retrieves a user's [[UserHeader]] using either an ID (UUID string) or a username.
 
 This endpoint is of limited utility, but is included for the case of obtaining a
 user's ID from a username. If you have an ID and want the associated username, use
@@ -43,7 +43,7 @@ the more efficient `/api/v3/users/ID` endpoint instead.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - STRING: in URL path. The userID or username to search for.
 
 #### Throws
 
@@ -51,7 +51,7 @@ the more efficient `/api/v3/users/ID` endpoint instead.
 
 #### Returns
 
-`UserHeader` containing the user's ID, username and timestamp of last profile update.
+[[​UserHeader]] containing the user's ID, username, displayName and userImage.
 
 ### `headerHandler(_:)`
 
@@ -61,7 +61,7 @@ the more efficient `/api/v3/users/ID` endpoint instead.
 func headerHandler(_ req: Request) throws -> UserHeader 
 ```
 
-Retrieves the specified user's `UserHeader` info.
+Retrieves the specified user's [[UserHeader]] info.
 
 This endpoint provides one-off retrieval of the user information appropriate for
 a header on posted content – the user's ID, current generated `.displayedName`, and
@@ -71,7 +71,7 @@ For bulk data retrieval, see the `ClientController` endpoints.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. The userID to search for.
 
 #### Throws
 
@@ -79,7 +79,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`UserHeader` containing the user's ID, `.displayedName` and profile image filename.
+[[​UserHeader]] containing the user's ID, `.displayedName` and profile image filename.
 
 ### `profileHandler(_:)`
 
@@ -89,11 +89,11 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func profileHandler(_ req: Request) throws -> EventLoopFuture<ProfilePublicData> 
 ```
 
-Retrieves the specified user's profile, as a `ProfilePublicData` object.
+Retrieves the specified user's profile, as a [[ProfilePublicData]] object.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. The userID to search for.
 
 #### Throws
 
@@ -101,7 +101,7 @@ Retrieves the specified user's profile, as a `ProfilePublicData` object.
 
 #### Returns
 
-`ProfilePublicData` containing the displayable properties of the specified user's profile.
+[[​ProfilePublicData]] containing the displayable properties of the specified user's profile.
 
 ### `blockHandler(_:)`
 
@@ -129,7 +129,7 @@ alt accounts and the blocked accounts.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. The userID to block.
 
 #### Throws
 
@@ -162,7 +162,7 @@ For bulk `.userSearch` data retrieval, see the `ClientController` endpoints.
 
 #### Parameters
 
-  - req: he incoming request `Container`, provided automatically.
+  - STRING: in URL path. The search string to use. Must be at least 2 characters long.
 
 #### Throws
 
@@ -170,7 +170,7 @@ For bulk `.userSearch` data retrieval, see the `ClientController` endpoints.
 
 #### Returns
 
-`[UserHeader]` values of all matching users.
+An array of [[​UserHeader]] values of all matching users.
 
 ### `matchUsernameHandler(_:)`
 
@@ -188,11 +188,11 @@ particular user in an auto-complete type scenario.
 
 #### Parameters
 
-  - req: he incoming request `Container`, provided automatically.
+  - STRING: in URL path. The search string to use. Must be at least 2 characters long.
 
 #### Returns
 
-`[String]` containng all matching usernames as "@username" strings.
+An array of  `String` containng all matching usernames as "@username" strings.
 
 ### `muteHandler(_:)`
 
@@ -216,7 +216,7 @@ Any user can be muted, including users with privileged `.accessLevel`. Such user
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. The userID to mute.
 
 #### Throws
 
@@ -236,12 +236,10 @@ func noteCreateHandler(_ req: Request) throws -> EventLoopFuture<Response>
 
 Saves a `UserNote` associated with the specified user and the current user.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `NoteCreateData` struct containing the text of the note.
+  - userID: in URL path. The user to associate with the note.
+  - requestBody: [[NoteCreateData]] struct containing the text of the note.
 
 #### Throws
 
@@ -249,7 +247,7 @@ Saves a `UserNote` associated with the specified user and the current user.
 
 #### Returns
 
-`NoteData` containing the newly created note.
+[[​NoteData]] containing the newly created note.
 
 ### `noteDeleteHandler(_:)`
 
@@ -265,7 +263,7 @@ the current user.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. Specifies the target of the note to be deleted.
 
 #### Throws
 
@@ -290,7 +288,7 @@ the current user.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. The user the note is attached to.
 
 #### Throws
 
@@ -298,7 +296,7 @@ the current user.
 
 #### Returns
 
-`NoteEditData` containing the note's ID and text.
+[[​NoteEditData]] containing the note's ID and text.
 
 ### `reportHandler(_:)`
 
@@ -312,12 +310,9 @@ Creates a `Report` regarding the specified user's profile, either the text field
 
 > 
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `ReportData` containing an optional accompanying message.
+  - requestBody: [[ReportData]] containing an optional accompanying message
 
 #### Returns
 
@@ -336,7 +331,7 @@ all associated accounts.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. The user to unblock.
 
 #### Throws
 
@@ -358,7 +353,7 @@ Removes a mute of the specified `User` by the current user.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. The user to unmute.
 
 #### Throws
 

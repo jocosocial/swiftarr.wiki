@@ -3,7 +3,7 @@
 Used to obtain the current user's ID, username and logged-in status.
 
 ``` swift
-struct CurrentUserData: Content 
+public struct CurrentUserData: Content 
 ```
 
 Returned by: `GET /api/v3/user/whoami`

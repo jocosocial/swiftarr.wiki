@@ -3,7 +3,7 @@
 Returned by `Barrel`s as a unit representing a user.
 
 ``` swift
-struct SeaMonkey: Content 
+public struct SeaMonkey: Content 
 ```
 
 ## Inheritance

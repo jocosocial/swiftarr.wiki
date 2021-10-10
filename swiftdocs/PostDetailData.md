@@ -3,7 +3,7 @@
 Used to return a `ForumPost`'s data with full user `LikeType` info.
 
 ``` swift
-struct PostDetailData: Content 
+public struct PostDetailData: Content 
 ```
 
 Returned by: `GET /api/v3/forum/post/ID`

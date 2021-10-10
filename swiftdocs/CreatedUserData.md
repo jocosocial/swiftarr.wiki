@@ -3,7 +3,7 @@
 Used to return a newly created account's ID, username and recovery key.
 
 ``` swift
-struct CreatedUserData: Content 
+public struct CreatedUserData: Content 
 ```
 
 Returned by: `POST /api/v3/user/create`

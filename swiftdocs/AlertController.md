@@ -35,17 +35,13 @@ func globalNotificationHandler(_ req: Request) throws -> EventLoopFuture<UserNot
 
 Retrieve info on the number of each type of notification supported by Swiftarr.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Throws
 
 A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`UserNotificationCountData` containing all the fezzes joined by the user.
+[[​UserNotificationData]]
 
 ### `createAnnouncement(_:)`
 
@@ -60,7 +56,7 @@ indicating the new announcement to all users.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - requestBody: [[AnnouncementCreateData]]
 
 #### Returns
 
@@ -76,14 +72,12 @@ func getAnnouncements(_ req: Request) throws -> EventLoopFuture<[AnnouncementDat
 
 Returns all active announcements, sorted by creation time, by default.
 
-  - `?inactives=true` - Also return expired and deleted announcements. THO and admins only.
+**URL Query Parameters**
+
+  - `?inactives=true` Also return expired and deleted announcements. THO and admins only.
 
 The purpose if the inactives flag is to allow for finding an expired announcement and re-activating it by changing its expire time. Remember that doing so
 doesn't re-alert users who have already read it.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
 
 #### Throws
 
@@ -91,7 +85,7 @@ doesn't re-alert users who have already read it.
 
 #### Returns
 
-An array of AnnouncementData on success.
+Array of [[​AnnouncementData]]
 
 ### `getSingleAnnouncement(_:)`
 
@@ -105,7 +99,7 @@ Returns a single announcement, identified by its ID. THO and admins only. .
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - announcementID: The announcement to find
 
 #### Throws
 
@@ -113,7 +107,7 @@ Returns a single announcement, identified by its ID. THO and admins only. .
 
 #### Returns
 
-AnnouncementData on success.
+[[​AnnouncementData]]
 
 ### `editAnnouncement(_:)`
 
@@ -128,7 +122,8 @@ announcement: if a user has seen the announcement already, editing it will not c
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - announcementID: The announcement to edit. Must exist.
+  - requestBody: [[AnnouncementCreateData]]
 
 #### Throws
 
@@ -136,7 +131,7 @@ announcement: if a user has seen the announcement already, editing it will not c
 
 #### Returns
 
-An array of AnnouncementData on success.
+The updated [[​AnnouncementCreateData]]
 
 ### `deleteAnnouncement(_:)`
 
@@ -152,7 +147,7 @@ announcement: if a user has seen the announcement already, editing it will not c
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - announcementIDParam: The announcement to delete.
 
 #### Throws
 
@@ -160,7 +155,7 @@ announcement: if a user has seen the announcement already, editing it will not c
 
 #### Returns
 
-An array of AnnouncementData on success.
+204 NoContent on success.
 
 ### `getDailyThemes(_:)`
 
@@ -172,14 +167,10 @@ func getDailyThemes(_ req: Request) throws -> EventLoopFuture<[DailyThemeData]>
 
 Returns information about all the daily themes currently registered.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Throws
 
 403 error if the user is not permitted to delete.
 
 #### Returns
 
-An array of DailyThemeData on success.
+An array of [[​DailyThemeData]] on success.

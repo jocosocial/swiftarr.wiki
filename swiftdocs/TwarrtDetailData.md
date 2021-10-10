@@ -3,7 +3,7 @@
 Used to return a `Twarrt`'s data with full user `LikeType` info.
 
 ``` swift
-struct TwarrtDetailData: Content 
+public struct TwarrtDetailData: Content 
 ```
 
 Returned by: `GET /api/v3/twitarr/ID`

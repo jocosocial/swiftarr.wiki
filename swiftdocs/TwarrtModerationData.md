@@ -3,7 +3,7 @@
 Used to return data a moderator needs to moderate a twarrt.
 
 ``` swift
-struct TwarrtModerationData: Content 
+public struct TwarrtModerationData: Content 
 ```
 
 Returned by:

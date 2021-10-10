@@ -3,7 +3,7 @@
 Used to update the `Event` database.
 
 ``` swift
-struct EventsUpdateData: Content 
+public struct EventsUpdateData: Content 
 ```
 
 Required by: `POST /api/v3/events/update`

@@ -3,7 +3,7 @@
 Used to obtain the user's current list of alert keywords.
 
 ``` swift
-struct AlertKeywordData: Content 
+public struct AlertKeywordData: Content 
 ```
 
 Returned by:

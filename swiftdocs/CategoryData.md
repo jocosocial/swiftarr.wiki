@@ -3,7 +3,7 @@
 Used to return the ID and title of a `Category`.
 
 ``` swift
-struct CategoryData: Content 
+public struct CategoryData: Content 
 ```
 
 Returned by:

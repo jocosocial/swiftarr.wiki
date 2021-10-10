@@ -3,7 +3,7 @@
 FezData.MembersOnlyData returns data only available to participants in a Fez.
 
 ``` swift
-struct MembersOnlyData: Content, ResponseEncodable 
+public struct MembersOnlyData: Content, ResponseEncodable 
 ```
 
 ## Inheritance

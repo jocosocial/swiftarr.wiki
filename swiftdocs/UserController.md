@@ -125,20 +125,16 @@ func registerRoutes(_ app: Application) throws
 func createHandler(_ req: Request) throws -> EventLoopFuture<Response> 
 ```
 
-Creates a new `User` account and its associated `UserProfile`. If either fail, neither
-is created, since we want to ensure that all accounts have profiles.
+Creates a new `User` account.
 
-A `CreatedUserData` structure is returned on success, containing the new user's ID,
+A  [[CreatedUserData]] structure is returned on success, containing the new user's ID,
 username and a generated recovery key.
-
-> 
 
 > 
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `UserCreateData` struct containing the user's desired username and password.
+  - requestBody: [[UserCreateData]]
 
 #### Throws
 
@@ -146,7 +142,7 @@ username and a generated recovery key.
 
 #### Returns
 
-`CreatedUserData` containing the newly created user's ID, username, and a recovery key string.
+[[​CreatedUserData]] containing the newly created user's ID, username, and a recovery key string.
 
 ### `verifyHandler(_:)`
 
@@ -157,14 +153,11 @@ func verifyHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus>
 ```
 
 Changes a `User.accessLevel` from `.unverified` to `.verified` on successful submission
-of a registration code.
-
-> 
+of a registration code. User must be logged in.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `UserVerifyData` struct containing a registration code.
+  - requestBody: [[UserVerifyData]]
 
 #### Throws
 
@@ -182,20 +175,18 @@ HTTP status 200 on success.
 func imageHandler(_ req: Request) throws -> EventLoopFuture<UserHeader> 
 ```
 
-Sets the user's profile image to the `ImageUploadData` uploaded in the HTTP body.
+Sets the user's profile image to the [[ImageUpdloadData]] uploaded in the HTTP body.
 
-  - If the `ImageUploadData` contains image data in the `image` member, that data is processed, saved, and set to user's new image
+  - If the [[ImageUpdloadData]] contains image data in the `image` member, that data is processed, saved, and set to user's new image
 
-  - If the `ImageUploadData` contains a filename in the `filename` member, the user's avatar is set to that image file on the server. We don't check whether the file exists.
+  - If the [[ImageUpdloadData]] contains a filename in the `filename` member, the user's avatar is set to that image file on the server.
+    We don't check whether the file exists.
 
   - If both members are nil, the user's avatar image is set to nil, which will cause the default image be returned.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `ImageUploadData` containg the filename and image file.
+  - requestBody: [[ImageUpdloadData]] payload in the HTTP body.
 
 #### Throws
 
@@ -203,23 +194,25 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`UserHeader` containing the generated image identifier string.
+[[​UserHeader]] containing the generated image identifier string.
 
 ### `imageRemoveHandler(_:)`
 
 `POST /api/v3/user/image/remove`
 `DELETE /api/v3/user/image`
-`DELETE /api/v3/user/ID/image`&#9;&#9;&#9;&#9;// For moderators -- removes another user's image.
+`DELETE /api/v3/user/ID/image`
 
 ``` swift
 func imageRemoveHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Removes the user's profile image from their `UserProfile`.
+Removes the user's profile image from their `User` object. This generally reverts their user avatar image to a default or auto-generated image.
+
+The third form, that takes a userID in the URL path, is for moderators only.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. Only for the third form of the URL path, which is moderator-only.
 
 #### Throws
 
@@ -237,13 +230,9 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func profileHandler(_ req: Request) throws -> ProfilePublicData 
 ```
 
-Retrieves the user's own profile data for editing, as a `ProfilePublicData` object.
+Retrieves the user's own profile data for editing, as a [[ProfilePublicData]] object.
 
 > 
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
 
 #### Throws
 
@@ -251,7 +240,7 @@ Retrieves the user's own profile data for editing, as a `ProfilePublicData` obje
 
 #### Returns
 
-`UserProfileData` containing the editable properties of the profile.
+[[​ProfilePublicData]] containing the editable properties of the profile.
 
 ### `profileUpdateHandler(_:)`
 
@@ -266,11 +255,10 @@ Updates the user's profile.
 
 > 
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - userID: in URL path. Only for the second form of the URL path, which is moderator-only.
+  - requestBody: [[UserProfileUploadData]]
 
 #### Throws
 
@@ -278,7 +266,7 @@ Updates the user's profile.
 
 #### Returns
 
-`ProfilePublicData` containing the updated editable properties of the profile.
+[[​ProfilePublicData]] containing the updated editable properties of the profile.
 
 ### `whoamiHandler(_:)`
 
@@ -290,17 +278,9 @@ func whoamiHandler(_ req: Request) throws -> EventLoopFuture<CurrentUserData>
 
 Returns the current user's `.id`, `.username` and whether they're currently logged in.
 
-This endpoint can be reached with either Basic or Bearer authenticaton, and might be
-useful in a multi-account environment to determine which account's credentials are
-currently being used.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`CurrentUserData` containing the current user's ID, username and logged in status.
+[[​CurrentUserData]] containing the current user's ID, username and logged in status.
 
 ### `addHandler(_:)`
 
@@ -312,17 +292,14 @@ func addHandler(_ req: Request) throws -> EventLoopFuture<Response>
 
 Adds a new `User` sub-account to the current user.
 
-An `AddedUserData` structure is returned on success, containing the new user's ID
+An [[AddedUserData]] structure is returned on success, containing the new user's ID
 and username.
-
-> 
 
 > 
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `UserCreateData` struct containing the user's desired username and password.
+  - requestBody: [[UserCreateData]]
 
 #### Throws
 
@@ -330,7 +307,7 @@ and username.
 
 #### Returns
 
-`AddedUserData` containing the newly created user's ID and username.
+[[​AddedUserData]] containing the newly created user's ID and username.
 
 ### `alertwordsAddHandler(_:)`
 
@@ -344,7 +321,7 @@ Adds a string to the user's "Alert Keywords" barrel.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - STRING: In URL path. The alert word to watch for.
 
 #### Throws
 
@@ -352,7 +329,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`AlertKeywordData` containing the updated contents of the barrel.
+[[​AlertKeywordData]] containing the updated contents of the barrel.
 
 ### `alertwordsHandler(_:)`
 
@@ -362,12 +339,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func alertwordsHandler(_ req: Request) throws -> EventLoopFuture<AlertKeywordData> 
 ```
 
-Returns a list of the user's current alert keywords in `AlertKeywordData` barrel
-format.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
+Returns a list of the user's current alert keywords in [[AlertKeywordData]] barrel format.
 
 #### Throws
 
@@ -375,7 +347,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`AlertKeywordData` containing the current alert keywords as an array of strings.
+[[​AlertKeywordData]] containing the current alert keywords as an array of strings.
 
 ### `alertwordsRemoveHandler(_:)`
 
@@ -389,7 +361,7 @@ Removes a string from the user's "Alert Keywords" barrel.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - STRING: In URL path. The alert word to remove from the alertword list.
 
 #### Throws
 
@@ -397,7 +369,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`AlertKeywordData` containing the updated contents of the barrel.
+[[​AlertKeywordData]] containing the updated contents of the barrel.
 
 ### `barrelAddHandler(_:)`
 
@@ -413,11 +385,16 @@ Adds an item (either UUID or String) to the specified `Barrel`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - barrelID: In URL path. The target barrel.
+  - STRING: In URL path. The value to add to the barrel.
 
 #### Throws
 
 400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
+
+#### Returns
+
+[[​BarrelData]] containing the updated contents of the barrel.
 
 ### `barrelHandler(_:)`
 
@@ -427,11 +404,11 @@ Adds an item (either UUID or String) to the specified `Barrel`.
 func barrelHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
 ```
 
-Returns the specified `Barrel`'s data as `BarrelData`.
+Returns the specified `Barrel`'s data as [[BarrelData]].
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - barrelID: In URL path. The target barrel.
 
 #### Throws
 
@@ -439,7 +416,7 @@ Returns the specified `Barrel`'s data as `BarrelData`.
 
 #### Returns
 
-`BarrelData` containing the barrel's ID, name, and contents.
+[[​BarrelData]] containing the barrel's ID, name, and contents.
 
 ### `barrelRemoveHandler(_:)`
 
@@ -455,7 +432,8 @@ Removes an item (either UUID or String) from the specified `Barrel`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - barrelID: In URL path. The target barrel.
+  - STRING: In URL path. The value to remove from the barrel.
 
 #### Throws
 
@@ -463,7 +441,7 @@ Removes an item (either UUID or String) from the specified `Barrel`.
 
 #### Returns
 
-`BarrelData` containing the updated contents of the barrel.
+[[​BarrelData]] containing the updated contents of the barrel.
 
 ### `barrelsHandler(_:)`
 
@@ -477,13 +455,9 @@ Returns a list of all the user's barrels.
 
 > 
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`[BarrelListData]` containing the barrel IDs and names.
+An array of [[​BarrelListData]] containing the barrel IDs and names.
 
 ### `blocksHandler(_:)`
 
@@ -493,12 +467,8 @@ Returns a list of all the user's barrels.
 func blocksHandler(_ req: Request) throws -> EventLoopFuture<BlockedUserData> 
 ```
 
-Returns a list of the user's currently blocked users in `BlockedUserData` format.
+Returns a list of the user's currently blocked users in [[BlockedUserData]] format.
 If the user is a sub-account, the parent user's blocks are returned.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
 
 #### Throws
 
@@ -506,7 +476,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`BlockedUserData` containing the currently blocked users as an array of `SeaMonkey`.
+[[​BlockedUserData> containing the currently blocked users as an array of <doc:​SeaMonkey]].
 
 ### `createBarrelHandler(_:)`
 
@@ -516,32 +486,28 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func createBarrelHandler(_ req: Request) throws -> EventLoopFuture<Response> 
 ```
 
-Creates a new user-owned `Barrel` based on the contents of the supplied
-`BarrelCreateData`.
+Creates a new user-owned `Barrel` based on the contents of the supplied [[BarrelCreateData]].
 
-The `BarrelCreateData` must contain a `.name`, the other two fields are optional. If
+The [[BarrelCreateData]] must contain a `.name`, the other two fields are optional. If
 seeding the barrel with UUIDs, only the `.uuidList` should be present. If seeding the
 barrel with strings, only the `.stringList` should be present. If neither are provided,
 the barrel is created as a UUID barrel of type `.seamonkey`.
 
 > 
 
-The returned `BarrelData` struct will always contain the barrel's name and an
-initialzed array of `SeaMonkey` (it will be empty if no seed UUIDs were supplied). If
+The returned [[BarrelData]] struct will always contain the barrel's name and an
+initialzed array of [[SeaMonkey]] (it will be empty if no seed UUIDs were supplied). If
 the barrel is of type `.userWords`, a `.stringList` value will also be returned. The
 presence or non-presence of this value is the client's cue as to what type of barrel
 this is.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `BarrelCreateData` struct containing the barrel name and any seed UUIDs or seed string array.
+  - requestBody: [[BarrelCreateData]] struct containing the barrel name and any seed UUIDs or seed string array.
 
 #### Returns
 
-`BarrelData` containing the newly created barrel's data contents.
+[[​BarrelData]] containing the newly created barrel's data contents.
 
 ### `deleteBarrelHandler(_:)`
 
@@ -555,11 +521,15 @@ Deletes the specified `Barrel`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - barrelID: In URL path. The barrel to delete.
 
 #### Throws
 
 400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
+
+#### Returns
+
+204 NoContent on successful deletion.
 
 ### `mutesHandler(_:)`
 
@@ -571,17 +541,13 @@ func mutesHandler(_ req: Request) throws -> EventLoopFuture<MutedUserData>
 
 Returns a list of the user's currently muted users in `MutedUserData` format.
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Throws
 
 A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`MutedUserData` containing the currently muted users as an array of `SeaMonkey`.
+[[​MutedUserData> containing the currently muted users as an array of <doc:​SeaMonkey]].
 
 ### `mutewordsAddHandler(_:)`
 
@@ -595,7 +561,7 @@ Adds a string to the user's "Muted Keywords" barrel.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - STRING: In URL path. The muteword to add.
 
 #### Throws
 
@@ -603,7 +569,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`MuteKeywordData` containing the updated contents of the barrel.
+[[​MuteKeywordData]] containing the updated contents of the barrel.
 
 ### `mutewordsHandler(_:)`
 
@@ -613,12 +579,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func mutewordsHandler(_ req: Request) throws -> EventLoopFuture<MuteKeywordData> 
 ```
 
-Returns a list of the user's currently muted keywords in named-list `MutedKeywordData`
-format.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
+Returns a list of the user's currently muted keywords in named-list  [[MuteKeywordData]] format.
 
 #### Throws
 
@@ -626,7 +587,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`MuteKeywordData` containing the current muting keywords as an array of strings.
+[[​MuteKeywordData]] containing the current muting keywords as an array of  strings.
 
 ### `mutewordsRemoveHandler(_:)`
 
@@ -640,7 +601,7 @@ Removes a string from the user's "Muted Keywords" barrel.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - STRING: In URL path. The muteword to remove.
 
 #### Throws
 
@@ -648,7 +609,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`MuteKeywordData` containing the updated contents of the barrel.
+[[​MuteKeywordData]] containing the updated contents of the barrel.
 
 ### `notesHandler(_:)`
 
@@ -658,16 +619,12 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func notesHandler(_ req: Request) throws -> EventLoopFuture<[NoteData]> 
 ```
 
-Retrieves all `UserNote`s owned by the current user, as an array of `NoteData` objects.
+Retrieves all [[UserNote>s owned by the current user, as an array of <doc:NoteData]] objects.
 
-The `NoteData` object is intended to be display friendly, including fields for
+The [[NoteData]] object is intended to be display friendly, including fields for
 potential sorting, the ID of the profile which can be linked to, and the profile's user
 in the familiar .displayedName format. The .noteID is included as well to support
 editing of notes outside of a profile-viewing context.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
 
 #### Throws
 
@@ -675,7 +632,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-`[NoteData]` containing all of the user's notes.
+An array of  [[​NoteData]] containing all of the user's notes.
 
 ### `renameBarrelHandler(_:)`
 
@@ -689,7 +646,8 @@ Renames the specified `Barrel`.
 
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
+  - barrelID: In URL path. The target barrel.
+  - STRING: In URL path. The new name for the barrel.
 
 #### Throws
 
@@ -697,7 +655,7 @@ Renames the specified `Barrel`.
 
 #### Returns
 
-`BarrelData` containing the updated barrel data.
+[[​BarrelData]] containing the updated barrel data.
 
 ### `passwordHandler(_:)`
 
@@ -709,12 +667,9 @@ func passwordHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus>
 
 Updates a user's password to the supplied value, encrypted.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `UserPasswordData` struct containing the user's desired password.
+  - requestBody: [[UserPasswordData]] struct containing the user's desired password.
 
 #### Throws
 
@@ -736,13 +691,9 @@ Returns a list of all the user's `.seamonkey` type barrels.
 
 > 
 
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
 #### Returns
 
-`[BarrelListData]` containing the barrel IDs and names.
+An array of [[​BarrelListData]] containing the barrel IDs and names.
 
 ### `usernameHandler(_:)`
 
@@ -755,12 +706,9 @@ func usernameHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus>
 
 Changes a user's username to the supplied value, if possible.
 
-> 
-
 #### Parameters
 
-  - req: The incoming `Request`, provided automatically.
-  - data: `UserUsernameData` containing the user's desired new username.
+  - requestBody: [[UserUsernameData]] containing the user's desired new username.
 
 #### Throws
 

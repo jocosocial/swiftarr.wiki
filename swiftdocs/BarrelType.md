@@ -3,7 +3,7 @@
 The type of `Barrel`.
 
 ``` swift
-enum BarrelType: String, Codable, Comparable 
+public enum BarrelType: String, Codable, Comparable 
 ```
 
 ## Inheritance
@@ -117,7 +117,7 @@ private var sortOrder: Int
 Required `Equatable`.
 
 ``` swift
-static func ==(lhs: BarrelType, rhs: BarrelType) -> Bool 
+public static func ==(lhs: BarrelType, rhs: BarrelType) -> Bool 
 ```
 
 ### `<`
@@ -125,5 +125,5 @@ static func ==(lhs: BarrelType, rhs: BarrelType) -> Bool
 Required `Comparable`.
 
 ``` swift
-static func <(lhs: BarrelType, rhs: BarrelType) -> Bool 
+public static func <(lhs: BarrelType, rhs: BarrelType) -> Bool 
 ```

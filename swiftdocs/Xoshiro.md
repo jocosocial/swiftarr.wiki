@@ -7,6 +7,8 @@ Copied from https:​//github.com/mattgallagher/CwlUtils/blob/master/Sources/Cwl
 public struct Xoshiro: RandomNumberGenerator 
 ```
 
+The idea here is that this RNG is seeded with a user's userID, and will always produce the same sequence of numbers when building a user's identicon..
+
 ## Inheritance
 
 `RandomNumberGenerator`

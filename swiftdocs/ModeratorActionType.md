@@ -4,7 +4,7 @@ Describes the type of action a moderator took. This enum is used both in the Mod
 Be careful when modifying this. Not all ModeratorActionTypes are applicable to all ReportTypes.
 
 ``` swift
-enum ModeratorActionType: String, Codable 
+public enum ModeratorActionType: String, Codable 
 ```
 
 ## Inheritance

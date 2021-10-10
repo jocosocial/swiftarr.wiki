@@ -4,7 +4,7 @@ Provides updates about server global state and the logged in user's notification
 `userNotificationHandler()` is intended to be called frequently by clients (I mean, don't call it once a second).
 
 ``` swift
-struct UserNotificationData: Content 
+public struct UserNotificationData: Content 
 ```
 
 Returned by AlertController.userNotificationHandler()

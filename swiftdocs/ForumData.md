@@ -3,7 +3,7 @@
 Used to return the contents of a `Forum`.
 
 ``` swift
-struct ForumData: Content 
+public struct ForumData: Content 
 ```
 
 Returned by:

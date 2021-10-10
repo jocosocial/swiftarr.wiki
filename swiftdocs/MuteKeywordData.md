@@ -3,7 +3,7 @@
 Used to obtain the user's current list of keywords for muting public content.
 
 ``` swift
-struct MuteKeywordData: Content 
+public struct MuteKeywordData: Content 
 ```
 
 Returned by:

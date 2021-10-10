@@ -3,7 +3,7 @@
 Used to change a user's username.
 
 ``` swift
-struct UserUsernameData: Content 
+public struct UserUsernameData: Content 
 ```
 
 Required by: `POST /api/v3/user/username`

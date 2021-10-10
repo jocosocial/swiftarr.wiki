@@ -3,7 +3,7 @@
 Used to return a `TwarrtEdit` or `ForumPost`'s data for moderators. The two models use the same data structure, as all the fields happen to be the same.
 
 ``` swift
-struct PostEditLogData: Content 
+public struct PostEditLogData: Content 
 ```
 
 Included in:

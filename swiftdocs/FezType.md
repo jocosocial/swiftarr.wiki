@@ -3,7 +3,7 @@
 The type of `FriendlyFez`.
 
 ``` swift
-enum FezType: String, CaseIterable, Codable 
+public enum FezType: String, CaseIterable, Codable 
 ```
 
 ## Inheritance

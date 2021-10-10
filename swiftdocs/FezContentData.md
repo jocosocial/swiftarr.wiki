@@ -3,7 +3,7 @@
 Used to create or update a `FriendlyFez`.
 
 ``` swift
-struct FezContentData: Content 
+public struct FezContentData: Content 
 ```
 
 Required by:

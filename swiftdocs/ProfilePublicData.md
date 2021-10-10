@@ -3,7 +3,7 @@
 Used to return a user's public profile contents. For viewing/editing a user's own profile, see `UserProfileData`.
 
 ``` swift
-struct ProfilePublicData: Content 
+public struct ProfilePublicData: Content 
 ```
 
 Returned by: `GET /api/v3/users/ID/profile`

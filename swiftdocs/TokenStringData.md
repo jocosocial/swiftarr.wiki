@@ -3,7 +3,7 @@
 Used to return a token string for use in HTTP Bearer Authentication.
 
 ``` swift
-struct TokenStringData: Content 
+public struct TokenStringData: Content 
 ```
 
 Clients can use the `userID` field  to validate the user that logged in matches the user they *thiought* was logging in.
