@@ -3,9 +3,8 @@ Each controller is a collection of route handlers, and each route handler is reg
 Controller | Summary | Notes
 --- | --- | ---
 [[AdminController]] | [Summary](AdminControllerSummary) | Admin only stuff
-[[ModerationController]] | [Summary](ModerationControllerSummary) | Calls that Mods need
-
-[[AlertController]]
+[[ModerationController]] | [Summary](ModerationControllerSummary) | Calls that Mods need to ban people
+[[AlertController]] | [Summary](AlertControllerSummary) | Announcements, Daily Themes, and the global notification endpoint
 
 [[AuthController]]
 
