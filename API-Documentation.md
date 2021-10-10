@@ -25,6 +25,10 @@ Most of these are used in Model object fields, and are also used in API-level da
 
 This section documents how Swiftarr works internally. Clients of the Swiftarr web service don't need these docs as much, but Swiftarr maintainers do.
 
+### [[Middleware]]
+
+One of the things about Vapor that can cause confusion is just how much of the work of handling a request is done by middleware. By the time Vapor calls a route handler, user authorization has already happened and the User database object is available. Routes can throw several kinds of errors (thrown exceptions), as well as return errors via normal function return, and middleware that runs after the route method converts those errors into [[ErrorResponse]] in the HTTP Response.
+
 ### [[Models]]
 
 Model objects are classes that work with Fluent's ORM model. See the [Vapor Docs](https://docs.vapor.codes/4.0/) for more.
