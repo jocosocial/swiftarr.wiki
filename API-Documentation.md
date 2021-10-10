@@ -27,7 +27,7 @@ This section documents how Swiftarr works internally. Clients of the Swiftarr we
 
 ### [[Middleware]]
 
-One of the things about Vapor that can cause confusion is just how much of the work of handling a request is done by middleware. By the time Vapor calls a route handler, user authorization has already happened and the User database object is available. Routes can throw several kinds of errors (thrown exceptions), as well as return errors via normal function return, and middleware that runs after the route method converts those errors into [[ErrorResponse]] in the HTTP Response.
+One of the things about Vapor that can cause confusion is just how much of the work of handling a request is done by middleware. By the time Vapor calls a route handler, user authorization has already happened and the User database object is available right at the start of route handling. Routes can throw several kinds of errors (thrown exceptions), as well as return errors via normal function return, and middleware that runs after the route handler converts those errors into [[ErrorResponse]] in the HTTP Response.
 
 ### [[Models]]
 
