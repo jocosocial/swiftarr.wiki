@@ -3,7 +3,7 @@ Documentation for each struct, class, protocol, enum, and extension is autogener
 ## Web Service
 ### [[Web Service Controllers]]
 
-Controllers all conform to [[APIRouteCollection]] and each controller implements a bunch of Vapor route handlers, organized by feature group.
+Each controller implements a bunch of Vapor route handlers, organized by feature group.
 
 Route handlers are the Vapor methods that handle API requests. Each route handler gets called to deal with a specific URL path and HTTP command. (in a few cases, several paths may lead to the same handler). 
 
