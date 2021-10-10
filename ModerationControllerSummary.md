@@ -19,3 +19,17 @@ Method | Path | Comment
 | GET    | /api/v3/mod/user/:user_id                                   | Returns info moderators need to review a User
 | POST   | /api/v3/mod/user/:user_id/setaccesslevel/:access_level      | Sets a user's [[UserAccessLevel]]
 | POST   | /api/v3/mod/user/:user_id/tempquarantine/:quarantine_length | Prevents a user from creating/modifying content for quarantine_length hours
+
+## Reports and ModeratorActions
+
+Users may report CoC violations against any user-created content. Moderators can then view these reports and take actions to edit/delete the content, and also take action against the user who authored the content. Reports aren't a necessary step; mods can just jump in and moderate content and users. But, Swiftarr can tie reports to ModeratorActions, as in this example:
+
+1. One or more users report on an offensive tweet.
+2. A mod sees the reports and begins handling them (clicks a Handle button), which calls /api/v3/mod/reports/:report_id/handleall. Other mods can now see the reports are being handled by that mod, and can focus on something else.
+3. The mod edits the offensive tweet.
+4. The mod gives the poster of the tweet a 2 hour timeout (temp quarantine, they can't post during this time).
+5. The mod closes the reports they were handling (clicks a button which calls /api/v3/mod/reports/:report_id/closeall).
+
+When the mod used their mod powers in steps 3 and 4, Swiftarr created ModeratorAction logging records of what they did. And, because they were actively handling reports when they performed the mod actions, those log records reference the reports.
+
+Mods can review the ModeratorAction logs to see what other mods have done.
