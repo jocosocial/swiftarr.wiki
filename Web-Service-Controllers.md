@@ -6,8 +6,7 @@ Controller | Summary | Notes
 [[ModerationController]] | [Summary](ModerationControllerSummary) | Calls that Mods need to ban people
 [[AlertController]] | [Summary](AlertControllerSummary) | Announcements, Daily Themes, and the global notification endpoint
 [[AuthController]] | [Summary](AuthControllerSummary) | Login, Logout, and account recovery
-
-[[ClientController]]
+[[ClientController]] | [Summary](ClientControllerSummary) | Bulk transfer methods for client apps
 
 [[EventController]]
 
