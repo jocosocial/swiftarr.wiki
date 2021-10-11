@@ -1,0 +1,35 @@
+Method | Path | Comment
+--- | --- | ---
+| GET    | [/api/v3/forum/categories](ForumController#categorieshandler_) | Retrieve a list of forum Categories.
+| GET    | [/api/v3/forum/categories/:category_id](ForumController#categoryforumshandler_) | Retrieve a list of forums in the specifiec Category
+| POST   | [/api/v3/forum/categories/:category_id/create]() |
+| GET    | [/api/v3/forum/:forum_id]() |
+| GET    | [/api/v3/forum/post/:post_id/forum]() |
+| POST   | [/api/v3/forum/:forum_id/rename/:new_name]() |
+| POST   | [/api/v3/forum/:forum_id/delete]() |
+| DELETE | [/api/v3/forum/:forum_id]() |
+| GET    | [/api/v3/forum/forevent/:event_id]() |
+| POST   | [/api/v3/forum/:forum_id/report]() |
+| GET    | [/api/v3/forum/favorites]() |
+| POST   | [/api/v3/forum/:forum_id/favorite]() |
+| POST   | [/api/v3/forum/:forum_id/favorite/remove]() |
+| DELETE | [/api/v3/forum/:forum_id/favorite]() |
+| GET    | [/api/v3/forum/match/:search_string]() |
+| GET    | [/api/v3/forum/owner]() |
+| POST   | [/api/v3/forum/:forum_id/create]() |
+| GET    | [/api/v3/forum/post/:post_id]() |
+| POST   | [/api/v3/forum/post/:post_id/update]() |
+| POST   | [/api/v3/forum/post/:post_id/delete]() |
+| DELETE | [/api/v3/forum/post/:post_id]() |
+| POST   | [/api/v3/forum/post/:post_id/laugh]() |
+| POST   | [/api/v3/forum/post/:post_id/like]() |
+| POST   | [/api/v3/forum/post/:post_id/love]() |
+| POST   | [/api/v3/forum/post/:post_id/unreact]() |
+| DELETE | [/api/v3/forum/post/:post_id/laugh]() |
+| DELETE | [/api/v3/forum/post/:post_id/like]() |
+| DELETE | [/api/v3/forum/post/:post_id/love]() |
+| POST   | [/api/v3/forum/post/:post_id/report]() |
+| POST   | [/api/v3/forum/post/:post_id/bookmark]() |
+| POST   | [/api/v3/forum/post/:post_id/bookmark/remove]() |
+| DELETE | [/api/v3/forum/post/:post_id/bookmark]() |
+| GET    | [/api/v3/forum/post/search]() |
