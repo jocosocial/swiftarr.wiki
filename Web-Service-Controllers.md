@@ -12,7 +12,6 @@ Controller | Summary | Notes
 [[ForumController]] | [Summary](ForumControllerSummary) | Categories, Forums, and ForumPosts.
 [[ImageController]] | [Summary](ImageControllerSummary) | Methods to retrieve user-submitted images.
 [[TwitarrController]] | [Summary](TwitarrControllerSummary) | The Twarrt Stream.
-
-[[UserController]]
+[[UserController]] | [Summary](UserControllerSummary) | Methods for a user to modify their own account.
 
 [[UsersController]]
