@@ -10,8 +10,7 @@ Controller | Summary | Notes
 [[EventController]] | [Summary](EventControllerSummary) | The Schedule.
 [[FezController]] | [Summary](FezControllerSummary) | FriendlyFez, an ad-hoc group finder. Also Seamail, a chat system.
 [[ForumController]] | [Summary](ForumControllerSummary) | Categories, Forums, and ForumPosts.
-
-[[ImageController]]
+[[ImageController]] | [Summary](ImageControllerSummary) | Methods to retrieve user-submitted images.
 
 [[TestController]]
 
