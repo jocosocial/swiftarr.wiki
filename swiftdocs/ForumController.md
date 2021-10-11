@@ -39,7 +39,7 @@ are returned. You'll still need to be logged in to see the contents of the categ
 
 #### Returns
 
-An array of [[​CategoryData]] containing all category IDs and titles. Or just the one, if you use the ?cat parameter.
+An array of [[CategoryData]] containing all category IDs and titles. Or just the one, if you use the ?cat parameter.
 
 ### `categoryForumsHandler(_:)`
 
