@@ -11,10 +11,7 @@ Controller | Summary | Notes
 [[FezController]] | [Summary](FezControllerSummary) | FriendlyFez, an ad-hoc group finder. Also Seamail, a chat system.
 [[ForumController]] | [Summary](ForumControllerSummary) | Categories, Forums, and ForumPosts.
 [[ImageController]] | [Summary](ImageControllerSummary) | Methods to retrieve user-submitted images.
-
-[[TestController]]
-
-[[TwitarrController]]
+[[TwitarrController]] | [Summary](TwitarrControllerSummary) | The Twarrt Stream.
 
 [[UserController]]
 
