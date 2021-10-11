@@ -8,8 +8,7 @@ Controller | Summary | Notes
 [[AuthController]] | [Summary](AuthControllerSummary) | Login, Logout, and account recovery
 [[ClientController]] | [Summary](ClientControllerSummary) | Bulk transfer methods for client apps
 [[EventController]] | [Summary](EventControllerSummary) | The Schedule.
-
-[[FezController]]
+[[FezController]] | [Summary](FezControllerSummary) | FriendlyFez, an ad-hoc group finder. Also--Seamail, a chat system.
 
 [[ForumController]]
 
