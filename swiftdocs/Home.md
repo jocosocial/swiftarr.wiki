@@ -2,10 +2,10 @@
 
   - [EventModification](/EventModification)
   - [SwiftarrClientApp](/SwiftarrClientApp):
-    Names of clients that consume the Swiftarr client API. Used in the `DisabledFeature` struct.
+    Names of clients that consume the Swiftarr client API. Used in the `SettingsAppFeaturePair` struct.
     Clients: Be sure to anticipate server values not listed here.
   - [SwiftarrFeature](/SwiftarrFeature):
-    Functional areas of the Swiftarr API. Used in the `DisabledFeature` struct.
+    Functional areas of the Swiftarr API. Used in the `SettingsAppFeaturePair` struct.
     Clients: Be sure to anticipate server values not listed here.
   - [BarrelType](/BarrelType):
     The type of `Barrel`.
@@ -220,6 +220,6 @@
 
 # Global Functions
 
-  - [usernameValidations(username:​)](/usernameValidations\(username_\)):
+  - [usernameValidations(username:)](/usernameValidations\(username_\)):
     Three differernt POST structs contain username fields; this fn exists to ensure they all validate the username the same way. This fn is designed to return a list
     of validation failure strings--if it returns an empty array the username is valid.

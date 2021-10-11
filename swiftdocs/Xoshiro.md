@@ -1,7 +1,7 @@
 # Xoshiro
 
 Random number generator that can be initialized with a seed value.
-Copied from https:​//github.com/mattgallagher/CwlUtils/blob/master/Sources/CwlUtils/CwlRandom.swift
+Copied from https://github.com/mattgallagher/CwlUtils/blob/master/Sources/CwlUtils/CwlRandom.swift
 
 ``` swift
 public struct Xoshiro: RandomNumberGenerator 

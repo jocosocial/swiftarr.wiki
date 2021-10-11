@@ -103,7 +103,7 @@ Upon successful authentication, the user's password is set to the `newPassword` 
 
 #### Returns
 
-[[​TokenStringData]] containing an authentication token (string) that should be used for all subsequent HTTP requests, until expiry or revocation.
+[[TokenStringData]] containing an authentication token (string) that should be used for all subsequent HTTP requests, until expiry or revocation.
 
 ### `loginHandler(_:)`
 
@@ -164,7 +164,7 @@ be hit again to generate a new token.
 
 #### Returns
 
-[[​TokenStringData]] containing an authentication token (string) that should be used for all subsequent HTTP requests, until expiry or revocation.
+[[TokenStringData]] containing an authentication token (string) that should be used for all subsequent HTTP requests, until expiry or revocation.
 
 ### `logoutHandler(_:)`
 

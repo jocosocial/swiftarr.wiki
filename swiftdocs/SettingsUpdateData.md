@@ -73,8 +73,8 @@ var allowAnimatedImages: Bool?
 
 ### `enableFeatures`
 
-Currently disabled app:​feature pairs to enable. Note that `all` is treated as just another value here; you can't disable `all:​forums` and then
-enable `swiftarr:​forums` to disable forums everywhere but swiftarr. Only list deltas here; don't add every possible app:​feature pair to this array.
+Currently disabled app:feature pairs to enable. Note that `all` is treated as just another value here; you can't disable `all:forums` and then
+enable `swiftarr:forums` to disable forums everywhere but swiftarr. Only list deltas here; don't add every possible app:feature pair to this array.
 
 ``` swift
 var enableFeatures: [SettingsAppFeaturePair]
@@ -82,7 +82,7 @@ var enableFeatures: [SettingsAppFeaturePair]
 
 ### `disableFeatures`
 
-App:​feature pairs to disable. Only list deltas here; no need to re-list currently disabled app:​feature pairs..
+App:feature pairs to disable. Only list deltas here; no need to re-list currently disabled app:feature pairs..
 
 ``` swift
 var disableFeatures: [SettingsAppFeaturePair]

@@ -142,7 +142,7 @@ username and a generated recovery key.
 
 #### Returns
 
-[[​CreatedUserData]] containing the newly created user's ID, username, and a recovery key string.
+[[CreatedUserData]] containing the newly created user's ID, username, and a recovery key string.
 
 ### `verifyHandler(_:)`
 
@@ -194,7 +194,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​UserHeader]] containing the generated image identifier string.
+[[UserHeader]] containing the generated image identifier string.
 
 ### `imageRemoveHandler(_:)`
 
@@ -240,7 +240,7 @@ Retrieves the user's own profile data for editing, as a [[ProfilePublicData]] ob
 
 #### Returns
 
-[[​ProfilePublicData]] containing the editable properties of the profile.
+[[ProfilePublicData]] containing the editable properties of the profile.
 
 ### `profileUpdateHandler(_:)`
 
@@ -266,7 +266,7 @@ Updates the user's profile.
 
 #### Returns
 
-[[​ProfilePublicData]] containing the updated editable properties of the profile.
+[[ProfilePublicData]] containing the updated editable properties of the profile.
 
 ### `whoamiHandler(_:)`
 
@@ -280,7 +280,7 @@ Returns the current user's `.id`, `.username` and whether they're currently logg
 
 #### Returns
 
-[[​CurrentUserData]] containing the current user's ID, username and logged in status.
+[[CurrentUserData]] containing the current user's ID, username and logged in status.
 
 ### `addHandler(_:)`
 
@@ -307,7 +307,7 @@ and username.
 
 #### Returns
 
-[[​AddedUserData]] containing the newly created user's ID and username.
+[[AddedUserData]] containing the newly created user's ID and username.
 
 ### `alertwordsAddHandler(_:)`
 
@@ -329,7 +329,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​AlertKeywordData]] containing the updated contents of the barrel.
+[[AlertKeywordData]] containing the updated contents of the barrel.
 
 ### `alertwordsHandler(_:)`
 
@@ -347,7 +347,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​AlertKeywordData]] containing the current alert keywords as an array of strings.
+[[AlertKeywordData]] containing the current alert keywords as an array of strings.
 
 ### `alertwordsRemoveHandler(_:)`
 
@@ -369,7 +369,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​AlertKeywordData]] containing the updated contents of the barrel.
+[[AlertKeywordData]] containing the updated contents of the barrel.
 
 ### `barrelAddHandler(_:)`
 
@@ -394,7 +394,7 @@ Adds an item (either UUID or String) to the specified `Barrel`.
 
 #### Returns
 
-[[​BarrelData]] containing the updated contents of the barrel.
+[[BarrelData]] containing the updated contents of the barrel.
 
 ### `barrelHandler(_:)`
 
@@ -416,7 +416,7 @@ Returns the specified `Barrel`'s data as [[BarrelData]].
 
 #### Returns
 
-[[​BarrelData]] containing the barrel's ID, name, and contents.
+[[BarrelData]] containing the barrel's ID, name, and contents.
 
 ### `barrelRemoveHandler(_:)`
 
@@ -441,7 +441,7 @@ Removes an item (either UUID or String) from the specified `Barrel`.
 
 #### Returns
 
-[[​BarrelData]] containing the updated contents of the barrel.
+[[BarrelData]] containing the updated contents of the barrel.
 
 ### `barrelsHandler(_:)`
 
@@ -457,7 +457,7 @@ Returns a list of all the user's barrels.
 
 #### Returns
 
-An array of [[​BarrelListData]] containing the barrel IDs and names.
+An array of [[BarrelListData]] containing the barrel IDs and names.
 
 ### `blocksHandler(_:)`
 
@@ -476,7 +476,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​BlockedUserData> containing the currently blocked users as an array of <doc:​SeaMonkey]].
+[[BlockedUserData> containing the currently blocked users as an array of <doc:SeaMonkey]].
 
 ### `createBarrelHandler(_:)`
 
@@ -507,7 +507,7 @@ this is.
 
 #### Returns
 
-[[​BarrelData]] containing the newly created barrel's data contents.
+[[BarrelData]] containing the newly created barrel's data contents.
 
 ### `deleteBarrelHandler(_:)`
 
@@ -547,7 +547,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​MutedUserData> containing the currently muted users as an array of <doc:​SeaMonkey]].
+[[MutedUserData> containing the currently muted users as an array of <doc:SeaMonkey]].
 
 ### `mutewordsAddHandler(_:)`
 
@@ -569,7 +569,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​MuteKeywordData]] containing the updated contents of the barrel.
+[[MuteKeywordData]] containing the updated contents of the barrel.
 
 ### `mutewordsHandler(_:)`
 
@@ -587,7 +587,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​MuteKeywordData]] containing the current muting keywords as an array of  strings.
+[[MuteKeywordData]] containing the current muting keywords as an array of  strings.
 
 ### `mutewordsRemoveHandler(_:)`
 
@@ -609,7 +609,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​MuteKeywordData]] containing the updated contents of the barrel.
+[[MuteKeywordData]] containing the updated contents of the barrel.
 
 ### `notesHandler(_:)`
 
@@ -632,7 +632,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-An array of  [[​NoteData]] containing all of the user's notes.
+An array of  [[NoteData]] containing all of the user's notes.
 
 ### `renameBarrelHandler(_:)`
 
@@ -655,7 +655,7 @@ Renames the specified `Barrel`.
 
 #### Returns
 
-[[​BarrelData]] containing the updated barrel data.
+[[BarrelData]] containing the updated barrel data.
 
 ### `passwordHandler(_:)`
 
@@ -693,7 +693,7 @@ Returns a list of all the user's `.seamonkey` type barrels.
 
 #### Returns
 
-An array of [[​BarrelListData]] containing the barrel IDs and names.
+An array of [[BarrelListData]] containing the barrel IDs and names.
 
 ### `usernameHandler(_:)`
 
@@ -720,7 +720,7 @@ Changes a user's username to the supplied value, if possible.
 
 ### `createDefaultBarrels(for:on:)`
 
-Create the default `Barrel`s for a user:​ blocked users, muted users, alert keywords and
+Create the default `Barrel`s for a user: blocked users, muted users, alert keywords and
 muted keywords. A `.userBlock` barrel is only created for primary accounts; a sub-account
 is covered by its parent's block list.
 

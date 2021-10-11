@@ -32,7 +32,7 @@ init()
 
 ### `serverTime`
 
-Always an ISO 8601 date in UTC, like "2020-03-07T12:​00:​00Z"
+Always an ISO 8601 date in UTC, like "2020-03-07T12:00:00Z"
 
 ``` swift
 var serverTime: String

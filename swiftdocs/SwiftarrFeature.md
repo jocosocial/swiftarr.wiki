@@ -1,7 +1,7 @@
 # SwiftarrFeature
 
-Functional areas of the Swiftarr API. Used in the `DisabledFeature` struct.
-Clients:​ Be sure to anticipate server values not listed here.
+Functional areas of the Swiftarr API. Used in the `SettingsAppFeaturePair` struct.
+Clients: Be sure to anticipate server values not listed here.
 
 ``` swift
 public enum SwiftarrFeature: String, Content, CaseIterable 

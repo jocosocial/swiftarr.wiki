@@ -48,7 +48,7 @@ Retrieves the full `Report` model of all reports.
 
 #### Returns
 
-An array of [[​Report]] objects
+An array of [[Report]] objects
 
 ### `beginProcessingReportsHandler(_:)`
 
@@ -108,7 +108,7 @@ concerning the same post, this will close all of them.
 func moderatorActionLogHandler(_ req: Request) throws -> EventLoopFuture<[ModeratorActionLogData]> 
 ```
 
-Retrieves ModeratorAction recoreds. These records are a log of Mods using their Mod powers. Generally, if an action 1) modifies the database and
+Retrieves ModeratorAction records. These records are a log of Mods using their Mod powers. Generally, if an action 1) modifies the database and
 2\) requires that the acting user be a mod to perform the action, it will get logged.
 
 > 
@@ -125,7 +125,7 @@ Retrieves ModeratorAction recoreds. These records are a log of Mods using their 
 
 #### Returns
 
-An array of [[​ModeratorActionLogData]] records.
+An array of [[ModeratorActionLogData]] records.
 
 ### `twarrtModerationHandler(_:)`
 
@@ -158,7 +158,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​TwarrtModerationData]] containing a bunch of data pertinient to moderating the twarrt.
+[[TwarrtModerationData]] containing a bunch of data pertinient to moderating the twarrt.
 
 ### `twarrtSetModerationStateHandler(_:)`
 
@@ -168,13 +168,13 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func twarrtSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the twarrt idententified by ID to the [[ModerationState]]  in STRING.
+Moderator only. Sets the moderation state enum on the twarrt identified by ID to the [[ContentModerationStatus]] in STRING.
 Logs the action to the moderator log unless the user owns the twarrt.
 
 #### Parameters
 
   - twarrtID: in URL path.
-  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
+  - moderationState: in URL path. Value must match a [[ContentModerationStatus]] rawValue.
 
 #### Throws
 
@@ -215,7 +215,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​ForumPostModerationData]] containing a bunch of data pertinient to moderating the post.
+[[ForumPostModerationData]] containing a bunch of data pertinient to moderating the post.
 
 ### `forumPostSetModerationStateHandler(_:)`
 
@@ -225,13 +225,13 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func forumPostSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the post idententified by ID to the `ModerationState` in STRING.
+Moderator only. Sets the moderation state enum on the post idententified by ID to the [[ContentModerationStatus]] in STRING.
 Logs the action to the moderator log unless the user owns the post.
 
 #### Parameters
 
   - postID: in URL path.
-  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
+  - moderationState: in URL path. Value must match a [[ContentModerationStatus]] rawValue.
 
 #### Throws
 
@@ -273,7 +273,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​ForumModerationData]]  containing a bunch of data pertinient to moderating the forum.
+[[ForumModerationData]]  containing a bunch of data pertinient to moderating the forum.
 
 ### `forumSetModerationStateHandler(_:)`
 
@@ -283,13 +283,13 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func forumSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the forum idententified by ID to the [[ModerationState]] in STRING.
+Moderator only. Sets the moderation state enum on the forum idententified by ID to the [[ContentModerationStatus]] in STRING.
 Logs the action to the moderator log unless the current user owns the forum.
 
 #### Parameters
 
   - forumID: in URL path.
-  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
+  - moderationState: in URL path. Value must match a [[ContentModerationStatus]] rawValue.
 
 #### Throws
 
@@ -330,7 +330,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​FezModerationData]] containing a bunch of data pertinient to moderating the forum.
+[[FezModerationData]] containing a bunch of data pertinient to moderating the forum.
 
 ### `fezSetModerationStateHandler(_:)`
 
@@ -340,13 +340,13 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func fezSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the fez idententified by ID to the [[ModerationState]] in STRING.
+Moderator only. Sets the moderation state enum on the fez idententified by ID to the [[ContentModerationStatus]] in STRING.
 Logs the action to the moderator log unless the current user owns the fez.
 
 #### Parameters
 
   - fezID: in URL path.
-  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
+  - moderationState: in URL path. Value must match a [[ContentModerationStatus]] rawValue.
 
 #### Throws
 
@@ -387,7 +387,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​ProfileModerationData]] containing a bunch of data pertinient to moderating the user's profile.
+[[ProfileModerationData]] containing a bunch of data pertinient to moderating the user's profile.
 
 ### `profileSetModerationStateHandler(_:)`
 
@@ -397,13 +397,13 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func profileSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the profile idententified by userID to the `ModerationState` in STRING.
+Moderator only. Sets the moderation state enum on the profile idententified by userID to the [[ContentModerationStatus]] in STRING.
 Logs the action to the moderator log unless the moderator is changing state on their own profile..
 
 #### Parameters
 
   - userID: in URL path.
-  - moderationState: in URL path. Value must match a [[ModerationState]] rawValue.
+  - moderationState: in URL path. Value must match a [[ContentModerationStatus]] rawValue.
 
 #### Throws
 
@@ -444,7 +444,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​UserModerationData]] containing a bunch of data pertinient to moderating the forum.
+[[UserModerationData]] containing a bunch of data pertinient to moderating the forum.
 
 ### `userSetAccessLevelHandler(_:)`
 

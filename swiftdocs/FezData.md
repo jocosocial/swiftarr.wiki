@@ -151,7 +151,7 @@ var cancelled: Bool
 
 ### `lastModificationTime`
 
-The most recent of:​ Creation time for the fez, time of the last post (may not exactly match post time), user add/remove, or update to fezzes' fields.
+The most recent of: Creation time for the fez, time of the last post (may not exactly match post time), user add/remove, or update to fezzes' fields.
 
 ``` swift
 var lastModificationTime: Date

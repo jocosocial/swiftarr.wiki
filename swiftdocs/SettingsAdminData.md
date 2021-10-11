@@ -83,7 +83,7 @@ var allowAnimatedImages: Bool
 
 ### `disabledFeatures`
 
-Currently disabled app:​feature pairs.
+Currently disabled app:feature pairs.
 
 ``` swift
 var disabledFeatures: [SettingsAppFeaturePair]

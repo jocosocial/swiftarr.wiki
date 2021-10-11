@@ -42,7 +42,7 @@ is to efficiently isolate a particular user in an auto-complete type scenario, u
 
 #### Returns
 
-An array of  [[​UserSearch]] containing the ID and `.userSearch` string values of all users, sorted by username.
+An array of  [[UserSearch]] containing the ID and `.userSearch` string values of all users, sorted by username.
 
 ### `userUpdatesHandler(_:)`
 
@@ -75,7 +75,7 @@ the numeric form makes for a prettier URL.
 
 #### Returns
 
-An array of [[​UserHeader]] containing all updated users.
+An array of [[UserHeader]] containing all updated users.
 
 ### `prometheusMetricsSource(_:)`
 

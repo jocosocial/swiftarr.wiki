@@ -26,7 +26,7 @@ var username: String
 
 ### `recoveryKey`
 
-The string to use – any one of:​ password / registration key / recovery key.
+The string to use – any one of: password / registration key / recovery key.
 
 ``` swift
 var recoveryKey: String

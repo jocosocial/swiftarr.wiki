@@ -1,6 +1,6 @@
 # AlertController
 
-The collection of alert endpoints, with routes for:​
+The collection of alert endpoints, with routes for:
 \- getting server time,,
 \- getting public address-style announcements,,
 \- getting notifications on alertwords,
@@ -41,7 +41,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​UserNotificationData]]
+[[UserNotificationData]]
 
 ### `createAnnouncement(_:)`
 
@@ -85,7 +85,7 @@ doesn't re-alert users who have already read it.
 
 #### Returns
 
-Array of [[​AnnouncementData]]
+Array of [[AnnouncementData]]
 
 ### `getSingleAnnouncement(_:)`
 
@@ -107,7 +107,7 @@ Returns a single announcement, identified by its ID. THO and admins only. .
 
 #### Returns
 
-[[​AnnouncementData]]
+[[AnnouncementData]]
 
 ### `editAnnouncement(_:)`
 
@@ -131,7 +131,7 @@ announcement: if a user has seen the announcement already, editing it will not c
 
 #### Returns
 
-The updated [[​AnnouncementCreateData]]
+The updated [[AnnouncementCreateData]]
 
 ### `deleteAnnouncement(_:)`
 
@@ -142,8 +142,7 @@ The updated [[​AnnouncementCreateData]]
 func deleteAnnouncement(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Edits an existing announcement. Editing a deleted announcement will un-delete it. Editing an announcement does not change any user's notification status for that
-announcement: if a user has seen the announcement already, editing it will not cause the user to be notified that they should read it again.
+Deletes an existing announcement. Editing a deleted announcement will un-delete it.
 
 #### Parameters
 
@@ -173,4 +172,4 @@ Returns information about all the daily themes currently registered.
 
 #### Returns
 
-An array of [[​DailyThemeData]] on success.
+An array of [[DailyThemeData]] on success.

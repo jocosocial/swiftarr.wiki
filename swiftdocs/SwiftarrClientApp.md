@@ -1,7 +1,7 @@
 # SwiftarrClientApp
 
-Names of clients that consume the Swiftarr client API. Used in the `DisabledFeature` struct.
-Clients:​ Be sure to anticipate server values not listed here.
+Names of clients that consume the Swiftarr client API. Used in the `SettingsAppFeaturePair` struct.
+Clients: Be sure to anticipate server values not listed here.
 
 ``` swift
 public enum SwiftarrClientApp: String, Content, CaseIterable 

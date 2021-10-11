@@ -61,7 +61,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-An array of [[​FezData]] containing current fezzes with open slots.
+An array of [[FezData]] containing current fezzes with open slots.
 
 ### `joinedHandler(_:)`
 
@@ -87,7 +87,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-An array of [[​FezData]] containing all the fezzes joined by the user.
+An array of [[FezData]] containing all the fezzes joined by the user.
 
 ### `ownerHandler(_:)`
 
@@ -113,7 +113,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-An array of [[​FezData]] containing all the fezzes created by the user.
+An array of [[FezData]] containing all the fezzes created by the user.
 
 ### `fezHandler(_:)`
 
@@ -143,7 +143,7 @@ However, the returned readCount is the value before updating. If there's 5 posts
 
 #### Returns
 
-[[​FezDetailData]] with fez info and all discussion posts.
+[[FezDetailData]] with fez info and all discussion posts.
 
 ### `joinHandler(_:)`
 
@@ -168,7 +168,7 @@ reached, the user is added to the waiting list.
 
 #### Returns
 
-[[​FezData]] containing the updated fez data.
+[[FezData]] containing the updated fez data.
 
 ### `unjoinHandler(_:)`
 
@@ -192,7 +192,7 @@ participant list.
 
 #### Returns
 
-[[​FezData]] containing the updated fez data.
+[[FezData]] containing the updated fez data.
 
 ### `postAddHandler(_:)`
 
@@ -217,7 +217,7 @@ Open fez types are only permitted to have 1 image per post. Private fezzes (aka 
 
 #### Returns
 
-[[​FezData]] containing the updated fez discussion.
+[[FezData]] containing the updated fez discussion.
 
 ### `postDeleteHandler(_:)`
 
@@ -239,7 +239,7 @@ Delete a `FezPost`.
 
 #### Returns
 
-[[​FezData]] containing the updated fez discussion.
+[[FezData]] containing the updated fez discussion.
 
 ### `reportFezPostHandler(_:)`
 
@@ -293,7 +293,7 @@ limit: "there is no minimum", "there is no maximum".
 
 #### Returns
 
-[[​FezData]] containing the newly created fez.
+[[FezData]] containing the newly created fez.
 
 ### `cancelHandler(_:)`
 
@@ -318,7 +318,7 @@ But, a cenceled fez does not show up in searches for open fezzes, and should be 
 
 #### Returns
 
-[[​FezData]] with the updated fez info.
+[[FezData]] with the updated fez info.
 
 ### `fezDeleteHandler(_:)`
 
@@ -369,7 +369,7 @@ Update the specified FriendlyFez with the supplied data. Updating a cancelled fe
 
 #### Returns
 
-[[​FezData]] containing the updated fez info.
+[[FezData]] containing the updated fez info.
 
 ### `userAddHandler(_:)`
 
@@ -392,7 +392,7 @@ Add the specified `User` to the specified FriendlyFez barrel. This lets a fez ow
 
 #### Returns
 
-[[​FezData]] containing the updated fez info.
+[[FezData]] containing the updated fez info.
 
 ### `userRemoveHandler(_:)`
 
@@ -415,7 +415,7 @@ Remove the specified `User` from the specified FriendlyFez barrel. This lets a f
 
 #### Returns
 
-[[​FezData]] containing the updated fez info.
+[[FezData]] containing the updated fez info.
 
 ### `reportFezHandler(_:)`
 
@@ -473,4 +473,4 @@ func fezTimeString(from string: String) -> String
 
 #### Returns
 
-String in date format "E, H:​mm a", or "TBD" if the string value is "0" or the date string is invalid.
+String in date format "E, H:mm a", or "TBD" if the string value is "0" or the date string is invalid.

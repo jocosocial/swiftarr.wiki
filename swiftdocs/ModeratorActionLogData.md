@@ -38,7 +38,7 @@ var actionType: ModeratorActionType
 
 ### `contentType`
 
-The type of content that got moderated:​ Twarrt, forum, forum post, fez, fez post, or user profile.
+The type of content that got moderated: Twarrt, forum, forum post, fez, fez post, or user profile.
 
 ``` swift
 var contentType: ReportType

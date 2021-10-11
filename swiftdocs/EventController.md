@@ -54,7 +54,7 @@ All the above parameters filter the set of [[EventData]] objects that get return
 
 #### Returns
 
-An array of  [[​EventData]] containing filtered events.
+An array of  [[EventData]] containing filtered events.
 
 ### `singleEventHandler(_:)`
 
@@ -72,7 +72,7 @@ Retrieve a single event from its ID.
 
 #### Returns
 
-[[​EventData]] containing  event info.
+[[EventData]] containing  event info.
 
 ### `favoriteAddHandler(_:)`
 
@@ -127,4 +127,4 @@ Retrieve the `Event`s in the user's taggedEvent barrel, sorted by `.startTime`.
 
 #### Returns
 
-An array of  [[​EventData]] containing the user's favorite events.
+An array of  [[EventData]] containing the user's favorite events.

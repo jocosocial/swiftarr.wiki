@@ -51,7 +51,7 @@ the more efficient `/api/v3/users/ID` endpoint instead.
 
 #### Returns
 
-[[​UserHeader]] containing the user's ID, username, displayName and userImage.
+[[UserHeader]] containing the user's ID, username, displayName and userImage.
 
 ### `headerHandler(_:)`
 
@@ -79,7 +79,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​UserHeader]] containing the user's ID, `.displayedName` and profile image filename.
+[[UserHeader]] containing the user's ID, `.displayedName` and profile image filename.
 
 ### `profileHandler(_:)`
 
@@ -101,7 +101,7 @@ Retrieves the specified user's profile, as a [[ProfilePublicData]] object.
 
 #### Returns
 
-[[​ProfilePublicData]] containing the displayable properties of the specified user's profile.
+[[ProfilePublicData]] containing the displayable properties of the specified user's profile.
 
 ### `blockHandler(_:)`
 
@@ -170,7 +170,7 @@ For bulk `.userSearch` data retrieval, see the `ClientController` endpoints.
 
 #### Returns
 
-An array of [[​UserHeader]] values of all matching users.
+An array of [[UserHeader]] values of all matching users.
 
 ### `matchUsernameHandler(_:)`
 
@@ -247,7 +247,7 @@ Saves a `UserNote` associated with the specified user and the current user.
 
 #### Returns
 
-[[​NoteData]] containing the newly created note.
+[[NoteData]] containing the newly created note.
 
 ### `noteDeleteHandler(_:)`
 
@@ -296,7 +296,7 @@ the current user.
 
 #### Returns
 
-[[​NoteEditData]] containing the note's ID and text.
+[[NoteEditData]] containing the note's ID and text.
 
 ### `reportHandler(_:)`
 

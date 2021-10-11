@@ -29,7 +29,7 @@ func registerRoutes(_ app: Application) throws
 func categoriesHandler(_ req: Request) throws -> EventLoopFuture<[CategoryData]> 
 ```
 
-Retrieve a list of  forum `Category`s, sorted by type (admin, user) and title. Access to certain categories is restricted to users of an appropriate
+Retrieve a list of  forum `Category`s, sorted by access level and title. Access to certain categories is restricted to users of an appropriate
 access level, which implies those categories won't be shown if you don't provide a login token. Without a token, the 'accessible to anyone' categories
 are returned. You'll still need to be logged in to see the contents of the categories, or post, or do much anything else.
 
@@ -82,7 +82,7 @@ latest updates.
 
 #### Returns
 
-[[​CategoryData]] containing category forums.
+[[CategoryData]] containing category forums.
 
 ### `forumHandler(_:)`
 
@@ -125,7 +125,7 @@ comes back to the forum, they should come back to the same place they were in pr
 
 #### Returns
 
-[[​ForumData]] containing the forum's metadata and posts.
+[[ForumData]] containing the forum's metadata and posts.
 
 ### `forumMatchHandler(_:)`
 
@@ -150,7 +150,7 @@ Does not return results from categories for which the user does not have access.
 
 #### Returns
 
-An array of [[​ForumListData]] containing all matching forums.
+An array of [[ForumListData]] containing all matching forums.
 
 ### `postForumHandler(_:)`
 
@@ -187,11 +187,11 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​ForumData]] containing the post's parent forum.
+[[ForumData]] containing the post's parent forum.
 
 ### `eventForumHandler(_:)`
 
-`GET /api/v3/events/ID/forum`
+`GET /api/v3/forum/forevent/ID`
 
 ``` swift
 func eventForumHandler(_ req: Request) throws -> EventLoopFuture<ForumData> 
@@ -216,7 +216,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​ForumData]] containing the forum's metadata and all posts.
+[[ForumData]] containing the forum's metadata and all posts.
 
 ### `postHandler(_:)`
 
@@ -238,7 +238,7 @@ Retrieve the specified `ForumPost` with full user `LikeType` data.
 
 #### Returns
 
-[[​PostDetailData]] containing the specified post.
+[[PostDetailData]] containing the specified post.
 
 ### `postSearchHandler(_:)`
 
@@ -283,7 +283,7 @@ and `mentionself` are mutually exclusive parameters.
 
 #### Returns
 
-[[​PostSearchData]] containing the search results..
+[[PostSearchData]] containing the search results..
 
 ### `bookmarkAddHandler(_:)`
 
@@ -310,6 +310,7 @@ Add a bookmark of the specified `ForumPost`.
 ### `bookmarkRemoveHandler(_:)`
 
 `POST /api/v3/forum/post/ID/bookmark/remove`
+`DELETE /api/v3/forum/post/ID/bookmark`
 
 ``` swift
 func bookmarkRemoveHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
@@ -350,6 +351,7 @@ Add the specified `Forum` to the user's tagged forums list.
 ### `favoriteRemoveHandler(_:)`
 
 `POST /api/v3/forum/ID/favorite/remove`
+`DELETE /api/v3/forum/ID/favorite`
 
 ``` swift
 func favoriteRemoveHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
@@ -389,7 +391,7 @@ Retrieve the `Forum`s in the user's taggedForum barrel, sorted by title.
 
 #### Returns
 
-An array of  [[​ForumListData]] containing the user's favorited forums.
+An array of  [[ForumListData]] containing the user's favorited forums.
 
 ### `forumCreateHandler(_:)`
 
@@ -415,11 +417,11 @@ the newly created forum. Creating a forum in a category requires a `userAccessLe
 
 #### Returns
 
-[[​ForumData]] containing the new forum's contents.
+[[ForumData]] containing the new forum's contents.
 
 ### `forumRenameHandler(_:)`
 
-`POST /api/v3/forum/ID/rename/:​new_name`
+`POST /api/v3/forum/ID/rename/:new_name`
 
 ``` swift
 func forumRenameHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
@@ -509,7 +511,7 @@ Retrieve a list of all `Forum`s created by the user, sorted by title.
 
 #### Returns
 
-An array of [[​ForumListData]] containing all forums created by the user.
+An array of [[ForumListData]] containing all forums created by the user.
 
 ### `postCreateHandler(_:)`
 
@@ -532,7 +534,7 @@ Create a new `ForumPost` in the specified `Forum`.
 
 #### Returns
 
-[[​PostData]] containing the post's contents and metadata.
+[[PostData]] containing the post's contents and metadata.
 
 ### `postDeleteHandler(_:)`
 
@@ -604,7 +606,7 @@ reaction by the user, it is replaced.
 
 #### Returns
 
-[[​PostData]] containing the updated like info.
+[[PostData]] containing the updated like info.
 
 ### `postLikeHandler(_:)`
 
@@ -627,7 +629,7 @@ reaction by the user, it is replaced.
 
 #### Returns
 
-[[​PostData]] containing the updated like info.
+[[PostData]] containing the updated like info.
 
 ### `postLoveHandler(_:)`
 
@@ -650,7 +652,7 @@ reaction by the user, it is replaced.
 
 #### Returns
 
-[[​PostData]] containing the updated like info.
+[[PostData]] containing the updated like info.
 
 ### `postReactHandler(_:likeType:)`
 
@@ -661,6 +663,9 @@ func postReactHandler(_ req: Request, likeType: LikeType) throws -> EventLoopFut
 ### `postUnreactHandler(_:)`
 
 `POST /api/v3/forum/post/ID/unreact`
+`DELETE /api/v3/forum/post/ID/like`
+`DELETE /api/v3/forum/post/ID/laugh`
+`DELETE /api/v3/forum/post/ID/love`
 
 ``` swift
 func postUnreactHandler(_ req: Request) throws -> EventLoopFuture<PostData> 
@@ -678,7 +683,7 @@ Remove a `LikeType` reaction from the specified `ForumPost`.
 
 #### Returns
 
-[[​PostData]] containing the updated like info.
+[[PostData]] containing the updated like info.
 
 ### `postUpateHandler(_:)`
 
@@ -701,7 +706,7 @@ Update the specified `ForumPost`.
 
 #### Returns
 
-[[​PostData]] containing the post's contents and metadata.
+[[PostData]] containing the post's contents and metadata.
 
 ### `guardUserCanPostInForum(_:in:editingPost:)`
 

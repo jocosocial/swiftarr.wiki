@@ -41,7 +41,7 @@ Retrieve the specfied `Twarrt` with full user [[LikeType]] data.
 
 #### Returns
 
-[[​TwarrtDetailData]] containing the specified twarrt.
+[[TwarrtDetailData]] containing the specified twarrt.
 
 ### `twarrtsHandler(_:)`
 
@@ -109,7 +109,7 @@ numeric value method is recommended.
 
 #### Returns
 
-An array of [[​TwarrtData]] containing the requested twarrts.
+An array of [[TwarrtData]] containing the requested twarrts.
 
 ### `bookmarkAddHandler(_:)`
 
@@ -167,7 +167,7 @@ Retrieve all `Twarrt`s the user has bookmarked.
 
 #### Returns
 
-An array of [[​TwarrtData]] containing all bookmarked posts.
+An array of [[TwarrtData]] containing all bookmarked posts.
 
 ### `likesHandler(_:)`
 
@@ -185,7 +185,7 @@ Retrieve all `Twarrt`s the user has liked.
 
 #### Returns
 
-An array of [[​TwarrtData]] containing all liked posts.
+An array of [[TwarrtData]] containing all liked posts.
 
 ### `replyHandler(_:)`
 
@@ -212,7 +212,7 @@ One feature of this system for replies is that `TwarrtData.replyGroupID` can be 
 
 #### Returns
 
-A [[​TwarrtData]] containing the twarrt's contents and metadata. HTTP 201 status if successful.
+A [[TwarrtData]] containing the twarrt's contents and metadata. HTTP 201 status if successful.
 
 ### `twarrtCreateHandler(_:)`
 
@@ -230,7 +230,7 @@ Create a new `Twarrt` in the twitarr stream.
 
 #### Returns
 
-[[​TwarrtData]] containing the twarrt's contents and metadata. HTTP 201 status if successful.
+[[TwarrtData]] containing the twarrt's contents and metadata. HTTP 201 status if successful.
 
 ### `twarrtDeleteHandler(_:)`
 
@@ -301,7 +301,7 @@ Add a "laugh" reaction to the specified `Twarrt`. If there is an existing `LikeT
 
 #### Returns
 
-[[​TwarrtData]] containing the updated like info.
+[[TwarrtData]] containing the updated like info.
 
 ### `twarrtLikeHandler(_:)`
 
@@ -323,7 +323,7 @@ Add a "like" reaction to the specified `Twarrt`. If there is an existing `LikeTy
 
 #### Returns
 
-[[​TwarrtData]] containing the updated like info.
+[[TwarrtData]] containing the updated like info.
 
 ### `twarrtLoveHandler(_:)`
 
@@ -345,7 +345,7 @@ Add a "love" reaction to the specified `Twarrt`. If there is an existing `LikeTy
 
 #### Returns
 
-[[​TwarrtData]] containing the updated like info.
+[[TwarrtData]] containing the updated like info.
 
 ### `twarrtReactHandler(_:likeType:)`
 
@@ -367,7 +367,7 @@ func twarrtReactHandler(_ req: Request, likeType: LikeType) throws -> EventLoopF
 
 #### Returns
 
-[[​TwarrtData]] containing the updated like info.
+[[TwarrtData]] containing the updated like info.
 
 ### `twarrtUnreactHandler(_:)`
 
@@ -390,7 +390,7 @@ Remove a `LikeType` reaction from the specified `Twarrt`.
 
 #### Returns
 
-[[​TwarrtData]] containing the updated like info.
+[[TwarrtData]] containing the updated like info.
 
 ### `twarrtUpdateHandler(_:)`
 
@@ -413,7 +413,7 @@ Update the specified `Twarrt`.
 
 #### Returns
 
-[[​TwarrtData]] containing the twarrt's contents and metadata.
+[[TwarrtData]] containing the twarrt's contents and metadata.
 
 ### `buildTwarrtData(from:user:on:)`
 

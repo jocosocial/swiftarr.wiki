@@ -90,7 +90,7 @@ var label: String
 
 ### `fromAPIString(_:)`
 
-This gives us a bit more control than `init(rawValue:​)`. Since the strings for FezTypes are part of the API (specifically, they're URL query values),
+This gives us a bit more control than `init(rawValue:)`. Since the strings for FezTypes are part of the API (specifically, they're URL query values),
 they should be somewhat abstracted from internal representation.
 URL Parameters that take a FezType string should use this function to make a `FezType` from the input.
 

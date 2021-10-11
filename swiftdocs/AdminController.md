@@ -109,7 +109,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​SettingsAdminData]]
+[[SettingsAdminData]]
 
 ### `settingsUpdateHandler(_:)`
 
@@ -175,7 +175,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[​EventUpdateDifferenceData]]
+[[EventUpdateDifferenceData]]
 
 ### `scheduleChangeApplyHandler(_:)`
 
