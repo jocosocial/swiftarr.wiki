@@ -7,8 +7,7 @@ Controller | Summary | Notes
 [[AlertController]] | [Summary](AlertControllerSummary) | Announcements, Daily Themes, and the global notification endpoint
 [[AuthController]] | [Summary](AuthControllerSummary) | Login, Logout, and account recovery
 [[ClientController]] | [Summary](ClientControllerSummary) | Bulk transfer methods for client apps
-
-[[EventController]]
+[[EventController]] | [Summary](EventControllerSummary) | The Schedule.
 
 [[FezController]]
 
