@@ -86,6 +86,7 @@ Struct | Notes
 [[EventData]] | Used to obtain an event's details.
 [[ImageUploadData]] | Used to upload an image file or refer to an already-uploaded image.
 [[ReportData]] | Used to submit a message with a `Report`.
+[[ErrorResponse]] | All errors returned in HTTP responses use this structure.
 
 ## Moderator Controller Structs
 
