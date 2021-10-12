@@ -13,5 +13,4 @@ Controller | Summary | Notes
 [[ImageController]] | [Summary](ImageControllerSummary) | Methods to retrieve user-submitted images.
 [[TwitarrController]] | [Summary](TwitarrControllerSummary) | The Twarrt Stream.
 [[UserController]] | [Summary](UserControllerSummary) | Methods for a user to modify their own account.
-
-[[UsersController]]
+[[UsersController]] | [Summary](UsersControllerSummary) | Methods for a user to find other users, as well as block/mute them.
