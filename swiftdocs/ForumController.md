@@ -495,7 +495,6 @@ To delete, the user must have an access level allowing them to delete the forum.
 ### `ownerHandler(_:)`
 
 `GET /api/v3/forum/owner`
-`GET /api/v3/user/forums`
 
 ``` swift
 func ownerHandler(_ req: Request) throws-> EventLoopFuture<ForumSearchData> 

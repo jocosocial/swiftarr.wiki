@@ -125,7 +125,7 @@ func registerRoutes(_ app: Application) throws
 func createHandler(_ req: Request) throws -> EventLoopFuture<Response> 
 ```
 
-Creates a new `User` account.
+Creates a new `User` account. Does not log the new user in. Route is open access.
 
 A  [[CreatedUserData]] structure is returned on success, containing the new user's ID,
 username and a generated recovery key.
@@ -175,18 +175,18 @@ HTTP status 200 on success.
 func imageHandler(_ req: Request) throws -> EventLoopFuture<UserHeader> 
 ```
 
-Sets the user's profile image to the [[ImageUpdloadData]] uploaded in the HTTP body.
+Sets the user's profile image to the [[ImageUploadData]] uploaded in the HTTP body.
 
-  - If the [[ImageUpdloadData]] contains image data in the `image` member, that data is processed, saved, and set to user's new image
+  - If the [[ImageUploadData]] contains image data in the `image` member, that data is processed, saved, and set to user's new image
 
-  - If the [[ImageUpdloadData]] contains a filename in the `filename` member, the user's avatar is set to that image file on the server.
+  - If the [[ImageUploadData]] contains a filename in the `filename` member, the user's avatar is set to that image file on the server.
     We don't check whether the file exists.
 
   - If both members are nil, the user's avatar image is set to nil, which will cause the default image be returned.
 
 #### Parameters
 
-  - requestBody: [[ImageUpdloadData]] payload in the HTTP body.
+  - requestBody: [[ImageUploadData]] payload in the HTTP body.
 
 #### Throws
 
@@ -476,7 +476,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[BlockedUserData> containing the currently blocked users as an array of <doc:SeaMonkey]].
+[[BlockedUserData]] containing the currently blocked users as an array of [[UserHeader]].
 
 ### `createBarrelHandler(_:)`
 
@@ -547,7 +547,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 #### Returns
 
-[[MutedUserData> containing the currently muted users as an array of <doc:SeaMonkey]].
+[[MutedUserData]] containing the currently muted users as an array of [[SeaMonkey]].
 
 ### `mutewordsAddHandler(_:)`
 
@@ -619,7 +619,7 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func notesHandler(_ req: Request) throws -> EventLoopFuture<[NoteData]> 
 ```
 
-Retrieves all [[UserNote>s owned by the current user, as an array of <doc:NoteData]] objects.
+Retrieves all [[UserNote]]s owned by the current user, as an array of [[NoteData]] objects.
 
 The [[NoteData]] object is intended to be display friendly, including fields for
 potential sorting, the ID of the profile which can be linked to, and the profile's user

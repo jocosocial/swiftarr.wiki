@@ -29,7 +29,7 @@ func registerRoutes(_ app: Application) throws
 func twarrtHandler(_ req: Request) throws -> EventLoopFuture<TwarrtDetailData> 
 ```
 
-Retrieve the specfied `Twarrt` with full user [[LikeType]] data.
+Retrieve the specified `Twarrt` with full user [[LikeType]] data.
 
 #### Parameters
 
@@ -66,10 +66,14 @@ the result set will match all provided filters.
 
   - `?byuser=ID` - Only return twarrts authored by the given user.
 
+  - `?bookmarked=true` - Only return twarrts the user has bookmarked.
+
   - `?inbarrel=ID` - Only return twarrts authored by any user in the given `.seamonkey` type `Barrel`.
 
   - `?replyGroup=ID` - Only return twarrts in the given replyGroup. The twarrt whose twarrtID == ID is always considered to be in the reply group,
     even if there are no replies to it.
+
+  - `?likeType=[like, laugh, love, all]` - Only return twarrts the user has reacted to.
 
 Parameters that set the anchor. The anchor can be a specific `Twarrt`, a `Date`, or the first or last twarrt in the stream.
 These parameters are mutually exclusive. The default anchor if none is specified is `?from=last`.
@@ -100,6 +104,8 @@ A query without additional parameters defaults to `?limit=50&from=last`, the 50 
 `DATE` values can be either `TimeInterval` values (Doubles) since epoch, or ISO8601
 string representations including milliseconds ("yyyy-MM-dd'T'HH:mm:ss.SSSXXXXX"). The
 numeric value method is recommended.
+
+> 
 
 > 
 
@@ -154,38 +160,6 @@ Remove a bookmark of the specified `Twarrt`.
 #### Returns
 
 204 NoContent on success.
-
-### `bookmarksHandler(_:)`
-
-`GET /api/v3/twitarr/bookmarks`
-
-``` swift
-func bookmarksHandler(_ req: Request) throws -> EventLoopFuture<[TwarrtData]> 
-```
-
-Retrieve all `Twarrt`s the user has bookmarked.
-
-#### Returns
-
-An array of [[TwarrtData]] containing all bookmarked posts.
-
-### `likesHandler(_:)`
-
-`GET /api/v3/twitarr/likes`
-
-``` swift
-func likesHandler(_ req: Request) throws -> EventLoopFuture<[TwarrtData]> 
-```
-
-Retrieve all `Twarrt`s the user has liked.
-
-#### Parameters
-
-  - req: The incoming `Request`, provided automatically.
-
-#### Returns
-
-An array of [[TwarrtData]] containing all liked posts.
 
 ### `replyHandler(_:)`
 
