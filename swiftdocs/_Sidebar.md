@@ -21,6 +21,7 @@
   - [DailyThemeData](/DailyThemeData)
   - [DailyThemeUploadData](/DailyThemeUploadData)
   - [DisabledFeature](/DisabledFeature)
+  - [ErrorResponse](/ErrorResponse)
   - [EventController](/EventController)
   - [EventData](/EventData)
   - [EventModification](/EventModification)

@@ -106,6 +106,8 @@
     this feature and all relevant endpoints will return errors. For any other value of appName, the API still works, but the indicated client apps should
     not allow the feature to be accessed. The goal is to be able to disable code that is impacting server stability or performance without shutting down
     the server entirely or disallowing specific clients entirely.
+  - [ErrorResponse](/ErrorResponse):
+    All errors returned in HTTP responses use this structure.
   - [EventData](/EventData):
     Used to obtain an event's details.
   - [FezContentData](/FezContentData):
