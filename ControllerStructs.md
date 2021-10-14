@@ -1,12 +1,13 @@
 ## User Controller Structs
 
-### User Info
+### Basic Strucs, Used Everywhere
 
 Struct | Notes
 --- | ---
 [[SeaMonkey]] | Returned by `Barrel`s as a unit representing a user.
 [[UserHeader]] | Used to obtain a user's current header information (name and image) for attributed content.
 [[UserSearch]] | Used to broad search for a user based on any of their name fields.
+[[ErrorResponse]] | Structured error response type. 
 
 ### Accounts
 
