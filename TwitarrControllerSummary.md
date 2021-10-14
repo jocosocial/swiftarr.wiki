@@ -10,6 +10,7 @@ Method | Path | Comment
 | POST   | [/api/v3/twitarr/:twarrt_id/report](TwitarrController#twarrtreporthandler_) | Create a Report regarding the specified Twarrt.
 | POST   | [/api/v3/twitarr/:twarrt_id/bookmark](TwitarrController#bookmarkaddhandler_) | Add a bookmark of the specified Twarrt.
 | POST   | [/api/v3/twitarr/:twarrt_id/bookmark/remove](TwitarrController#bookmarkremovehandler_) | Remove a bookmark of the specified Twarrt.
+| POST   | [/api/v3/twitarr/:twarrt_id/reply](TwitarrController#replyhandler_) | Create a Twarrt as a reply to an existing twarrt.
 | POST   | [/api/v3/twitarr/:twarrt_id/laugh](TwitarrController#twarrtlaughhandler_) | Add a "laugh" reaction to the specified Twarrt.
 | POST   | [/api/v3/twitarr/:twarrt_id/like](TwitarrController#twarrtlikehandler_) | Add a "like" reaction to the specified Twarrt.
 | POST   | [/api/v3/twitarr/:twarrt_id/love](TwitarrController#twarrtlovehandler_) | Add a "love" reaction to the specified Twarrt.
