@@ -80,6 +80,13 @@ Struct | Notes
 [[FezData]] | Used to return a `FriendlyFez`'s data.
 [[FezPostData]] | Used to return a `FezPost`'s data.
 
+### Boardgames
+
+Struct | Notes
+--- | ---
+[[BoardgameResponseData]] | Returns information about an array of Boardgames, with pagination info.
+[[BoardgameData]] | Information on a single Boardgame.
+
 ### Other
 
 Struct | Notes
