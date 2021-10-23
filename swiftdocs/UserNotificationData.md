@@ -136,3 +136,11 @@ The start time of the earliest event that the user has followed with a start tim
 ``` swift
 var nextFollowedEventTime: Date?
 ```
+
+### `alertWords`
+
+For each alertword the user has, this returns data on hit counts for that word.
+
+``` swift
+var alertWords: [UserNotificationAlertwordData]
+```

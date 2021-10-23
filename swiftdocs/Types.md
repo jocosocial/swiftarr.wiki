@@ -40,6 +40,8 @@
   - [AuthController](https://github.com/challfry/swiftarr/wiki/AuthController):
     The collection of `/api/v3/auth/*` route endpoints and handler functions related
     to authentication.
+  - [BoardgameController](https://github.com/challfry/swiftarr/wiki/BoardgameController):
+    Methods for accessing the list of boardgames available in the onboard Games Library.
   - [ClientController](https://github.com/challfry/swiftarr/wiki/ClientController):
     The collection of `/api/v3/client/*` route endpoints and handler functions that provide
     bulk retrieval services for registered API clients.
@@ -93,6 +95,10 @@
     Used to obtain a list of user-owned `Barrel` names and IDs.
   - [BlockedUserData](https://github.com/challfry/swiftarr/wiki/BlockedUserData):
     Used to obtain the user's list of blocked users.
+  - [BoardgameResponseData](https://github.com/challfry/swiftarr/wiki/BoardgameResponseData):
+    Wraps an array of `BoardgameData` with info needed to paginate the result set.
+  - [BoardgameData](https://github.com/challfry/swiftarr/wiki/BoardgameData):
+    Used to obtain a list of board games.
   - [CategoryData](https://github.com/challfry/swiftarr/wiki/CategoryData):
     Used to return the ID and title of a `Category`.
   - [CreatedUserData](https://github.com/challfry/swiftarr/wiki/CreatedUserData):
@@ -165,6 +171,9 @@
     Used to create a new account or sub-account.
   - [UserHeader](https://github.com/challfry/swiftarr/wiki/UserHeader):
     Used to obtain a user's current header information (name and image) for attributed content.
+  - [UserNotificationAlertwordData](https://github.com/challfry/swiftarr/wiki/UserNotificationAlertwordData):
+    Returns status about a single Alertword, for either Twarrts of ForumPost hits on that word.
+    Used inside UserNotificationData.
   - [UserNotificationData](https://github.com/challfry/swiftarr/wiki/UserNotificationData):
     Provides updates about server global state and the logged in user's notifications.
     `userNotificationHandler()` is intended to be called frequently by clients (I mean, don't call it once a second).
@@ -210,6 +219,7 @@
   - [TestController](https://github.com/challfry/swiftarr/wiki/TestController):
     The collection of `/api/v3/test/*` route endpoints and handler functions for unit
     testing and benchmarking purposes.
+  - [TwarrtQueryOptions](https://github.com/challfry/swiftarr/wiki/TwarrtQueryOptions)
   - [TwitarrController](https://github.com/challfry/swiftarr/wiki/TwitarrController):
     The collection of `/api/v3/twitarr/*` route endpoint and handler functions related
     to the twit-arr stream.

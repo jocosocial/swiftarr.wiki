@@ -317,7 +317,7 @@ and username.
 func alertwordsAddHandler(_ req: Request) throws -> EventLoopFuture<AlertKeywordData> 
 ```
 
-Adds a string to the user's "Alert Keywords" barrel.
+Adds a string to the user's "Alert Keywords" barrel. The string is lowercased and stripped of punctuation before being added.
 
 #### Parameters
 

@@ -264,7 +264,7 @@ Search all `ForumPost`s that match the filters given in the URL query parameters
 
   - `?ownreacts=true` - Matches posts the current user has reacted to.
 
-  - `?byuser=ID` - Matches posts the given user authored.
+  - `?byself=true` - Matches posts the current user authored.
 
   - `?bookmarked=true` - Matches posts the user has bookmarked.
 
@@ -740,10 +740,10 @@ func buildPostData(_ posts: [ForumPost], user: User, on req: Request,
 			mutewords: [String]? = nil, assumeBookmarked: Bool? = nil, assumeLikeType: LikeType? = nil) -> EventLoopFuture<[PostData]> 
 ```
 
-### `processForumMentions(post:editedText:isCreate:on:)`
+### `processForumMentions(forum:post:editedText:isCreate:on:)`
 
 ``` swift
-@discardableResult func processForumMentions(post: ForumPost, editedText: String?, 
+@discardableResult func processForumMentions(forum: Forum, post: ForumPost, editedText: String?, 
 			isCreate: Bool = false, on req: Request) -> EventLoopFuture<Void> 
 ```
 

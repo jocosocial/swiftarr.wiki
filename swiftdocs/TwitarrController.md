@@ -64,11 +64,15 @@ the result set will match all provided filters.
 
   - `?mentions=STRING` - Only return twarrts that @mention the given username. The @ is not required in the value.
 
-  - `?byuser=ID` - Only return twarrts authored by the given user.
+  - `?mentionSelf=true` - Matches posts whose text contains a @mention of the current user.
+
+  - `?byUser=ID` - Only return twarrts authored by the given user.
+
+  - `?byUsername=STRING` - Only return twarrts authored by the given user.
 
   - `?bookmarked=true` - Only return twarrts the user has bookmarked.
 
-  - `?inbarrel=ID` - Only return twarrts authored by any user in the given `.seamonkey` type `Barrel`.
+  - `?inBarrel=ID` - Only return twarrts authored by any user in the given `.seamonkey` type `Barrel`.
 
   - `?replyGroup=ID` - Only return twarrts in the given replyGroup. The twarrt whose twarrtID == ID is always considered to be in the reply group,
     even if there are no replies to it.
@@ -83,9 +87,9 @@ If you specify a twarrt ID as an anchor, that twarrt does not need to pass the f
 
   - `?before=ID` - the ID of the twarrt *before* which the retrieval should start (older).
 
-  - `?afterdate=DATE` - the timestamp *after* which the retrieval should start (newer).
+  - `?afterDate=DATE` - the timestamp *after* which the retrieval should start (newer).
 
-  - `?beforedate=DATE` - the timestamp *before* which the retrieval should start (older).
+  - `?beforeDate=DATE` - the timestamp *before* which the retrieval should start (older).
 
   - `?from=STRING` - retrieve starting from "first" or "last".
 

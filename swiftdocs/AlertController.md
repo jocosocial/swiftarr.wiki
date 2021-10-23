@@ -43,6 +43,12 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 [[UserNotificationData]]
 
+### `getNewAlertWordCounts(userID:on:)`
+
+``` swift
+func getNewAlertWordCounts(userID: UUID, on req: Request) -> EventLoopFuture<[UserNotificationAlertwordData]> 
+```
+
 ### `createAnnouncement(_:)`
 
 `POST /api/v3/announcement/create`
