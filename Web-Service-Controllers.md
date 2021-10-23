@@ -6,6 +6,7 @@ Controller | Summary | Notes
 [[ModerationController]] | [Summary](ModerationControllerSummary) | Calls that Mods need to ban people
 [[AlertController]] | [Summary](AlertControllerSummary) | Announcements, Daily Themes, and the global notification endpoint
 [[AuthController]] | [Summary](AuthControllerSummary) | Login, Logout, and account recovery
+[[BoardgameController]] | [Summary](BoardgameControllerSummary) | Boardgames in the Games Library.
 [[ClientController]] | [Summary](ClientControllerSummary) | Bulk transfer methods for client apps
 [[EventController]] | [Summary](EventControllerSummary) | The Schedule.
 [[FezController]] | [Summary](FezControllerSummary) | FriendlyFez, an ad-hoc group finder. Also Seamail, a chat system.
