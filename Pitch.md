@@ -36,12 +36,11 @@ It’s not done. I had been hoping to get a stable API layer and a mostly-comple
 Currently missing from the API:
 
 * A hashtag endpoint, like V2 has. We currently scan user content for @mentions as it is POSTed, which increments mention counts delivered to mentioned users the next time they hit the notification endpoint. We should also scan for #hashtags, store into a tag-frequency table, and add an endpoint that provides hashtag completions.
-* Admin endpoints. Nothing for games and karaoke upload.
-* User Moderation may be missing stuff.
 
 Missing from the web UI:
 
 * User profiles need work.
+* Users can't set mutewords.
 
 Generally missing stuff:
 
