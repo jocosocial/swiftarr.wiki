@@ -72,6 +72,8 @@
     (already uploaded but not processed) updated schedule. Event identity is based on the `uid` field--two events with the same
     `uid` are the same event, and if they show different times, we conclude the event's time changed. Two events with different `uid`s
     are different events, even if all other fields are exactly the same.
+  - [RegistrationCodeStatsData](https://github.com/challfry/swiftarr/wiki/RegistrationCodeStatsData):
+    Returns general info about registration codes.
   - [SettingsAppFeaturePair](https://github.com/challfry/swiftarr/wiki/SettingsAppFeaturePair):
     Used to enable/disable features. A featurePair with name: "kraken" and feature: "schedule" indicates the Schedule feature of the Kraken app.
     When the server indicates this app:feature pair is disabled, the client app should not show the feature to users, and should avoid calling API calls

@@ -396,14 +396,14 @@ Update the specified `Twarrt`.
 ### `buildTwarrtData(from:user:on:)`
 
 ``` swift
-func buildTwarrtData(from twarrt: Twarrt, user: User, on req: Request) -> EventLoopFuture<TwarrtData> 
+func buildTwarrtData(from twarrt: Twarrt, user: User, on req: Request) throws -> EventLoopFuture<TwarrtData> 
 ```
 
 ### `buildTwarrtData(from:user:on:mutewords:assumeBookmarked:matchHashtag:)`
 
 ``` swift
-func buildTwarrtData(from twarrts: [Twarrt], user: User, on req: Request, 
-			mutewords: [String]? = nil, assumeBookmarked: Bool? = nil, matchHashtag: String? = nil) -> EventLoopFuture<[TwarrtData]> 
+func buildTwarrtData(from twarrts: [Twarrt], user: User, on req: Request, mutewords: [String]? = nil, 
+			assumeBookmarked: Bool? = nil, matchHashtag: String? = nil) throws -> EventLoopFuture<[TwarrtData]> 
 ```
 
 ### `processTwarrtMentions(twarrt:editedText:isCreate:on:)`

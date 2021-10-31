@@ -65,6 +65,7 @@
   - [ProfileEditLogData](https://github.com/challfry/swiftarr/wiki/ProfileEditLogData)
   - [ProfileModerationData](https://github.com/challfry/swiftarr/wiki/ProfileModerationData)
   - [ProfilePublicData](https://github.com/challfry/swiftarr/wiki/ProfilePublicData)
+  - [RegistrationCodeStatsData](https://github.com/challfry/swiftarr/wiki/RegistrationCodeStatsData)
   - [ReportData](https://github.com/challfry/swiftarr/wiki/ReportData)
   - [ReportModerationData](https://github.com/challfry/swiftarr/wiki/ReportModerationData)
   - [ReportType](https://github.com/challfry/swiftarr/wiki/ReportType)

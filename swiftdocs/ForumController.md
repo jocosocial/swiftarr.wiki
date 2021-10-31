@@ -715,13 +715,13 @@ Ensures the given user has appropriate access to create or edit posts in the giv
 func guardUserCanPostInForum(_ user: User, in forum: Forum, editingPost: ForumPost? = nil) throws 
 ```
 
-### `buildForumListData(_:on:userID:favoritesBarrel:forceIsFavorite:)`
+### `buildForumListData(_:on:user:favoritesBarrel:forceIsFavorite:)`
 
 Builds an array of `ForumListData` from the given `Forums`. `ForumListData` does not return post content, but does return post counts.
 
 ``` swift
-func buildForumListData(_ forums: [Forum], on req: Request, userID: UUID,
-			favoritesBarrel: Barrel? = nil, forceIsFavorite: Bool? = nil) -> EventLoopFuture<[ForumListData]> 
+func buildForumListData(_ forums: [Forum], on req: Request, user: User,
+			favoritesBarrel: Barrel? = nil, forceIsFavorite: Bool? = nil) throws -> EventLoopFuture<[ForumListData]> 
 ```
 
 ### `buildForumData(_:on:startPostID:)`
@@ -733,11 +733,11 @@ to return only a subset of the forums' posts (for forums where postCount \> limi
 func buildForumData(_ forum: Forum, on req: Request, startPostID: Int? = nil) throws -> EventLoopFuture<ForumData> 
 ```
 
-### `buildPostData(_:user:on:mutewords:assumeBookmarked:assumeLikeType:)`
+### `buildPostData(_:user:on:mutewords:assumeBookmarked:assumeLikeType:matchHashtag:)`
 
 ``` swift
-func buildPostData(_ posts: [ForumPost], user: User, on req: Request,
-			mutewords: [String]? = nil, assumeBookmarked: Bool? = nil, assumeLikeType: LikeType? = nil) -> EventLoopFuture<[PostData]> 
+func buildPostData(_ posts: [ForumPost], user: User, on req: Request, mutewords: [String]? = nil, 
+			assumeBookmarked: Bool? = nil, assumeLikeType: LikeType? = nil, matchHashtag: String? = nil) throws -> EventLoopFuture<[PostData]> 
 ```
 
 ### `processForumMentions(forum:post:editedText:isCreate:on:)`

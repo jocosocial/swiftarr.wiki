@@ -24,6 +24,12 @@ Required. Registers routes to the incoming router.
 func registerRoutes(_ app: Application) throws 
 ```
 
+### `getHashtagsHandler(_:)`
+
+``` swift
+func getHashtagsHandler(_ req: Request) throws -> EventLoopFuture<[String]> 
+```
+
 ### `globalNotificationHandler(_:)`
 
 `GET /api/v3/notification/global`
@@ -101,7 +107,10 @@ Array of [[AnnouncementData]]
 func getSingleAnnouncement(_ req: Request) throws -> EventLoopFuture<AnnouncementData> 
 ```
 
-Returns a single announcement, identified by its ID. THO and admins only. .
+Returns a single announcement, identified by its ID. THO and admins only. Others should just use `/api/v3/notification/announcements`.
+
+Announcements shouldn't be large, and there shouldn't be many of them active at once (Less than 1KB each, if there's more than 5 active
+at once people likely won't read them). This endpoint really exists to support admins editing announcements.
 
 #### Parameters
 
