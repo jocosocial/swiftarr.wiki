@@ -9,3 +9,5 @@ Method | Path | Comment
 | POST   | [/api/v3/admin/schedule/update](AdminController#scheduleuploadposthandler_) |Handles the POST of a new schedule .ics file.
 | GET    | [/api/v3/admin/schedule/verify](AdminController#schedulechangeverificationhandler_)  |Returns a struct showing the differences between the current schedule and the (already uploaded and saved to a local file) new schedule
 | POST   | [/api/v3/admin/schedule/update/apply](AdminController#schedulechangeapplyhandler_) |Applies schedule changes to the schedule. 
+| GET    | [/api/v3/admin/regcodes/stats](AdminController#regcodestatshandler_) | Returns basic stats about reg code usage.
+| GET    | [/api/v3/admin/regcodes/find/:search_string](AdminController#userforregcodehandler_) | Checks whether a user has been associated with a registration code.
