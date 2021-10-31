@@ -125,6 +125,7 @@ Struct | Notes
 [[DailyThemeUploadData]]
 [[EventsUpdateData]]
 [[EventUpdateDifferenceData]]
+[[RegistrationCodeStatsData]]
 [[SettingsAppFeaturePair]]
 [[SettingsAdminData]]
 [[SettingsUpdateData]]
