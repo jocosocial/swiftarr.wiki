@@ -125,5 +125,5 @@ Remove the specified `Boardgame` from the user's boardgame favorite list.
 ### `buildBoardgameData(for:games:on:)`
 
 ``` swift
-func buildBoardgameData(for user: User?, games: [Boardgame], on db: Database) throws -> EventLoopFuture<[BoardgameData]> 
+func buildBoardgameData(for user: UserCacheData?, games: [Boardgame], on db: Database) throws -> EventLoopFuture<[BoardgameData]> 
 ```

@@ -26,7 +26,7 @@ func registerRoutes(_ app: Application) throws
 `/GET /api/v3/fez/types`
 
 ``` swift
-func typesHandler(_ req: Request) throws -> EventLoopFuture<[String]> 
+func typesHandler(_ req: Request) throws -> [String] 
 ```
 
 Retrieve a list of all values for `FezType` as strings.
@@ -396,7 +396,7 @@ Add the specified `User` to the specified FriendlyFez barrel. This lets a fez ow
 
 ### `userRemoveHandler(_:)`
 
-`POST /api/v3/fez/ID/user/ID/remove`
+`POST /api/v3/fez/ID/user/:userID/remove`
 
 ``` swift
 func userRemoveHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
@@ -439,10 +439,46 @@ Fez with reportable content in its Title, Info, or Location fields, or a bunch o
 
 201 Created on success.
 
+### `createFezSocket(_:_:)`
+
+`WS /api/v3/fez/:fezID/socket`
+
+``` swift
+func createFezSocket(_ req: Request, _ ws: WebSocket) 
+```
+
+Opens a websocket to receive updates on the given fez. At the moment there's only 2 messages that the client may receive:
+
+  - [[SocketFezPostData]] - sent when a post is added to the fez.
+
+  - [[SocketMemberChangeData]] - sent when a member joins/leaves the fez.
+
+Note that there's a bunch of other state change that can happen with a fez; I haven't built out code to send socket updates for them.
+The socket returned by this call is only intended for receiving updates; there are no client-initiated messages defined for this socket.
+Posting messages, leaving the fez, updating or canceling the fez and any other state changes should be performed using the various
+POST methods of this controller.
+
+The server validates membership before sending out each socket message, but be sure to close the socket if the user leaves the fez.
+This method is designed to provide updates only while a user is viewing the fez in your app--don't open one of these sockets for each
+fez a user joins and keep them open continually. Use `WS /api/v3/notification/socket` for long-term status updates.
+
+### `forwardPostToSockets(_:_:on:)`
+
+``` swift
+func forwardPostToSockets(_ fez: FriendlyFez, _ post: FezPost, on req: Request) throws 
+```
+
+### `forwardMembershipChangeToSockets(_:user:joined:on:)`
+
+``` swift
+func forwardMembershipChangeToSockets(_ fez: FriendlyFez, user: User, joined: Bool, on req: Request) throws 
+```
+
 ### `buildFezData(from:with:posts:for:on:)`
 
 ``` swift
-func buildFezData(from fez: FriendlyFez, with pivot: FezParticipant? = nil, posts: [FezPostData]? = nil, for user: User, on req: Request) throws -> FezData 
+func buildFezData(from fez: FriendlyFez, with pivot: FezParticipant? = nil, posts: [FezPostData]? = nil, 
+			for userID: UUID, on req: Request) throws -> FezData 
 ```
 
 ### `buildPostsForFez(_:on:userBlocks:userMutes:)`

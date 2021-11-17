@@ -393,16 +393,16 @@ Update the specified `Twarrt`.
 
 [[TwarrtData]] containing the twarrt's contents and metadata.
 
-### `buildTwarrtData(from:user:on:)`
+### `buildTwarrtData(from:userID:on:)`
 
 ``` swift
-func buildTwarrtData(from twarrt: Twarrt, user: User, on req: Request) throws -> EventLoopFuture<TwarrtData> 
+func buildTwarrtData(from twarrt: Twarrt, userID: UUID, on req: Request) throws -> EventLoopFuture<TwarrtData> 
 ```
 
-### `buildTwarrtData(from:user:on:mutewords:assumeBookmarked:matchHashtag:)`
+### `buildTwarrtData(from:userID:on:mutewords:assumeBookmarked:matchHashtag:)`
 
 ``` swift
-func buildTwarrtData(from twarrts: [Twarrt], user: User, on req: Request, mutewords: [String]? = nil, 
+func buildTwarrtData(from twarrts: [Twarrt], userID: UUID, on req: Request, mutewords: [String]? = nil, 
 			assumeBookmarked: Bool? = nil, matchHashtag: String? = nil) throws -> EventLoopFuture<[TwarrtData]> 
 ```
 

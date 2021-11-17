@@ -49,11 +49,31 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 [[UserNotificationData]]
 
-### `getNewAlertWordCounts(userID:on:)`
+### `getActiveAnnouncementIDs(on:)`
 
 ``` swift
-func getNewAlertWordCounts(userID: UUID, on req: Request) -> EventLoopFuture<[UserNotificationAlertwordData]> 
+func getActiveAnnouncementIDs(on req: Request) -> EventLoopFuture<[Int]> 
 ```
+
+### `getNewAlertWordCounts(hash:)`
+
+``` swift
+func getNewAlertWordCounts(hash: [String : RESPValue]) -> [UserNotificationAlertwordData] 
+```
+
+### `createNotificationSocket(_:_:)`
+
+`WS /api/v3/notification/socket`
+
+``` swift
+func createNotificationSocket(_ req: Request, _ ws: WebSocket) 
+```
+
+Creates a notification socket for the user. The client of this socket will receive [[SocketNotificationData]] updates,
+generally when an event happens that would change a value in the user's [[UserNotificationData]] struct.
+
+This socket only sends [[SocketNotificationData]] messages from the server to the client; there are no client-initiated
+messages defined for this socket.
 
 ### `createAnnouncement(_:)`
 

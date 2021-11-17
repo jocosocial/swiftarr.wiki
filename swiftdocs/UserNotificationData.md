@@ -15,11 +15,11 @@ Returned by AlertController.userNotificationHandler()
 
 ## Initializers
 
-### `init(user:newFezCount:newSeamailCount:newAnnouncementCount:activeAnnouncementCount:nextEvent:disabledFeatures:)`
+### `init(newFezCount:newSeamailCount:newAnnouncementCount:activeAnnouncementCount:nextEvent:)`
 
 ``` swift
-init(user: User, newFezCount: Int, newSeamailCount: Int, newAnnouncementCount: Int, activeAnnouncementCount: Int, 
-			nextEvent: Date?, disabledFeatures: [DisabledFeature]) 
+init(newFezCount: Int, newSeamailCount: Int, newAnnouncementCount: Int, activeAnnouncementCount: Int, 
+			nextEvent: Date?) 
 ```
 
 ### `init()`

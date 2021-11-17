@@ -241,6 +241,109 @@ Throws when the reg code is not found primarily to help differentiate between "N
 
 \[\] if no user has created an account using this reg code yet. If they have, returns a one-item array containing the UserHead of that user.
 
+### `getModeratorsHandler(_:)`
+
+`GET /api/v3/admin/moderators`
+
+``` swift
+func getModeratorsHandler(_ req: Request) throws -> EventLoopFuture<[UserHeader]> 
+```
+
+Returns a list of all site moderators. Only admins may call this method.
+
+#### Returns
+
+Array of [[UserHeader]].
+
+### `makeModeratorHandler(_:)`
+
+`POST /api/v3/admin/moderator/promote/:user_id`
+
+``` swift
+func makeModeratorHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Makes the target user a moderator. Only admins may call this method. The user must have an access level of `.verified` and not
+be temp-quarantined.
+
+#### Throws
+
+badRequest if the target user isn't verified, or if they're temp quarantined.
+
+#### Returns
+
+200 OK if the user was made a mod.
+
+### `removeModeratorHandler(_:)`
+
+`POST /api/v3/admin/moderator/demote/:user_id`
+
+``` swift
+func removeModeratorHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Sets the target user's accessLevel to `.verified` if it was `.moderator`. Only admins may call this method.
+
+#### Throws
+
+badRequest if the target user isn't a mod.
+
+#### Returns
+
+200 OK if the user was demoted successfully.
+
+### `getKaraokeManagers(_:)`
+
+`GET /api/v3/admin/karaoke/managers`
+
+``` swift
+func getKaraokeManagers(_ req: Request) throws -> EventLoopFuture<[UserHeader]> 
+```
+
+Returns a list of all Karaoke managers. Karaoke managers are able to create KaraokePlayedSong entries which contain the song that was
+performed, who performed it, and the time of the performance.
+
+#### Returns
+
+Array of [[UserHeader]].
+
+### `makeKaraokeManager(_:)`
+
+`POST /api/v3/admin/karaoke/manager/promote/:user_id`
+
+``` swift
+func makeKaraokeManager(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Makes the target user a karaoke manager. Only admins may call this method. The user must have an access level of `.verified` and not
+be temp-quarantined. Karaoke Manager status is orthogonal to a user's access level.
+
+#### Throws
+
+badRequest if the target user isn't verified, they're temp quarantined, or already a karaoke manager.
+
+#### Returns
+
+200 OK if the user was made a karaoke manager.
+
+### `removeKaraokeManager(_:)`
+
+`POST /api/v3/admin/karaoke/manager/demote/:user_id`
+
+``` swift
+func removeKaraokeManager(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Removes the target user from the list of Karaoke Managers. Only admins may call this method.
+
+#### Throws
+
+badRequest if the target user isn't a Karaoke Manager.
+
+#### Returns
+
+200 OK if the user was demoted successfully.
+
 ### `uploadSchedulePath()`
 
 ``` swift

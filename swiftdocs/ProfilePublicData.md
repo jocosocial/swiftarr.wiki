@@ -16,10 +16,10 @@ See `UsersController.profileHandler(_:)`.
 
 ## Initializers
 
-### `init(user:note:requester:)`
+### `init(user:note:requesterAccessLevel:)`
 
 ``` swift
-init(user: User, note: String?, requester: User) throws 
+init(user: User, note: String?, requesterAccessLevel: UserAccessLevel) throws 
 ```
 
 ## Properties

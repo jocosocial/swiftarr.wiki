@@ -19,11 +19,14 @@
   - [ModeratorActionType](https://github.com/challfry/swiftarr/wiki/ModeratorActionType):
     Describes the type of action a moderator took. This enum is used both in the ModeratorAction Model, and in several Moderation DTOs.
     Be careful when modifying this. Not all ModeratorActionTypes are applicable to all ReportTypes.
+  - [NotificationType](https://github.com/challfry/swiftarr/wiki/NotificationType):
+    A type of event that can change the value of the global notification handler's [[UserNotificationData]] result.
   - [ReportType](https://github.com/challfry/swiftarr/wiki/ReportType):
     The type of entity being reported in a `Report`.
   - [ContentModerationStatus](https://github.com/challfry/swiftarr/wiki/ContentModerationStatus):
     Moderation status of a piece of reportable content.
     This enum is used both in Models and in data transfer objects in the API. Be very careful about renaming enum cases or customizing case strings.
+  - [SocketNotificationData.NotificationTypeData](https://github.com/challfry/swiftarr/wiki/SocketNotificationData_NotificationTypeData)
   - [UserAccessLevel](https://github.com/challfry/swiftarr/wiki/UserAccessLevel):
     All API endpoints are protected by a minimum user access level.
     This `enum` structure MUST match the values in `CreateCustomEnums` in SchemaCreation.swift
@@ -58,6 +61,8 @@
   - [Xoshiro](https://github.com/challfry/swiftarr/wiki/Xoshiro):
     Random number generator that can be initialized with a seed value.
     Copied from https://github.com/mattgallagher/CwlUtils/blob/master/Sources/CwlUtils/CwlRandom.swift
+  - [KaraokeController](https://github.com/challfry/swiftarr/wiki/KaraokeController):
+    Methods for accessing the list of boardgames available in the onboard Games Library.
   - [ModerationController](https://github.com/challfry/swiftarr/wiki/ModerationController):
     The collection of `/api/v3/mod/` route endpoints and handler functions related to moderation tasks.
   - [AnnouncementCreateData](https://github.com/challfry/swiftarr/wiki/AnnouncementCreateData):
@@ -140,12 +145,19 @@
     If both are set, `filename` is ignored and `image` is processed and saved with a new name. A more Swift-y way to do this
     would be an Enum with associated values, except Codable support becomes a pain and makes it difficult to understand
     what the equivalent JSON struct will look like.
+  - [KaraokeSongResponseData](https://github.com/challfry/swiftarr/wiki/KaraokeSongResponseData):
+    Wraps an array of `KaraokeSongData` with information for pagination.
+    `KaraokeSongData` returns data about a single song.
+  - [KaraokeSongData](https://github.com/challfry/swiftarr/wiki/KaraokeSongData):
+    Returns information about a song in the Karaoke Song Library.
+  - [KaraokePerformedSongsData](https://github.com/challfry/swiftarr/wiki/KaraokePerformedSongsData):
+    Returns information about songs that have been performed in the Karaoke Lounge onboard.
   - [MuteKeywordData](https://github.com/challfry/swiftarr/wiki/MuteKeywordData):
     Used to obtain the user's current list of keywords for muting public content.
   - [MutedUserData](https://github.com/challfry/swiftarr/wiki/MutedUserData):
     Used to obtain the user's list of muted users.
   - [NoteCreateData](https://github.com/challfry/swiftarr/wiki/NoteCreateData):
-    Used to create a `UserNote` when viewing a user's profile.
+    Used to create a `UserNote` when viewing a user's profile. Also used to create a Karaoke song log entry.
   - [NoteData](https://github.com/challfry/swiftarr/wiki/NoteData):
     Used to obtain the contents of a `UserNote` for display in a non-profile-viewing context.
   - [PostContentData](https://github.com/challfry/swiftarr/wiki/PostContentData):
@@ -169,6 +181,8 @@
     Used to return a `Twarrt`'s data.
   - [TwarrtDetailData](https://github.com/challfry/swiftarr/wiki/TwarrtDetailData):
     Used to return a `Twarrt`'s data with full user `LikeType` info.
+  - [UserAuthorizedToCreateKaraokeLogs](https://github.com/challfry/swiftarr/wiki/UserAuthorizedToCreateKaraokeLogs):
+    A bool, wrapped in a struct. Used for the results of user capability queries.
   - [UserCreateData](https://github.com/challfry/swiftarr/wiki/UserCreateData):
     Used to create a new account or sub-account.
   - [UserHeader](https://github.com/challfry/swiftarr/wiki/UserHeader):
@@ -218,6 +232,12 @@
     Used to return data a moderator needs to moderate a twarrt.
   - [UserModerationData](https://github.com/challfry/swiftarr/wiki/UserModerationData):
     Used to return data a moderator needs to moderate a user.
+  - [SocketFezPostData](https://github.com/challfry/swiftarr/wiki/SocketFezPostData):
+    FezPostData, modified to be easier for sockets.
+  - [SocketFezMemberChangeData](https://github.com/challfry/swiftarr/wiki/SocketFezMemberChangeData):
+    Informs Fez WebSocket clients of a change in Fez membership.
+  - [SocketNotificationData](https://github.com/challfry/swiftarr/wiki/SocketNotificationData):
+    Informs Notification WebSocket clients of a new notification.
   - [TestController](https://github.com/challfry/swiftarr/wiki/TestController):
     The collection of `/api/v3/test/*` route endpoints and handler functions for unit
     testing and benchmarking purposes.

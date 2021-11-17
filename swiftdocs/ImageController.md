@@ -94,12 +94,12 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 Image data
 
-### `getImage_ArchivedlHandler(_:)`
+### `getImage_ArchivedHandler(_:)`
 
 `GET /api/v3/image/archive/STRING`
 
 ``` swift
-func getImage_ArchivedlHandler(_ req: Request) throws -> Response 
+func getImage_ArchivedHandler(_ req: Request) throws -> Response 
 ```
 
 Returns an archived user-created image previously uploaded to the server, and then previously deleted/replaced. This includes images in Twitarr posts,
@@ -123,19 +123,22 @@ Image data
 
 ### `getUserAvatarHandler(_:)`
 
-`GET /api/v3/image/user/full/ID`
-`GET /api/v3/image/user/thumb/ID`
+`GET /api/v3/image/user/full/:userID`
+`GET /api/v3/image/user/thumb/:userID`
 
 ``` swift
-func getUserAvatarHandler(_ req: Request) throws -> EventLoopFuture<Response> 
+func getUserAvatarHandler(_ req: Request) throws -> Response 
 ```
 
-Gets the avatar image for the given user. If the given user's profile is quarantined and the requester is not a mod and requester \!= given user, returns an identicon.
-Otherwise, if the user has a custom avatar, result is the same as if you called `/api/v3/image/<thumb|full>/<user.userImage>`
+Gets the avatar image for the given user.
+If the user has a custom avatar, result is the same as if you called `/api/v3/image/<thumb|full>/<user.userImage>`
 If the user has no custom avatar, returns a 40x40 Identicon image specific to the given userID.
 
-Note: You don't need to pass an auth token to this method, but if you don't we assume the requestor is not a moderator and will show the default identicon for any
-quarantined user.
+Note: This method is a convenience for clients that do their own image caching. For clients that rely on `Cache-Control` headers, it's better to call
+either the custom image or user identicon call instead; those calls can set a long-term cache expiry and this method cannot. Said differently,
+`/api/v3/image/thumb/:filename` only changes its result if the file is mod-deleted, and if that happens the user's userImage field updates.
+Similarly, `api/v3/image/user/identicon/:userID` will always return the same result for the same userID parameter. This method returns a different
+image for the same URL whenever the user updates their profile image, therefore we can't set cache headers as aggressively.
 
 Barring severe errors, this method will always return an image--either a user's custom avatar or their default identicon. A consequence of this is that you cannot tell
 whether a user has a custom avatar set or not when calling this method.
@@ -160,7 +163,7 @@ Image data, or `304 notModified` if client's ETag matches.
 `GET /api/v3/image/user/identicon/ID`
 
 ``` swift
-func getUserIdenticonHandler(_ req: Request) throws -> EventLoopFuture<Response> 
+func getUserIdenticonHandler(_ req: Request) throws -> Response 
 ```
 
 Returns a user's identicon avatar image, even if that user has a custom avatar set. Meant for use in User Profile edit flows, to show a user what
@@ -191,7 +194,7 @@ func getUserUploadedImage(_ req: Request, sizeGroup: ImageSizeGroup, imageFilena
 Creates an identicon image from the given user's userID.
 
 ``` swift
-func generateIdenticon(for user: User) throws -> Data 
+func generateIdenticon(for userID: UUID) throws -> Data 
 ```
 
 Created images are 40x40 PNG palette-based images, averaging ~200 bytes in size. Random inputs into the generator come from the
