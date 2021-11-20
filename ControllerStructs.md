@@ -96,6 +96,16 @@ Struct | Notes
 [[ReportData]] | Used to submit a message with a `Report`.
 [[ErrorResponse]] | All errors returned in HTTP responses use this structure.
 
+## WebSocket Structs
+
+These are structs sent by Swiftarr in open socket streams.
+
+Socket | Struct | Notes
+--- | --- | ---
+Fez | [[SocketFezPostData]] | A new post occurred in the fez. Returns data usable to show the new post and who sent it.
+Fez | [[SocketFezMemberChangeData]] | A user joined or left the fez. Returns data usable to update the member list.
+Notification | [[SocketNotificationData]] | Something happened that changes the response values in the user's [[UserNotificationData]] struct. Returns data usable to create a system notification.
+
 ## Moderator Controller Structs
 
 These structs are only used in API calls that require Moderator access. If your client isn't building a Moderation UI you hopefully won't need these.
