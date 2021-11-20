@@ -1,6 +1,6 @@
 ## IMPORTANT
 
-**This documentation is not yet finalized. Mostly I need to add more docs and add some minor server features (games list, karaoke list). BUT! Until someone informs me that they are using these docs to inform their client development, I will continue to assume I can modify APIs without notice and also that the docs may not match the code for days at a time.**
+**This documentation is not yet finalized. Mostly I need to add more docs and add some minor server features. BUT! Until someone informs me that they are using these docs to inform their client development, I will continue to assume I can modify APIs without notice and also that the docs may not match the code for days at a time.**
 
 ### About this Documentation
 
