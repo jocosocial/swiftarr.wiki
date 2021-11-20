@@ -1,3 +1,5 @@
+FezController is used for both Fezzes and for Seamails. A Seamail chat thread is just a Fez of type `.closed`. The membership in Seamail threads is fixed at creation time, and several of the Fez options (start time, max participants) are just left empty when creating a Seamail thread.
+
 Method | Path | Comment
 --- | --- | ---
 | GET    | [/api/v3/fez/types](FezController#typeshandler_) | Retrieve a list of all values for FezType as strings.
@@ -19,3 +21,4 @@ Method | Path | Comment
 | POST   | [/api/v3/fez/post/:fezPost_id/report](FezController#reportfezposthandler_) | Creates a Report regarding the specified FezPost.
 | POST   | [/api/v3/fez/:fez_id/delete](FezController#fezdeletehandler_) | Delete the specified FriendlyFez. Currently mod-only.
 | DELETE | [/api/v3/fez/:fez_id](FezController#fezdeletehandler_) | Delete the specified FriendlyFez. Currently mod-only.
+| WS     | [/api/v3/fez/:fez_id/socket](FezController#createfezsocket__) | Create a WebSocket for live updates of changes to a fez.
