@@ -8,4 +8,4 @@ Here's the start of structured Service and API Documentation of the server:
 
 Not a full installation guide yet, but here's my installation notes from several Mac installs:
 
-[Installation Notes]
+[Installation Notes](Installation-Notes)
