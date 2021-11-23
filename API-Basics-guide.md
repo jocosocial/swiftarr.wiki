@@ -29,3 +29,23 @@ IDs, IDs everywhere. Most objects in Swiftarr are referenced by their ID. IDs ar
 Users are generally referred to by their ID, which is a UUID. A user may change their username, so don't rely on that.
 
 When a route requires an ID as part of the route path, the docs will indicate this as `/api/v3/twitter/:twarrt_id` where `:twarrt_id` is the ID of a twarrt, e.g. `1003`.
+
+## Controllers
+
+A Controller is a group of HTTP endpoints that are related in function. For instance, here's the [Summary](TwitarrControllerSummary) page for the Twitarr Controller. The links from the Summary page go to generated doc pages for each endpoint; unfortunately the auto-generated docs think they're describing the handler *function* instead of the URL endpoint where the function is registered.
+
+## Controller Structs (DTOs)
+
+The docs for each endpoint should provide links to any structured data types they use for either their request or response. You can also browse the structs [here](ControllerStructs). However, the documentation for the structs is really their Swift documentation. For those more used to how Javascript or Python deal with JSON, Swift is one of the languages that let you build structured data types and then serialize the whole structure into JSON. Generally, a Swift struct will become a JSON dictionary where each JSON key matches the field name in the struct.
+
+Many fields in controller structs have types that directly map to JSON elementary value types: String, Bool, Int, Array, Dictionary. For some field types it's pretty clear how the field would get serialized to JSON: UUID-valued fields, for example, get converted into UUID strings and dropped into the JSON that way.
+
+Swift has this whole thing with Optionals, unless you're a Swift coder you don't really care. But, an Optional value could be nil, whereas a non-Optional cannot be nil. Unlike C-style nil **pointers**, any type could be an optional--Swift has optional Booleans (NOT pointers to Booleans) that could be true, false, or nil. Optional values will not be emitted in the JSON if their value is nil. For example, in the UserHeader struct:
+
+```var displayName: String?```
+
+The `?` indicates displayName is an optional. If a user's displayName is nil, the JSON returned in a Response will not contain a key for `displayName`.
+
+This also means that for any JSON you're sending in a Request, you must provide values for any field that isn't marked optional. On the one hand this makes easy to see what fields are required, on the other it tends to make JSON decoding fragile, as a non-optional field the server doesn't even use *must* still be there or else the JSON decoding fails.
+
+Finally you may be aware that Swift has a whole bunch of ways to modify how structs get mapped into JSON and back. Swiftarr's Controller Structs don't use any of these mechanisms in order to keep things clear. I don't want client developers having to check CodingKeys to see what the actual JSON key is for a field name.
