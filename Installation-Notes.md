@@ -28,6 +28,10 @@ During Postgres install you'll need to make a Postgres user. You'll then need to
 
 You'll also need to create the `swiftarr` database. `CREATE DATABASE swiftarr` from the psql command line should suffice.
 
+## More info On Redis
+
+If you install redis locally you'll need to run `redis-server` from the command line to get it up and running.
+
 ## Installing with Docker
 
 Docker is kinda-sorta a VM. It's a container solution for running server services, popular because there's lots of services that are Dockerized and you just grab the container and launch them.
