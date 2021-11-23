@@ -28,4 +28,4 @@ IDs, IDs everywhere. Most objects in Swiftarr are referenced by their ID. IDs ar
 
 Users are generally referred to by their ID, which is a UUID. A user may change their username, so don't rely on that.
 
-When a route requires an ID as part of the route path, the docs will indicate this as `/api/v3/twitter/:twarrt_id` where `:thwart_id` is the ID of a twarrt, e.g. `1003`.
+When a route requires an ID as part of the route path, the docs will indicate this as `/api/v3/twitter/:twarrt_id` where `:twarrt_id` is the ID of a twarrt, e.g. `1003`.
