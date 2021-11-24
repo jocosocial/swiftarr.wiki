@@ -23,12 +23,25 @@ See:
 
 ### `user`
 
+The user that joined/left.
+
 ``` swift
 var user: UserHeader
 ```
 
 ### `joined`
 
+TRUE if this is a join.
+
 ``` swift
 var joined: Bool
+```
+
+### `html`
+
+HTML fragment for the action, using the Swiftarr Web UI's front end. Fragment is built using the same semantic data available in the other fields in this struct.
+Please don't try parsing this to gather data. This field is here so the Javascript can insert HTML that matches what the HTTP endpoints render.
+
+``` swift
+var html: String?
 ```

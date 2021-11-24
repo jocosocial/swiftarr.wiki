@@ -31,6 +31,9 @@ func getKaraokeSongs(_ req: Request) throws -> EventLoopFuture<KaraokeSongRespon
 Returns an array of karaoke songs in a structure designed to support pagination. Can be called while not logged in;
 if logged in favorite information is returned.
 
+This call can't be used to browse the entire ~25000 song library. You must specify either a search string with \>2 chars, or
+specify favorites=true.
+
 **URL Query Parameters**
 
   - `?search=STRING` - Only show songs whose artist or title contains the given string.

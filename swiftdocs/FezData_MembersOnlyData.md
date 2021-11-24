@@ -46,6 +46,14 @@ to the first unread message.ReadCount does not include posts from blocked/muted 
 var readCount: Int
 ```
 
+### `paginator`
+
+Paginates the array in posts--gives the start and limit of the returned posts array relative to all the posts in the thread.
+
+``` swift
+var paginator: Paginator?
+```
+
 ### `posts`
 
 The FezPosts in the fez discussion. Methods that return arrays of Fezzes, or that add or remove users, do not populate this field (it will be nil).

@@ -41,11 +41,17 @@ init(post: FezPost, author: UserHeader) throws
 
 ### `postID`
 
+PostID of the new post
+
 ``` swift
 var postID: Int
 ```
 
 ### `author`
+
+User that posted. Should be a current member of the fez; socket should get a `SocketMemberChangeData` adding a new user before any posts by that user.
+But, there's a possible race condition where membership could change before the socket is opened. Unless you update FezData after opening the socket, you may
+see posts from users that don't appear to be members of the fez.
 
 ``` swift
 var author: UserHeader
@@ -53,11 +59,15 @@ var author: UserHeader
 
 ### `text`
 
+The text of this post.
+
 ``` swift
 var text: String
 ```
 
 ### `timestamp`
+
+When the post was made.
 
 ``` swift
 var timestamp: Date
@@ -65,6 +75,17 @@ var timestamp: Date
 
 ### `image`
 
+An optional image that may be attached to the post.
+
 ``` swift
 var image: String?
+```
+
+### `html`
+
+HTML fragment for the post, using the Swiftarr Web UI's front end. Fragment is built using the same semantic data available in the other fields in this struct.
+Please don't try parsing this to gather data. This field is here so the Javascript can insert HTML that matches what the HTTP endpoints render.
+
+``` swift
+var html: String?
 ```

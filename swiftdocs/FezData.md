@@ -8,8 +8,6 @@ public struct FezData: Content, ResponseEncodable
 
 Returned by these methods, with `members` set to nil.
 
-  - `POST /api/v3/fez/create`
-
   - `POST /api/v3/fez/ID/join`
 
   - `POST /api/v3/fez/ID/unjoin`
@@ -29,6 +27,8 @@ Returned by these methods, with `members` set to nil.
 Returned by these  methods, with `members` populated.
 
   - `GET /api/v3/fez/ID`
+
+  - `POST /api/v3/fez/create`
 
   - `POST /api/v3/fez/ID/post`
 

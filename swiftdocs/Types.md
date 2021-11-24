@@ -125,6 +125,8 @@
     Used to obtain an event's details.
   - [FezContentData](https://github.com/challfry/swiftarr/wiki/FezContentData):
     Used to create or update a `FriendlyFez`.
+  - [FezListData](https://github.com/challfry/swiftarr/wiki/FezListData):
+    Used to return data on a group of `FriendlyFez` objects.
   - [FezData](https://github.com/challfry/swiftarr/wiki/FezData):
     Used to return a `FriendlyFez`'s data.
   - [FezData.MembersOnlyData](https://github.com/challfry/swiftarr/wiki/FezData_MembersOnlyData):
@@ -160,6 +162,8 @@
     Used to create a `UserNote` when viewing a user's profile. Also used to create a Karaoke song log entry.
   - [NoteData](https://github.com/challfry/swiftarr/wiki/NoteData):
     Used to obtain the contents of a `UserNote` for display in a non-profile-viewing context.
+  - [Paginator](https://github.com/challfry/swiftarr/wiki/Paginator):
+    Composes into other structs to add pagination.
   - [PostContentData](https://github.com/challfry/swiftarr/wiki/PostContentData):
     Used to create or update a `ForumPost` or `Twarrt`.
   - [PostData](https://github.com/challfry/swiftarr/wiki/PostData):

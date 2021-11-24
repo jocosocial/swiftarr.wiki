@@ -28,14 +28,6 @@ A user's barrel of bookmarked twarrts.
 case bookmarkedTwarrt
 ```
 
-### `friendlyFez`
-
-A `FriendlyFez` event barrel.
-
-``` swift
-case friendlyFez
-```
-
 ### `keywordAlert`
 
 A user's barrel of alert keywords.

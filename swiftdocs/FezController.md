@@ -40,7 +40,7 @@ An array of `String` containing the `.label` value for each type.
 `GET /api/v3/fez/open`
 
 ``` swift
-func openHandler(_ req: Request) throws -> EventLoopFuture<[FezData]> 
+func openHandler(_ req: Request) throws -> EventLoopFuture<FezListData> 
 ```
 
 Retrieve FriendlyFezzes with open slots and a startTime of no earlier than one hour ago. Results are returned sorted by start time, then by title.
@@ -68,16 +68,20 @@ An array of [[FezData]] containing current fezzes with open slots.
 `GET /api/v3/fez/joined`
 
 ``` swift
-func joinedHandler(_ req: Request) throws -> EventLoopFuture<[FezData]> 
+func joinedHandler(_ req: Request) throws -> EventLoopFuture<FezListData> 
 ```
 
-Retrieve all the FriendlyFez chats that the user has joined.
+Retrieve all the FriendlyFez chats that the user has joined. Results are sorted by descending fez update time.
 
 **Query Parameters:**
 
   - `?type=STRING` -&#9;Only return fezzes of the given fezType. See `FezType` for a list.
 
   - `?excludetype=STRING` - Don't return fezzes of the given type. See `FezType` for a list.
+
+  - `?start=INT` - The offset to the first result to return in the filtered + sorted array of results.
+
+  - `?limit=INT` - The maximum number of fezzes to return; defaults to 50.
 
 `/GET /api/v3/fez/types` is  the canonical way to get the list of acceptable values. Type and excludetype are exclusive options, obv.
 
@@ -94,7 +98,7 @@ An array of [[FezData]] containing all the fezzes joined by the user.
 `GET /api/v3/fez/owner`
 
 ``` swift
-func ownerHandler(_ req: Request) throws -> EventLoopFuture<[FezData]> 
+func ownerHandler(_ req: Request) throws -> EventLoopFuture<FezListData> 
 ```
 
 Retrieve the FriendlyFez barrels created by the user.
@@ -106,6 +110,10 @@ Retrieve the FriendlyFez barrels created by the user.
   - `?type=STRING` -&#9;Only return fezzes of the given fezType. See `FezType` for a list.
 
   - `?excludetype=STRING` - Don't return fezzes of the given type. See `FezType` for a list.
+
+  - `?start=INT` - The offset to the first result to return in the filtered + sorted array of results.
+
+  - `?limit=INT` - The maximum number of fezzes to return; defaults to 50.
 
 #### Throws
 
@@ -127,9 +135,20 @@ Retrieve information about the specified FriendlyFez. For users that aren't memb
 the info returned for `openHandler`. For users that have joined the fez the `FezData.MembersOnlyData` will be populated, as will
 the `FezPost`s.
 
-When a member calls this method, it updates the member's `readCount`, marking all current posts as read.
+**Query Parameters:**
+
+  - `?start=INT` - The offset to the first result to return in the filtered + sorted array of results.
+
+  - `?limit=INT` - The maximum number of fezzes to return; defaults to 50.
+
+Start and limit only have an effect when the user is a member of the Fez. Limit defaults to 50 and start defaults to `(readCount / limit) * limit`,
+where readCount is how many posts the user has read already.
+
+When a member calls this method, it updates the member's `readCount`, marking all posts read up to `start + limit`.
 However, the returned readCount is the value before updating. If there's 5 posts in the chat, and the member has read 3 of them, the returned
 `FezData` has 5 posts, we return 3 in `FezData.readCount`field, and update the pivot's readCount to 5.
+
+`FezPost`s are ordered by creation time.
 
 > 
 
@@ -143,7 +162,7 @@ However, the returned readCount is the value before updating. If there's 5 posts
 
 #### Returns
 
-[[FezDetailData]] with fez info and all discussion posts.
+[[FezData]] with fez info and all discussion posts.
 
 ### `joinHandler(_:)`
 
@@ -199,7 +218,7 @@ participant list.
 `POST /api/v3/fez/ID/post`
 
 ``` swift
-func postAddHandler(_ req: Request) throws -> EventLoopFuture<Response> 
+func postAddHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
 Add a `FezPost` to the specified `FriendlyFez`.
@@ -217,17 +236,18 @@ Open fez types are only permitted to have 1 image per post. Private fezzes (aka 
 
 #### Returns
 
-[[FezData]] containing the updated fez discussion.
+201 Created on success.
 
 ### `postDeleteHandler(_:)`
 
 `POST /api/v3/fez/post/ID/delete`
+`DELETE /api/v3/fez/post/ID`
 
 ``` swift
-func postDeleteHandler(_ req: Request) throws -> EventLoopFuture<FezData> 
+func postDeleteHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Delete a `FezPost`.
+Delete a `FezPost`. Must be author of post.
 
 #### Parameters
 
@@ -239,7 +259,7 @@ Delete a `FezPost`.
 
 #### Returns
 
-[[FezData]] containing the updated fez discussion.
+HTTP 204 No Content
 
 ### `reportFezPostHandler(_:)`
 
@@ -468,10 +488,10 @@ fez a user joins and keep them open continually. Use `WS /api/v3/notification/so
 func forwardPostToSockets(_ fez: FriendlyFez, _ post: FezPost, on req: Request) throws 
 ```
 
-### `forwardMembershipChangeToSockets(_:user:joined:on:)`
+### `forwardMembershipChangeToSockets(_:participantID:joined:on:)`
 
 ``` swift
-func forwardMembershipChangeToSockets(_ fez: FriendlyFez, user: User, joined: Bool, on req: Request) throws 
+func forwardMembershipChangeToSockets(_ fez: FriendlyFez, participantID: UUID, joined: Bool, on req: Request) throws 
 ```
 
 ### `buildFezData(from:with:posts:for:on:)`
@@ -481,11 +501,11 @@ func buildFezData(from fez: FriendlyFez, with pivot: FezParticipant? = nil, post
 			for userID: UUID, on req: Request) throws -> FezData 
 ```
 
-### `buildPostsForFez(_:on:userBlocks:userMutes:)`
+### `buildPostsForFez(_:pivot:on:user:)`
 
 ``` swift
-func buildPostsForFez(_ fezID: UUID, on req: Request, userBlocks: Set<UUID> = [], userMutes: Set<UUID> = []) 
-			-> EventLoopFuture<[FezPostData]> 
+func buildPostsForFez(_ fez: FriendlyFez, pivot: FezParticipant, on req: Request, user: UserCacheData) throws
+			-> EventLoopFuture<([FezPostData], Paginator)> 
 ```
 
 ### `getUserPivot(fez:userID:on:)`
