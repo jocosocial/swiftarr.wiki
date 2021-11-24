@@ -7,6 +7,7 @@ Struct | Notes
 [[SeaMonkey]] | Returned by `Barrel`s as a unit representing a user.
 [[UserHeader]] | Used to obtain a user's current header information (name and image) for attributed content.
 [[UserSearch]] | Used to broad search for a user based on any of their name fields.
+[[Paginator]] | Add-in sub-struct that indicates how another field of the parent struct is being chunked.
 [[ErrorResponse]] | Structured error response type. 
 
 ### Accounts
@@ -77,8 +78,10 @@ Struct | Notes
 Struct | Notes
 --- | ---
 [[FezContentData]] | Used to create or update a `FriendlyFez`.
+[[FezListData]] | Returns info about a bunch of fezzes (usually, ones the user is not a member of).
 [[FezData]] | Used to return a `FriendlyFez`'s data.
-[[FezPostData]] | Used to return a `FezPost`'s data.
+[[FezData_MembersOnlyData]] | Sub-struct of `FezData`, only populated if the user is a member of the fez.
+[[FezPostData]] | An individual post in a fez.
 
 ### Boardgames
 
