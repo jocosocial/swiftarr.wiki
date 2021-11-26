@@ -8,22 +8,6 @@ struct ImageController: APIRouteCollection
 
 `APIRouteCollection`
 
-## Initializers
-
-### `init()`
-
-``` swift
-init() 
-```
-
-## Properties
-
-### `imagesDirectory`
-
-``` swift
-let imagesDirectory: URL
-```
-
 ## Methods
 
 ### `registerRoutes(_:)`

@@ -23,10 +23,10 @@ See `ForumController.forumCreateHandler(_:data:)`, `ForumController.forumHandler
 
 ## Initializers
 
-### `init(forum:creator:isFavorite:posts:)`
+### `init(forum:creator:isFavorite:posts:pager:)`
 
 ``` swift
-init(forum: Forum, creator: UserHeader, isFavorite: Bool, posts: [PostData]) throws 
+init(forum: Forum, creator: UserHeader, isFavorite: Bool, posts: [PostData], pager: Paginator) throws 
 ```
 
 ## Properties
@@ -79,33 +79,17 @@ Whether the user has favorited forum.
 var isFavorite: Bool
 ```
 
-### `totalPosts`
+### `paginator`
 
-The total number of posts in the thread. Could be \> posts.count even if all the viewable posts are being returned. If start + limit \>= totalPosts this response has the last post in the thread.
-
-``` swift
-var totalPosts: Int
-```
-
-### `start`
-
-The index number of the first post in the `posts` array. 0 is the index of the first post in the forum. This number is usually  a multiple of `limit` and indicates the page of results.
+The paginator contains the total number of posts in the forum, and the start and limit of the requested subset in `posts`.
 
 ``` swift
-var start: Int
-```
-
-### `limit`
-
-The number of posts the server attempted to gather. posts.count may be less than this number if posts were filtered out by blocks/mutes, or if start + limit \> totalPosts.
-
-``` swift
-var limit: Int
+var paginator: Paginator
 ```
 
 ### `posts`
 
-The posts in the forum.
+Posts in the forum.
 
 ``` swift
 var posts: [PostData]

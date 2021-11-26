@@ -23,33 +23,18 @@ See `ForumController.categoriesHandler(_:)`
 
 ## Properties
 
-### `start`
+### `paginator`
 
-The index number of the first post in the `posts` array. 0 is the index of the first post in the forum. This number is usually  a multiple of `limit` and indicates the page of results.
-
-``` swift
-var start: Int
-```
-
-### `limit`
-
-The number of posts the server attempted to gather. posts.count may be less than this number if posts were filtered out by blocks/mutes, or if start + limit \> totalPosts.
+Paginates the list of forum threads. `paginator.total` is the total number of forums that match the request parameters.
+`limit` and `start` define a slice of the total results set being returned in `forumThreads`.
 
 ``` swift
-var limit: Int
-```
-
-### `numThreads`
-
-The number of threads in this category
-
-``` swift
-var numThreads: Int
+var paginator: Paginator
 ```
 
 ### `forumThreads`
 
-The threads in the category. Only populated for /categories/ID.
+A slice of the set of forum threads that match the request parameters.
 
 ``` swift
 var forumThreads: [ForumListData]
