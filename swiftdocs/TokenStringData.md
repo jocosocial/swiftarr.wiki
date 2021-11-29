@@ -44,6 +44,12 @@ but the User object does not need to be attached.
 init(user: User, token: Token) throws 
 ```
 
+### `init?(cacheUser:)`
+
+``` swift
+init?(cacheUser: UserCacheData) 
+```
+
 ## Properties
 
 ### `userID`

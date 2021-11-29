@@ -218,7 +218,7 @@ participant list.
 `POST /api/v3/fez/ID/post`
 
 ``` swift
-func postAddHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+func postAddHandler(_ req: Request) throws -> EventLoopFuture<FezPostData> 
 ```
 
 Add a `FezPost` to the specified `FriendlyFez`.
@@ -236,7 +236,7 @@ Open fez types are only permitted to have 1 image per post. Private fezzes (aka 
 
 #### Returns
 
-201 Created on success.
+[[FezPostData]] containing the user's new post.
 
 ### `postDeleteHandler(_:)`
 
