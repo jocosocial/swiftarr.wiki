@@ -13,3 +13,7 @@ Not a full installation guide yet, but here's my installation notes from several
 Here's a Basics guide to get up and running with the API:
 
 [API Basics Guide](API-Basics-guide)
+
+What are all these files? A walkthrough of the many 'special' files in the repo.
+
+[Special Files Guide](Special-Files-Guide)
