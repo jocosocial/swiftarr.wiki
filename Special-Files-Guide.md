@@ -25,6 +25,9 @@ So I made this.
 
 ## Inside `/scripts`
 
+- `development.sh`: Bash script to start/stop the database containers, and also reset them. Wraps docker-compose calls.
+- `docker-compose-development.yml`: 
+
 ## Inside `/Sources/Run/Private Swiftarr Config`
 
 ## Inside `/Sources/App`
