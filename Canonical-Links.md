@@ -2,7 +2,9 @@ Canonical links are links that should always work, even if we rip out the V3 fro
 
 All the canonical routes are GET method routes that return HTML pages. Clients should not, for example, open a web view and directly POST to /logout. Use /api/v3/logout instead.
 
-Also, the current frontend is not designed to operate in a boxed context, where the navigation header is removed and 
+Also, the current frontend is not designed to operate in a boxed context, where the nav bar is removed and the user is 'boxed' into either a single page or a set sequence of pages, and can't just navigate through the entire site. Be sure to explain to the user that they should come back to the app when they're done, otherwise they may stay inside the web view and think the web view *is* the app.
+
+Finally, the frontend currently doesn't provide an easy way to signal that an operation is completed and the app can close the web view.
 
 ## Open Access Routes
 
@@ -10,18 +12,18 @@ These routes do not require any authorization header to access.
 
 Method | Route | Notes
 --- | --- | ---
-| GET | /login |
-| GET | /createAccount |
-| GET | /resetPassword |
-| GET | /codeOfConduct |
+| GET | /login | You probably don't want to open a web view for users to log in, as you won't get the token (the web pages use session auth) and you can't use session auth for API calls. Intercepting the login URL and fulfilling the request in-app makes sense, however.
+| GET | /createAccount | If you don't want to build native UI for this, you could open a web view, let the user make their account, and then show them a native login screen.
+| GET | /resetPassword | Another seldom-used but important page that could work well as a in-app web view.
+| GET | /codeOfConduct | An easy way to put this info in your app if you don't want a custom view.
 
 ## Token Access Routes
 
-These routes may be used with Bearer Authentication, where you provide a Token to auth to the server. See `/api/v3/login`. However, these routes will respond with a session cookie, and use the cookie to 
+These routes may be used with Bearer Authentication, where you provide a Token to auth to the server. See `/api/v3/login`. However, these routes will respond with a session cookie, and (most browser clients) use the cookie to perform Session auth for future requests.
 
 Method | Route | Notes
 --- | --- | ---
-| GET | /logout |
+| GET | /logout | This GETs a page that has a logout button. Probably not a great user experience to open a web view just so the user can click the button and logout.
 | GET | /createAltAccount |
 | GET | /tweets |
 | GET | /tweets/:twarrt_id |
