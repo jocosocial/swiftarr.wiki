@@ -17,3 +17,7 @@ Here's a Basics guide to get up and running with the API:
 What are all these files? A walkthrough of the many 'special' files in the repo.
 
 [Special Files Guide](Special-Files-Guide)
+
+For API clients that sometimes want to use web links, or that want to intercept web links and open views in their app instead:
+
+[Canonical Links](Canonical-Links)
