@@ -21,6 +21,8 @@ Method | Route | Notes
 
 These routes may be used with Bearer Authentication, where you provide a Token to auth to the server. See `/api/v3/login`. However, these routes will respond with a session cookie, and (most browser clients) use the cookie to perform Session auth for future requests.
 
+Routes not listed on this table MAY NOT work with token auth! If you have a token, you cannot use the token to (for example) auth a POST to a page on the website as if a form had been filled out. You should instead find the API call that does the same function and use that.
+
 Method | Route | Notes
 --- | --- | ---
 | GET | /logout | This GETs a page that has a logout button. Probably not a great user experience to open a web view just so the user can click the button and logout.
