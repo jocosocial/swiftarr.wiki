@@ -31,4 +31,21 @@ Method | Route | Notes
 | GET | /forums/:category_id | Shows forum threads in a category
 | GET | /forum/:forum_id | Shows an individual forum thread.
 | GET | /forum/containingpost/:post_id | Shows the forum containing a specific post.
+| GET | /seamail | Shows the root seamail page, with a list of all the user's seamail chats.
+| GET | /fez/ | Root LFG page.
+| GET | /fez/joined | Shows LFGs you've joined.
+| GET | /fez/owned | Shows LFGs you've created.
+| GET | /fez/:fez_id | Shows a specific LFG.
+| GET | /fez/faq | Shows a guide to using LFGs responsibly.
+| GET | /events | Shows the Events page. Several query options.
+| GET | /avatar/full/:user_id | Returns an image (not HTML wrapping an image)
+| GET | /avatar/thumb/:user_id | Returns an image
+| GET | /user/:user_id | Shows the user profile page for the indicated user.
+| GET | /profile/:username | Shows the user profile page for the user with the given username.
+| GET | /boardgames | Shows the boardgames list
+| GET | /boardgames/:boardgame_id/expansions | Shows expansions for the given board game
+| GET | /karaoke/ | Show the root Karaoke page, with recently sung songs and the library search bar.
+
+
+
 
