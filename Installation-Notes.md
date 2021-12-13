@@ -12,15 +12,43 @@ Swiftarr is Swift code, so you'll need the swift compiler toolchain installed. I
 
 Not absolutely necessary, but I've been using [Homebrew](https://brew.sh) to install packages. Homebrew is a MacOS package manager, similar to apt or yum. During installation we'll also use Swift Package Manager (SPM), although SPM is really for source code packages, whereas Homebrew is mostly for compiled products that could be installed with an installation app.
 
-## Steps
+You can also use Docker to install and run the database services. Docker is kinda-sorta a VM. It's a container solution for running server services, popular because there's lots of services that are Dockerized and you just grab the container and launch them. You'll still need to get the compiled libraries with Homebrew or similar.
+
+## Part 1: Getting all the Parts Together
+
+These install steps assume you have git and Xcode already, and are installing with the intent of doing at least some work on the server. 
 
 1. Clone the Swiftarr repo with Git. [Get it here.](https://github.com/challfry/swiftarr/)
-2. Install Postgres. I used https://www.postgresql.org/download/macosx, which lists several options for installs; I chose the interactive installer by EDB, but other options should work fine. Homebrew install is an option, given that everything else installs with Homebrew I may just use that in the future.
-3. Install Redis: I used `brew install redis`. 
-4. Install GD: I used `brew install gd`.
-5. You’ll need to either run `swift package update` or “Update to latest package versions” within Xcode.
-6. Build and run the Migrate scheme in Xcode. Hit y in the Debug area when it asks you if you want to do a bunch of migrations.
-7. Once migrate completes successfully, switch to the 'Run' scheme and run it. If it works, it'll tell you "Server starting on http://192.168.0.1:8081"
+2. You’ll need to either run `swift package update` or “Update to latest package versions” within Xcode.
+
+### Using Homebrew
+
+1. Install Postgres. `brew install postgres`
+2. Install Redis: `brew install redis`. 
+3. Install GD: I used `brew install gd`.
+4. `brew services run` or `brew services start` to launch the databases
+
+### Using Docker
+
+3. Install Docker [Link](https://www.docker.com/).
+4. Run ./scripts/instance.sh up from the swiftarr directory to create and launch postgres and redis Docker containers.
+5. Be sure to get libgd and libjpeg installed.
+
+## Part 2: Configure, Build and Run
+
+If this is a publicly accessible install, you should make a copy of the `Template.env` Environment setup file in `Sources/App/Run/Private Swiftarr Config` folder, name it with the name of your environment and fill in passwords and such with private values.
+
+### Building with Xcode
+
+1. Build and run the Migrate scheme in Xcode. Hit y in the Debug area when it asks you if you want to do a bunch of migrations.
+2. Once migrate completes successfully, switch to the 'Run' scheme and run it. If it works, it'll tell you "Server starting on http://192.168.0.1:8081"
+
+### Building from the Command Line
+
+If you have a particular environment, add `--env <your-environment-name>`.
+
+1. `vapor run migrate`, you should see a list of migrations that'll be run--hit `y`.
+2. `vapor run serve` If you don't have an environment file that defines the hostname to serve from, add the `--hostname` parameter.
 
 ## More Info on Postgres
 
@@ -32,13 +60,21 @@ You'll also need to create the `swiftarr` database. `CREATE DATABASE swiftarr` f
 
 If you install redis locally you'll need to run `redis-server` from the command line to get it up and running.
 
-## Installing with Docker
+## More info on Environment files
 
-Docker is kinda-sorta a VM. It's a container solution for running server services, popular because there's lots of services that are Dockerized and you just grab the container and launch them.
+When launching Swiftarr from the command line, use:
 
-1. Install Docker [Link](https://www.docker.com/).
-2. Run ./scripts/instance.sh up from the swiftarr directory to create and launch postgres and redis Docker containers.
-3. Continue with Step 4: Install GD, in the above list.
+`vapor run --env production`
+
+with the environment you want to use. `development` is the default; if you're only doing development builds you probably don't need to make a development.env file. If this is a publicly accessible install, you should make a copy of the `Template.env` Environment setup file in `Sources/App/Run/Private Swiftarr Config` folder, name it with the name of your environment and fill in passwords and such with private values.
+
+The git repo is configured to ignore all files in the `Sources/App/Run/Private Swiftarr Config` directory other than the Template.env file. This is on purpose; don't check in your custom .env files.
+
+There are several predefined environments:
+- `development` is the default
+- `production` and `testing` also predefined by Vapor
+- `heroku` is a custom (to Vapor) environment defined by Swiftarr
+- You can also create and name custom environments.
 
 ## Apple Silicon
 
