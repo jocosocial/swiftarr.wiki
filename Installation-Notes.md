@@ -30,9 +30,9 @@ These install steps assume you have git and Xcode already, and are installing wi
 
 ### Using Docker
 
-3. Install Docker [Link](https://www.docker.com/).
-4. Run ./scripts/instance.sh up from the swiftarr directory to create and launch postgres and redis Docker containers.
-5. Be sure to get libgd and libjpeg installed.
+1. Install Docker [Link](https://www.docker.com/).
+2. Run ./scripts/instance.sh up from the swiftarr directory to create and launch postgres and redis Docker containers.
+3. Be sure to get libgd and libjpeg installed.
 
 ## Part 2: Configure, Build and Run
 
