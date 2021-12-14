@@ -76,6 +76,16 @@ There are several predefined environments:
 - `heroku` is a custom (to Vapor) environment defined by Swiftarr
 - You can also create and name custom environments.
 
+In the environment file, the values that you should be sure to set include:
+
+- DATABASE_PASSWORD
+- REDIS_PASSWORD
+- ADMIN_PASSWORD
+- ADMIN_RECOVERY_KEY
+- THO_PASSWORD
+- THO_RECOVERY_KEY
+- SWIFTARR_USER_IMAGES
+
 ## Apple Silicon
 
 If you're running on Apple Silicon, you need ARM versions of the libraries you link against. Mostly this means GD and jpeglib. Homebrew will install these, but it puts them in /opt/homebrew/Cellar instead of in /usr/local/Cellar. I had to massage the include and linker paths when building on an ARM mac. I'll eventually fix this up by including both paths in the project. This also means that you may run into problems doing Release builds as it'll try to build both ARM and X86/64 and make a fat binary. Soon™.
