@@ -63,10 +63,18 @@ An account whose owner is part of the Moderator Team.
 case moderator
 ```
 
+### `twitarrteam`
+
+Twitarr devs should have their accounts elevated to this level to help handle seamail to 'twitarrteam'
+
+``` swift
+case twitarrteam
+```
+
 ### `tho`
 
 An account officially associated with Management, has access to all `.moderator`
-and a subset of `.admin` functions (the non-destructive ones).
+and a subset of `.admin` functions (the non-destructive ones). Can ban users.
 
 ``` swift
 case tho

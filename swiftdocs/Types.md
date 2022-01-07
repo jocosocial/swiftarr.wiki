@@ -165,7 +165,7 @@
   - [Paginator](https://github.com/challfry/swiftarr/wiki/Paginator):
     Composes into other structs to add pagination.
   - [PostContentData](https://github.com/challfry/swiftarr/wiki/PostContentData):
-    Used to create or update a `ForumPost` or `Twarrt`.
+    Used to create or update a `ForumPost`, `Twarrt`, or `FezPost`.
   - [PostData](https://github.com/challfry/swiftarr/wiki/PostData):
     Used to return a `ForumPost`'s data.
   - [PostSearchData](https://github.com/challfry/swiftarr/wiki/PostSearchData):
@@ -177,8 +177,6 @@
     Used to return a user's public profile contents. For viewing/editing a user's own profile, see `UserProfileData`.
   - [ReportData](https://github.com/challfry/swiftarr/wiki/ReportData):
     Used to submit a message with a `Report`.
-  - [SeaMonkey](https://github.com/challfry/swiftarr/wiki/SeaMonkey):
-    Returned by `Barrel`s as a unit representing a user.
   - [TokenStringData](https://github.com/challfry/swiftarr/wiki/TokenStringData):
     Used to return a token string for use in HTTP Bearer Authentication.
   - [TwarrtData](https://github.com/challfry/swiftarr/wiki/TwarrtData):
@@ -213,8 +211,10 @@
     Used to return `FriendlyFezEdit` data for moderators. The only primary data an edit stores is the title, info, and location text fields.
   - [FezModerationData](https://github.com/challfry/swiftarr/wiki/FezModerationData):
     Used to return data a moderator needs to moderate a fez.
+  - [FezPostModerationData](https://github.com/challfry/swiftarr/wiki/FezPostModerationData):
+    Used to return data a moderator needs to moderate a fez post.
   - [ForumEditLogData](https://github.com/challfry/swiftarr/wiki/ForumEditLogData):
-    Used to return `ForumEdit` data for moderators. The only primary data a ForumEdit stores is the title the forum had before the edit.
+    Used to return `ForumEdit` data for moderators. ForumEdit only stores the title and category the forum had before the edit.
   - [ForumModerationData](https://github.com/challfry/swiftarr/wiki/ForumModerationData):
     Used to return data a moderator needs to moderate a forum.
   - [ForumPostModerationData](https://github.com/challfry/swiftarr/wiki/ForumPostModerationData):

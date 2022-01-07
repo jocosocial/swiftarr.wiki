@@ -25,10 +25,10 @@ See:
 
 ## Initializers
 
-### `init(post:author:)`
+### `init(post:)`
 
 ``` swift
-init(post: FezPostData, author: UserHeader) 
+init(post: FezPostData) 
 ```
 
 ### `init(post:author:)`

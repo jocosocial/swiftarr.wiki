@@ -13,6 +13,14 @@ public enum ModeratorActionType: String, Codable
 
 ## Enumeration Cases
 
+### `post`
+
+The moderator has created a post, but is posting as @moderator or @twitarrTeam. 'Post' could be a twarrt, forum post, or fez post.
+
+``` swift
+case post
+```
+
 ### `edit`
 
 The moderator edited a piece of content owned by somebody else. For `user` content, this means the profile fields (custom avatar images can't be
@@ -28,6 +36,14 @@ The moderator deleted somebody else's content. For `user` content, this means th
 
 ``` swift
 case delete
+```
+
+### `move`
+
+The moderator moved somebody's content to another place. Currently this means they moved a forum to a new category.
+
+``` swift
+case move
 ```
 
 ### `quarantine`

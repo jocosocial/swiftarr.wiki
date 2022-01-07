@@ -723,12 +723,22 @@ Ensures the given user has appropriate access to create or edit posts in the giv
 func guardUserCanPostInForum(_ user: UserCacheData, in forum: Forum, editingPost: ForumPost? = nil) throws 
 ```
 
-### `buildForumListData(_:on:userID:favoritesBarrel:forceIsFavorite:)`
+### `forumListGetLastPosts(_:on:user:)`
+
+Returns a dictionary mapping ForumIDs to ForumPosts, where each ForumPost is the last post made in its Forum by a user who isn't blocked or muted.
+The code in the guard works by running a query for each Forum in the array; for 50 forums it takes ~82ms to resolve. The code in the bottom half of the fn
+uses SQLKit to make a more complicated query, returning answers for all forums in one result set. Takes ~9ms.
+
+``` swift
+func forumListGetLastPosts(_ forums: [Forum], on req: Request, user: UserCacheData) throws -> EventLoopFuture<[UUID : ForumPost]> 
+```
+
+### `buildForumListData(_:on:user:favoritesBarrel:forceIsFavorite:)`
 
 Builds an array of `ForumListData` from the given `Forums`. `ForumListData` does not return post content, but does return post counts.
 
 ``` swift
-func buildForumListData(_ forums: [Forum], on req: Request, userID: UUID,
+func buildForumListData(_ forums: [Forum], on req: Request, user: UserCacheData,
 			favoritesBarrel: Barrel? = nil, forceIsFavorite: Bool? = nil) throws -> EventLoopFuture<[ForumListData]> 
 ```
 

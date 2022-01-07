@@ -1,6 +1,6 @@
 # ForumEditLogData
 
-Used to return `ForumEdit` data for moderators. The only primary data a ForumEdit stores is the title the forum had before the edit.
+Used to return `ForumEdit` data for moderators. ForumEdit only stores the title and category the forum had before the edit.
 
 ``` swift
 public struct ForumEditLogData: Content 
@@ -8,9 +8,7 @@ public struct ForumEditLogData: Content
 
 Included in:
 
-  - `ForumPostModerationData`
-
-  - `TwarrtModerationData`
+  - `ForumModerationData`
 
 Returned by:
 
@@ -69,4 +67,12 @@ The title of the forum just BEFORE `author` edited it.
 
 ``` swift
 var title: String
+```
+
+### `categoryID`
+
+The category the forum was in just BEFORE `author` edited it.
+
+``` swift
+var categoryID: UUID?
 ```

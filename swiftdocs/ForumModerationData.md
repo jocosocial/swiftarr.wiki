@@ -34,6 +34,14 @@ The forum's ID.
 var forumID: UUID
 ```
 
+### `categoryID`
+
+the forum's category.
+
+``` swift
+var categoryID: UUID
+```
+
 ### `creator`
 
 The forum's creator.

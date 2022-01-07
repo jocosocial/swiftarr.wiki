@@ -167,6 +167,96 @@ of a registration code. User must be logged in.
 
 HTTP status 200 on success.
 
+### `addHandler(_:)`
+
+`POST /api/v3/user/add`
+
+``` swift
+func addHandler(_ req: Request) throws -> EventLoopFuture<Response> 
+```
+
+Adds a new `User` sub-account to the current user's primary account. You can create a new sub account while logged in
+on a sub account, but the new account is an sub of the primary account--there's no nesting or tree structure.
+
+This method does not log in the newly created user. Users are limited to `Settings.shared.maxAlternateAccounts`
+alts, which is 6 by default.
+
+An [[AddedUserData]] structure is returned on success, containing the new user's ID
+and username.
+
+> 
+
+#### Parameters
+
+  - requestBody: [[UserCreateData]]
+
+#### Throws
+
+400 error if the username is an invalid format or password is not at least 6 characters. 403 error if the user is banned or currently quarantined. 409 errpr if the username is not available.
+
+#### Returns
+
+[[AddedUserData]] containing the newly created user's ID and username.
+
+### `whoamiHandler(_:)`
+
+`GET /api/v3/user/whoami`
+
+``` swift
+func whoamiHandler(_ req: Request) throws -> EventLoopFuture<CurrentUserData> 
+```
+
+Returns the current user's `.id`, `.username` and whether they're currently logged in.
+
+#### Returns
+
+[[CurrentUserData]] containing the current user's ID, username and logged in status.
+
+### `passwordHandler(_:)`
+
+`POST /api/v3/user/password`
+
+``` swift
+func passwordHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Updates a user's password to the supplied value, encrypted.
+
+#### Parameters
+
+  - requestBody: [[UserPasswordData]] struct containing the user's desired password.
+
+#### Throws
+
+400 error if the supplied password is not at least 6 characters. 403 error if the user is a `.client`.
+
+#### Returns
+
+201 Created on success.
+
+### `usernameHandler(_:)`
+
+`POST /api/v3/user/username`
+`POST /api/v3/user/ID/username`&#9;&#9;&#9;&#9;-- moderator use
+
+``` swift
+func usernameHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Changes a user's username to the supplied value, if possible.
+
+#### Parameters
+
+  - requestBody: [[UserUsernameData]] containing the user's desired new username.
+
+#### Throws
+
+400 error if the username is an invalid format. 403 error if the user is a `.client`. 409 errpr if the username is not available.
+
+#### Returns
+
+201 Created on success.
+
 ### `imageHandler(_:)`
 
 `POST /api/v3/user/image`
@@ -268,47 +358,6 @@ Updates the user's profile.
 
 [[ProfilePublicData]] containing the updated editable properties of the profile.
 
-### `whoamiHandler(_:)`
-
-`GET /api/v3/user/whoami`
-
-``` swift
-func whoamiHandler(_ req: Request) throws -> EventLoopFuture<CurrentUserData> 
-```
-
-Returns the current user's `.id`, `.username` and whether they're currently logged in.
-
-#### Returns
-
-[[CurrentUserData]] containing the current user's ID, username and logged in status.
-
-### `addHandler(_:)`
-
-`POST /api/v3/user/add`
-
-``` swift
-func addHandler(_ req: Request) throws -> EventLoopFuture<Response> 
-```
-
-Adds a new `User` sub-account to the current user.
-
-An [[AddedUserData]] structure is returned on success, containing the new user's ID
-and username.
-
-> 
-
-#### Parameters
-
-  - requestBody: [[UserCreateData]]
-
-#### Throws
-
-400 error if the username is an invalid format or password is not at least 6 characters. 403 error if the user is banned or currently quarantined. 409 errpr if the username is not available.
-
-#### Returns
-
-[[AddedUserData]] containing the newly created user's ID and username.
-
 ### `alertwordsAddHandler(_:)`
 
 `POST /api/v3/user/alertwords/add/STRING`
@@ -371,113 +420,6 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 [[AlertKeywordData]] containing the updated contents of the barrel.
 
-### `barrelAddHandler(_:)`
-
-`POST /api/v3/user/barrels/ID/add/STRING`
-
-``` swift
-func barrelAddHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
-```
-
-Adds an item (either UUID or String) to the specified `Barrel`.
-
-> 
-
-#### Parameters
-
-  - barrelID: In URL path. The target barrel.
-  - STRING: In URL path. The value to add to the barrel.
-
-#### Throws
-
-400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
-
-#### Returns
-
-[[BarrelData]] containing the updated contents of the barrel.
-
-### `barrelHandler(_:)`
-
-`GET /api/v3/user/barrels/ID`
-
-``` swift
-func barrelHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
-```
-
-Returns the specified `Barrel`'s data as [[BarrelData]].
-
-#### Parameters
-
-  - barrelID: In URL path. The target barrel.
-
-#### Throws
-
-400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
-
-#### Returns
-
-[[BarrelData]] containing the barrel's ID, name, and contents.
-
-### `barrelRemoveHandler(_:)`
-
-`POST /api/v3/user/barrels/ID/remove/STRING`
-
-``` swift
-func barrelRemoveHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
-```
-
-Removes an item (either UUID or String) from the specified `Barrel`.
-
-> 
-
-#### Parameters
-
-  - barrelID: In URL path. The target barrel.
-  - STRING: In URL path. The value to remove from the barrel.
-
-#### Throws
-
-400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
-
-#### Returns
-
-[[BarrelData]] containing the updated contents of the barrel.
-
-### `barrelsHandler(_:)`
-
-`GET /api/v3/user/barrels`
-
-``` swift
-func barrelsHandler(_ req: Request) throws -> EventLoopFuture<[BarrelListData]> 
-```
-
-Returns a list of all the user's barrels.
-
-> 
-
-#### Returns
-
-An array of [[BarrelListData]] containing the barrel IDs and names.
-
-### `blocksHandler(_:)`
-
-`GET /api/v3/user/blocks`
-
-``` swift
-func blocksHandler(_ req: Request) throws -> EventLoopFuture<BlockedUserData> 
-```
-
-Returns a list of the user's currently blocked users in [[BlockedUserData]] format.
-If the user is a sub-account, the parent user's blocks are returned.
-
-#### Throws
-
-A 5xx response should be reported as a likely bug, please and thank you.
-
-#### Returns
-
-[[BlockedUserData]] containing the currently blocked users as an array of [[UserHeader]].
-
 ### `createBarrelHandler(_:)`
 
 `POST /api/v3/user/barrel`
@@ -530,6 +472,152 @@ Deletes the specified `Barrel`.
 #### Returns
 
 204 NoContent on successful deletion.
+
+### `barrelAddHandler(_:)`
+
+`POST /api/v3/user/barrels/ID/add/STRING`
+
+``` swift
+func barrelAddHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
+```
+
+Adds an item (either UUID or String) to the specified `Barrel`.
+
+> 
+
+#### Parameters
+
+  - barrelID: In URL path. The target barrel.
+  - STRING: In URL path. The value to add to the barrel.
+
+#### Throws
+
+400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
+
+#### Returns
+
+[[BarrelData]] containing the updated contents of the barrel.
+
+### `barrelRemoveHandler(_:)`
+
+`POST /api/v3/user/barrels/ID/remove/STRING`
+
+``` swift
+func barrelRemoveHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
+```
+
+Removes an item (either UUID or String) from the specified `Barrel`.
+
+> 
+
+#### Parameters
+
+  - barrelID: In URL path. The target barrel.
+  - STRING: In URL path. The value to remove from the barrel.
+
+#### Throws
+
+400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
+
+#### Returns
+
+[[BarrelData]] containing the updated contents of the barrel.
+
+### `renameBarrelHandler(_:)`
+
+`POST /api/v3/user/barrels/ID/rename/STRING`
+
+``` swift
+func renameBarrelHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
+```
+
+Renames the specified `Barrel`.
+
+#### Parameters
+
+  - barrelID: In URL path. The target barrel.
+  - STRING: In URL path. The new name for the barrel.
+
+#### Throws
+
+400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
+
+#### Returns
+
+[[BarrelData]] containing the updated barrel data.
+
+### `barrelHandler(_:)`
+
+`GET /api/v3/user/barrels/ID`
+
+``` swift
+func barrelHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
+```
+
+Returns the specified `Barrel`'s data as [[BarrelData]].
+
+#### Parameters
+
+  - barrelID: In URL path. The target barrel.
+
+#### Throws
+
+400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
+
+#### Returns
+
+[[BarrelData]] containing the barrel's ID, name, and contents.
+
+### `barrelsHandler(_:)`
+
+`GET /api/v3/user/barrels`
+
+``` swift
+func barrelsHandler(_ req: Request) throws -> EventLoopFuture<[BarrelListData]> 
+```
+
+Returns a list of all the user's barrels.
+
+> 
+
+#### Returns
+
+An array of [[BarrelListData]] containing the barrel IDs and names.
+
+### `seamonkeyBarrelsHandler(_:)`
+
+`GET /api/v3/user/barrels/seamonkey`
+
+``` swift
+func seamonkeyBarrelsHandler(_ req: Request) throws -> EventLoopFuture<[BarrelListData]> 
+```
+
+Returns a list of all the user's `.seamonkey` type barrels.
+
+> 
+
+#### Returns
+
+An array of [[BarrelListData]] containing the barrel IDs and names.
+
+### `blocksHandler(_:)`
+
+`GET /api/v3/user/blocks`
+
+``` swift
+func blocksHandler(_ req: Request) throws -> EventLoopFuture<BlockedUserData> 
+```
+
+Returns a list of the user's currently blocked users in [[BlockedUserData]] format.
+If the user is a sub-account, the parent user's blocks are returned.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+[[BlockedUserData]] containing the currently blocked users as an array of [[UserHeader]].
 
 ### `mutesHandler(_:)`
 
@@ -633,90 +721,6 @@ A 5xx response should be reported as a likely bug, please and thank you.
 #### Returns
 
 An array of  [[NoteData]] containing all of the user's notes.
-
-### `renameBarrelHandler(_:)`
-
-`POST /api/v3/user/barrels/ID/rename/STRING`
-
-``` swift
-func renameBarrelHandler(_ req: Request) throws -> EventLoopFuture<BarrelData> 
-```
-
-Renames the specified `Barrel`.
-
-#### Parameters
-
-  - barrelID: In URL path. The target barrel.
-  - STRING: In URL path. The new name for the barrel.
-
-#### Throws
-
-400 error if the barrel type is not supported by the endpoint. 403 error if the barrel is not owned by the user. 404 or 500 error if the specified ID value is invalid.
-
-#### Returns
-
-[[BarrelData]] containing the updated barrel data.
-
-### `passwordHandler(_:)`
-
-`POST /api/v3/user/password`
-
-``` swift
-func passwordHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
-```
-
-Updates a user's password to the supplied value, encrypted.
-
-#### Parameters
-
-  - requestBody: [[UserPasswordData]] struct containing the user's desired password.
-
-#### Throws
-
-400 error if the supplied password is not at least 6 characters. 403 error if the user is a `.client`.
-
-#### Returns
-
-201 Created on success.
-
-### `seamonkeyBarrelsHandler(_:)`
-
-`GET /api/v3/user/barrels/seamonkey`
-
-``` swift
-func seamonkeyBarrelsHandler(_ req: Request) throws -> EventLoopFuture<[BarrelListData]> 
-```
-
-Returns a list of all the user's `.seamonkey` type barrels.
-
-> 
-
-#### Returns
-
-An array of [[BarrelListData]] containing the barrel IDs and names.
-
-### `usernameHandler(_:)`
-
-`POST /api/v3/user/username`
-`POST /api/v3/user/ID/username`&#9;&#9;&#9;&#9;-- moderator use
-
-``` swift
-func usernameHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
-```
-
-Changes a user's username to the supplied value, if possible.
-
-#### Parameters
-
-  - requestBody: [[UserUsernameData]] containing the user's desired new username.
-
-#### Throws
-
-400 error if the username is an invalid format. 403 error if the user is a `.client`. 409 errpr if the username is not available.
-
-#### Returns
-
-201 Created on success.
 
 ### `createDefaultBarrels(for:on:)`
 

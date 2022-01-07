@@ -54,10 +54,10 @@ let name: String
 
 ### `seamonkeys`
 
-The barrel's `SeaMonkey` contents.
+The barrel's `UserHeader` contents.
 
 ``` swift
-var seamonkeys: [SeaMonkey]
+var seamonkeys: [UserHeader]
 ```
 
 ### `stringList`

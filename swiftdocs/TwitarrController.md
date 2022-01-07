@@ -167,7 +167,7 @@ Remove a bookmark of the specified `Twarrt`.
 
 ### `replyHandler(_:)`
 
-`POST /api/v3/twitarr/ID/reply`
+`POST /api/v3/twitarr/:twarrt_ID/reply`
 
 ``` swift
 func replyHandler(_ req: Request) throws -> EventLoopFuture<Response> 

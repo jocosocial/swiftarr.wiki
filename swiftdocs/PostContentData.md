@@ -1,6 +1,6 @@
 # PostContentData
 
-Used to create or update a `ForumPost` or `Twarrt`.
+Used to create or update a `ForumPost`, `Twarrt`, or `FezPost`.
 
 ``` swift
 public struct PostContentData: Content 
@@ -46,6 +46,24 @@ Reorder ImageUploadDatas to change presentation order. Set images to \[\] to rem
 
 ``` swift
 var images: [ImageUploadData]
+```
+
+### `postAsModerator`
+
+If the poster has moderator privileges and this field is TRUE, this post will be authored by 'moderator' instead of the author.
+Set this to FALSE unless the user is a moderator who specifically chooses this option.
+
+``` swift
+var postAsModerator: Bool = false
+```
+
+### `postAsTwitarrTeam`
+
+If the poster has moderator privileges and this field is TRUE, this post will be authored by 'TwitarrTeam' instead of the author.
+Set this to FALSE unless the user is a moderator who specifically chooses this option.
+
+``` swift
+var postAsTwitarrTeam: Bool = false
 ```
 
 ## Methods

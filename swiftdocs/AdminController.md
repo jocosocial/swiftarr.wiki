@@ -249,7 +249,7 @@ Throws when the reg code is not found primarily to help differentiate between "N
 func getModeratorsHandler(_ req: Request) throws -> EventLoopFuture<[UserHeader]> 
 ```
 
-Returns a list of all site moderators. Only admins may call this method.
+Returns a list of all site moderators. Only THO and above may call this method.
 
 #### Returns
 
@@ -264,6 +264,59 @@ func makeModeratorHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus>
 ```
 
 Makes the target user a moderator. Only admins may call this method. The user must have an access level of `.verified` and not
+be temp-quarantined. Unlike the Moderator method that sets access levels, mod promotion only affects the requested account, not
+other sub-accounts held by the same user.
+
+#### Throws
+
+badRequest if the target user isn't verified, or if they're temp quarantined.
+
+#### Returns
+
+200 OK if the user was made a mod.
+
+### `demoteToVerifiedHandler(_:)`
+
+`POST /api/v3/admin/user/demote/:user_id`
+
+``` swift
+func demoteToVerifiedHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Sets the target user's accessLevel to `.verified` if it was `.moderator`, `.twitarrteam`, or `.tho`.
+Must be THO or higher to call any of these; must be admin to demote THO users.
+
+#### Throws
+
+badRequest if the target user isn't a mod.
+
+#### Returns
+
+200 OK if the user was demoted successfully.
+
+### `getTwitarrTeamHandler(_:)`
+
+`GET /api/v3/admin/twitarrteam`
+
+``` swift
+func getTwitarrTeamHandler(_ req: Request) throws -> EventLoopFuture<[UserHeader]> 
+```
+
+Returns a list of all TwitarrTeam members. Only THO and above may call this method.
+
+#### Returns
+
+Array of [[UserHeader]].
+
+### `makeTwitarrTeamHandler(_:)`
+
+`POST /api/v3/admin/twitarrteam/promote/:user_id`
+
+``` swift
+func makeTwitarrTeamHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Makes the target user a member of TwitarrTeam. Only admins may call this method. The user must have an access level of `.verified` and not
 be temp-quarantined.
 
 #### Throws
@@ -274,23 +327,41 @@ badRequest if the target user isn't verified, or if they're temp quarantined.
 
 200 OK if the user was made a mod.
 
-### `removeModeratorHandler(_:)`
+### `getTHOHandler(_:)`
 
-`POST /api/v3/admin/moderator/demote/:user_id`
+`GET /api/v3/admin/tho`
 
 ``` swift
-func removeModeratorHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+func getTHOHandler(_ req: Request) throws -> EventLoopFuture<[UserHeader]> 
 ```
 
-Sets the target user's accessLevel to `.verified` if it was `.moderator`. Only admins may call this method.
+Returns a list of all users with THO access level. Only THO and Admin may call this method.
 
-#### Throws
-
-badRequest if the target user isn't a mod.
+THO access level lets users promote other users to Modaerator and TwitarrTeam access, and demote to Banned status. THO users can also post notifications
+and set daily themes.
 
 #### Returns
 
-200 OK if the user was demoted successfully.
+Array of [[UserHeader]].
+
+### `makeTHOHandler(_:)`
+
+`POST /api/v3/admin/tho/promote/:user_id`
+
+``` swift
+func makeTHOHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Makes the target user a member of THO (The Home Office). Only admins may call this method. The user must have an access level of `.verified` and not
+be temp-quarantined.
+
+#### Throws
+
+badRequest if the target user isn't verified, or if they're temp quarantined.
+
+#### Returns
+
+200 OK if the user was made a mod.
 
 ### `getKaraokeManagers(_:)`
 
@@ -315,8 +386,8 @@ Array of [[UserHeader]].
 func makeKaraokeManager(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Makes the target user a karaoke manager. Only admins may call this method. The user must have an access level of `.verified` and not
-be temp-quarantined. Karaoke Manager status is orthogonal to a user's access level.
+Makes the target user a karaoke manager. Only THO and above may call this method. The user being promotedmust have an access level
+of `.verified` and not be temp-quarantined. Karaoke Manager status is orthogonal to a user's access level.
 
 #### Throws
 

@@ -7,7 +7,7 @@ struct ModerationController: APIRouteCollection
 ```
 
 All routes in this group should be restricted to users with moderation priviliges. This controller returns data of
-a privledged nature, including contents of user reports, edit histories of user content, and log data about moderation actions.
+a privileged nature, including contents of user reports, edit histories of user content, and log data about moderation actions.
 
 Note that some moderation actions aren't in this file. Most such endpoints have a handler method allowing a user
 to operate on their own content, but also allowing a mod to operate on other users' content. For example, `twarrtUpdateHandler` lets
@@ -299,6 +299,16 @@ A 5xx response should be reported as a likely bug, please and thank you.
 
 `HTTPStatus` .ok if the requested moderation status was set.
 
+### `forumSetCategoryHandler(_:)`
+
+\`POST /api/v3/mod/forum/:forum\_ID/setcategory/:category\_ID
+
+``` swift
+func forumSetCategoryHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Moderator only. Moves the indicated forum into the indicated category. Logs the action to the moderation log.
+
 ### `fezModerationHandler(_:)`
 
 `GET /api/v3/mod/fez/ID`
@@ -340,12 +350,69 @@ A 5xx response should be reported as a likely bug, please and thank you.
 func fezSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
 ```
 
-Moderator only. Sets the moderation state enum on the fez idententified by ID to the [[ContentModerationStatus]] in STRING.
+Moderator only. Sets the moderation state enum on the fez identified by ID to the [[ContentModerationStatus]] in STRING.
 Logs the action to the moderator log unless the current user owns the fez.
 
 #### Parameters
 
   - fezID: in URL path.
+  - moderationState: in URL path. Value must match a [[ContentModerationStatus]] rawValue.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+`HTTPStatus` .ok if the requested moderation status was set.
+
+### `fezPostModerationHandler(_:)`
+
+`GET /api/v3/mod/fezpost/:post_id`
+
+``` swift
+func fezPostModerationHandler(_ req: Request) throws -> EventLoopFuture<FezPostModerationData> 
+```
+
+Moderator only. Returns info admins and moderators need to review a Fez post. Works if post has been deleted. Shows
+fez's quarantine and reviewed states.
+
+The [[FezPostModerationData]] contains:
+
+  - The current post contents, even if its deleted
+
+  - Previous edits of the fez post
+
+  - Reports against the post
+
+  - The post's current deletion and moderation status.
+
+#### Parameters
+
+  - fezPostID: in URL path.
+
+#### Throws
+
+A 5xx response should be reported as a likely bug, please and thank you.
+
+#### Returns
+
+[[FezPostModerationData]] containing a bunch of data pertinient to moderating the forum.
+
+### `fezPostSetModerationStateHandler(_:)`
+
+` POST /api/v3/mod/fezpost/:post_id/setstate/STRING`
+
+``` swift
+func fezPostSetModerationStateHandler(_ req: Request) throws -> EventLoopFuture<HTTPStatus> 
+```
+
+Moderator only. Sets the moderation state enum on the fez post identified by ID to the [[ContentModerationStatus]] in STRING.
+Logs the action to the moderator log unless the current user authored the post.
+
+#### Parameters
+
+  - fezPostID: in URL path.
   - moderationState: in URL path. Value must match a [[ContentModerationStatus]] rawValue.
 
 #### Throws
@@ -458,7 +525,9 @@ Moderator only. Sets the accessLevel enum on the user idententified by userID to
 Moderators (and above) cannot use this method to change the access level of other mods (and above). Nor can they use this to
 reduce their own access level to non-moderator status.
 
-The primary account and all sub-accounts linked to the given User account are affected by the temporary ban. The passed-in UserID may
+This method cannot be used to elevate access level to `moderator` or higher. APIs to do this are in AdminController.
+
+The primary account and all sub-accounts linked to the given User account are affected by the change in access level. The passed-in UserID may
 be either a primary or sub-account.
 
 #### Parameters

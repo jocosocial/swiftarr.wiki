@@ -93,7 +93,7 @@ var userLike: LikeType?
 The seamonkeys with "laugh" reactions on the post.
 
 ``` swift
-var laughs: [SeaMonkey]
+var laughs: [UserHeader]
 ```
 
 ### `likes`
@@ -101,7 +101,7 @@ var laughs: [SeaMonkey]
 The seamonkeys with "like" reactions on the post.
 
 ``` swift
-var likes: [SeaMonkey]
+var likes: [UserHeader]
 ```
 
 ### `loves`
@@ -109,5 +109,5 @@ var likes: [SeaMonkey]
 The seamonkeys with "love" reactions on the post.
 
 ``` swift
-var loves: [SeaMonkey]
+var loves: [UserHeader]
 ```

@@ -8,9 +8,11 @@ public struct FezModerationData: Content
 
 Returned by:
 
-  - `GET /api/v3/mod/fez/id`
+  - `GET /api/v3/mod/fez/:fez_id`
 
-See `ModerationController.forumModerationHandler(_:)`
+Note that FezPosts can't be edited and don't have an edit log.
+
+See `ModerationController.fezModerationHandler(_:)`
 
 ## Inheritance
 

@@ -23,10 +23,10 @@ See: `FezController.fezHandler(_:)`, `FezController.postAddHandler(_:data:)`,
 
 ## Initializers
 
-### `init(post:)`
+### `init(post:author:overrideQuarantine:)`
 
 ``` swift
-init(post: FezPost) throws 
+init(post: FezPost, author: UserHeader, overrideQuarantine: Bool = false) throws 
 ```
 
 ## Properties
@@ -39,12 +39,12 @@ The ID of the fez post.
 var postID: Int
 ```
 
-### `authorID`
+### `author`
 
-The ID of the fez post's author.
+The fez post's author.
 
 ``` swift
-var authorID: UUID
+var author: UserHeader
 ```
 
 ### `text`

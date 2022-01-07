@@ -83,6 +83,10 @@ Retrieve all the FriendlyFez chats that the user has joined. Results are sorted 
 
   - `?limit=INT` - The maximum number of fezzes to return; defaults to 50.
 
+Moderators and above can use the `foruser` query parameter to access pseudo-accounts:
+
+  - `?foruser=NAME` - Access the "moderator" or "twitarrteam" seamail accounts.
+
 `/GET /api/v3/fez/types` is  the canonical way to get the list of acceptable values. Type and excludetype are exclusive options, obv.
 
 #### Throws
@@ -143,6 +147,10 @@ the `FezPost`s.
 
 Start and limit only have an effect when the user is a member of the Fez. Limit defaults to 50 and start defaults to `(readCount / limit) * limit`,
 where readCount is how many posts the user has read already.
+
+Moderators and above can use the `foruser` query parameter to access pseudo-accounts:
+
+  - `?foruser=NAME` - Access the "moderator" or "twitarrteam" seamail accounts.
 
 When a member calls this method, it updates the member's `readCount`, marking all posts read up to `start + limit`.
 However, the returned readCount is the value before updating. If there's 5 posts in the chat, and the member has read 3 of them, the returned
@@ -498,13 +506,13 @@ func forwardMembershipChangeToSockets(_ fez: FriendlyFez, participantID: UUID, j
 
 ``` swift
 func buildFezData(from fez: FriendlyFez, with pivot: FezParticipant? = nil, posts: [FezPostData]? = nil, 
-			for userID: UUID, on req: Request) throws -> FezData 
+			for cacheUser: UserCacheData, on req: Request) throws -> FezData 
 ```
 
 ### `buildPostsForFez(_:pivot:on:user:)`
 
 ``` swift
-func buildPostsForFez(_ fez: FriendlyFez, pivot: FezParticipant, on req: Request, user: UserCacheData) throws
+func buildPostsForFez(_ fez: FriendlyFez, pivot: FezParticipant?, on req: Request, user: UserCacheData) throws
 			-> EventLoopFuture<([FezPostData], Paginator)> 
 ```
 
@@ -514,19 +522,14 @@ func buildPostsForFez(_ fez: FriendlyFez, pivot: FezParticipant, on req: Request
 func getUserPivot(fez: FriendlyFez, userID: UUID, on db: Database) -> EventLoopFuture<FezParticipant?> 
 ```
 
-### `fezTimeString(from:)`
-
-Returns a display string representation of a date stored as a string in either ISO8601
-format or as a literal Double.
+### `userCanViewMemberData(user:fez:)`
 
 ``` swift
-func fezTimeString(from string: String) -> String 
+func userCanViewMemberData(user: UserCacheData, fez: FriendlyFez) -> Bool 
 ```
 
-#### Parameters
+### `getEffectiveUser(user:req:)`
 
-  - string: The string representation of the date.
-
-#### Returns
-
-String in date format "E, H:mm a", or "TBD" if the string value is "0" or the date string is invalid.
+``` swift
+func getEffectiveUser(user: UserCacheData, req: Request) throws -> UserCacheData 
+```
